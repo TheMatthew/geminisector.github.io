@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEMINI SECTOR RENDEZVOUS // Wing Commander: Privateer Romance Sim</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #06080a;
+      --panel-titanium: #0e1318;
+      --panel-border: #1e2933;
+      --crt-amber: #ffb000;
+      --confed-green: #38f274;
+      --pirate-crimson: #ff3b3b;
+      --guild-cyan: #38d9f5;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: #d8e2ec;
+      font-family: 'Rajdhani', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(56, 217, 245, 0.06) 0%, transparent 42%),
+        radial-gradient(circle at 84% 85%, rgba(255, 176, 0, 0.06) 0%, transparent 45%),
+        linear-gradient(rgba(30, 41, 51, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 51, 0.35) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+
+    .font-crt {
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    .font-hud {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* 1993 Origin CRT Scanline & Vignette Overlay */
+    .crt-scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      background:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.28) 50%),
+        radial-gradient(circle at center, transparent 62%, rgba(0, 0, 0, 0.52) 100%);
+      background-size: 100% 3px, 100% 100%;
+      opacity: 0.55;
+    }
+
+    /* Jump Drive Flash Overlay */
+    .jump-flash-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at center, #ffffff 0%, #38d9f5 35%, #06080a 85%);
+      transition: opacity 0.25s ease-out;
+    }
+    .jump-flash-overlay.active {
+      opacity: 0.92;
+      transition: opacity 0.06s ease-in;
+    }
+
+    /* 1:1 Character Portrait Slicer */
+    .sprite-portrait {
+      aspect-ratio: 1 / 1;
+      background-color: #000000;
+      background-image: url('date-commander.jpeg');
+      background-size: 400% 400%;
+      background-repeat: no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Tactical Privateer MFD Frame */
+    .mfd-panel {
+      position: relative;
+      background: rgba(14, 19, 24, 0.92);
+      border: 1px solid #24323f;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65), 0 10px 28px -12px rgba(0, 0, 0, 0.85);
+    }
+
+    .mfd-panel::before,
+    .mfd-panel::after {
+      content: '';
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      pointer-events: none;
+    }
+
+    .mfd-panel::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--crt-amber);
+      border-left: 2px solid var(--crt-amber);
+    }
+
+    .mfd-panel::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--guild-cyan);
+      border-right: 2px solid var(--guild-cyan);
+    }
+
+    .roster-card {
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .roster-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--crt-amber);
+      box-shadow: 0 10px 24px -8px rgba(255, 176, 0, 0.28);
+    }
+
+    /* CRT Portrait Mood Borders */
+    .mood-steady {
+      border-color: rgba(56, 217, 245, 0.65);
+      box-shadow: 0 0 22px rgba(56, 217, 245, 0.16);
+    }
+    .mood-intrigued {
+      border-color: rgba(56, 242, 116, 0.85);
+      box-shadow: 0 0 28px rgba(56, 242, 116, 0.28);
+    }
+    .mood-pulse {
+      border-color: rgba(255, 176, 0, 0.95);
+      box-shadow: 0 0 36px rgba(255, 176, 0, 0.42);
+      animation: amberPulse 1.8s infinite ease-in-out;
+    }
+    .mood-hostile {
+      border-color: rgba(255, 59, 59, 0.9);
+      box-shadow: 0 0 28px rgba(255, 59, 59, 0.34);
+    }
+
+    @keyframes amberPulse {
+      0%, 100% { box-shadow: 0 0 24px rgba(255, 176, 0, 0.3); }
+      50% { box-shadow: 0 0 42px rgba(255, 176, 0, 0.6); }
+    }
+
+    /* Base Location Atmospheric Backdrops */
+    .base-bg-refinery {
+      background:
+        radial-gradient(circle at 80% 25%, rgba(255, 115, 0, 0.25), transparent 55%),
+        repeating-linear-gradient(135deg, rgba(255, 176, 0, 0.04) 0px, rgba(255, 176, 0, 0.04) 12px, transparent 12px, transparent 24px),
+        linear-gradient(180deg, #1b0f08 0%, #0e1318 100%);
+    }
+    .base-bg-mining {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(234, 179, 8, 0.2), transparent 50%),
+        repeating-linear-gradient(90deg, rgba(255, 176, 0, 0.05) 0px, rgba(255, 176, 0, 0.05) 2px, transparent 2px, transparent 28px),
+        linear-gradient(180deg, #17140b 0%, #0e1318 100%);
+    }
+    .base-bg-pleasure {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(236, 72, 153, 0.24), transparent 52%),
+        radial-gradient(circle at 18% 80%, rgba(56, 217, 245, 0.2), transparent 52%),
+        linear-gradient(180deg, #1a0d1f 0%, #0e1318 100%);
+    }
+    .base-bg-agricultural {
+      background:
+        radial-gradient(circle at 75% 20%, rgba(56, 242, 116, 0.2), transparent 55%),
+        radial-gradient(circle at 25% 75%, rgba(255, 176, 0, 0.14), transparent 50%),
+        linear-gradient(180deg, #0b1b12 0%, #0e1318 100%);
+    }
+    .base-bg-pirate {
+      background:
+        radial-gradient(circle at 78% 22%, rgba(255, 59, 59, 0.25), transparent 52%),
+        repeating-linear-gradient(45deg, rgba(255, 59, 59, 0.05) 0px, rgba(255, 59, 59, 0.05) 8px, transparent 8px, transparent 16px),
+        linear-gradient(180deg, #1c090b 0%, #0e1318 100%);
+    }
+    .base-bg-naval {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(56, 217, 245, 0.24), transparent 55%),
+        linear-gradient(rgba(56, 217, 245, 0.05) 1px, transparent 1px),
+        linear-gradient(180deg, #091622 0%, #0e1318 100%);
+      background-size: 100% 100%, 100% 18px, 100% 100%;
+    }
+
+    @keyframes floatDelta {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-28px) scale(1.08); }
+    }
+
+    .delta-toast {
+      animation: floatDelta 1.45s forwards ease-out;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06080a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #24323f;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ffb000;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#ffb000] selection:text-black">
+  <div class="crt-scanlines"></div>
+  <div id="jump-flash" class="jump-flash-overlay"></div>
+
+  <!-- ========================================================= -->
+  <!-- TOP COCKPIT / BASE TERMINAL HEADER                        -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-30 border-b border-[#24323f] bg-[#06080a]/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button id="btn-home" onclick="switchView('roster')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <!-- Custom Tactical Wing Emblem SVG (No Emojis) -->
+          <div class="w-10 h-10 rounded bg-[#0e1318] border border-[#ffb000]/60 flex items-center justify-center group-hover:border-[#38d9f5] transition">
+            <svg class="w-6 h-6 text-[#ffb000] group-hover:text-[#38d9f5] transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="12 2 22 19 12 15 2 19 12 2"></polygon>
+              <line x1="12" y1="7" x2="12" y2="15"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-hud font-bold tracking-wider text-sm sm:text-base text-[#ffb000]">DATE COMMANDER</span>
+              <span class="hidden md:inline-block text-[10px] font-crt px-1.5 py-0.5 bg-[#38f274]/10 text-[#38f274] border border-[#38f274]/40">ORIGIN-OS // v2.93</span>
+            </div>
+            <p class="text-[11px] font-crt text-slate-400 tracking-wide">WING COMMANDER: PRIVATEER // MERCENARY ROMANCE TERMINAL</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Cockpit Telemetry Strip -->
+      <div class="flex items-center gap-2 sm:gap-3 font-crt text-xs">
+        <div class="px-2.5 py-1.5 bg-[#0e1318] border border-[#ffb000]/40 flex items-center gap-1.5" title="Available Mercenary Credits">
+          <span class="text-[#ffb000] font-bold">[CR]</span>
+          <span class="text-slate-400 hidden sm:inline">CREDITS:</span>
+          <span id="hud-creds" class="text-[#ffb000] font-bold">1500</span>
+        </div>
+
+        <div class="px-2.5 py-1.5 bg-[#0e1318] border border-[#38f274]/40 flex items-center gap-1.5" title="Unlocked Wingmates">
+          <span class="text-[#38f274] font-bold">&lt;3</span>
+          <span class="text-slate-400 hidden sm:inline">WINGMATES:</span>
+          <span id="hud-bonded-count" class="text-[#38f274] font-bold">0/16</span>
+        </div>
+
+        <button id="btn-audio-toggle" onclick="toggleAudio()" class="px-2.5 py-1.5 bg-[#0e1318] border border-[#24323f] hover:border-[#38d9f5] text-[#38d9f5] transition flex items-center gap-1.5" title="Toggle Retro Synth Audio">
+          <span id="audio-label">[COM: ON]</span>
+        </button>
+
+        <button onclick="openResetModal()" class="px-2.5 py-1.5 bg-[#0e1318] border border-[#24323f] hover:border-[#ff3b3b] text-slate-400 hover:text-[#ff3b3b] transition" title="Wipe Nav-Computer Memory">
+          [WIPE]
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN APPLICATION VIEWPORT                                 -->
+  <!-- ========================================================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 relative z-10">
+
+    <!-- ======================================================= -->
+    <!-- VIEW 1: NAV-COMPUTER CREW ROSTER (4x4 GRID)             -->
+    <!-- ======================================================= -->
+    <section id="view-roster" class="space-y-6">
+      <div class="mfd-panel p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-crt text-[#38f274]">
+            <span>[+] TARSUS NAV-COMPUTER ONLINE</span>
+            <span class="text-slate-600">|</span>
+            <span class="text-[#38d9f5]">GEMINI SECTOR CONTACTS: 16</span>
+          </div>
+          <h1 class="font-hud text-lg sm:text-2xl font-bold text-white tracking-wide">
+            SELECT A PILOT OR OPERATIVE FOR SHORE LEAVE
+          </h1>
+          <p class="text-sm text-slate-300">
+            Inspect faction dossiers, load commodities like <span class="text-[#ffb000] font-semibold">Grain</span>, <span class="text-[#ffb000] font-semibold">Luxury Food</span>, or <span class="text-[#ffb000] font-semibold">Furs</span> into your cargo hold, and chart a jump to their favored Refinery, Mining Base, or Pleasure Planet.
+          </p>
+        </div>
+
+        <!-- Faction / Gender Filter Controls -->
+        <div class="flex flex-wrap items-center gap-2 font-crt text-xs">
+          <button onclick="setFilter('ALL')" id="filter-ALL" class="filter-btn px-3 py-2 border border-[#ffb000] bg-[#ffb000]/15 text-[#ffb000] font-bold transition">
+            ALL [16]
+          </button>
+          <button onclick="setFilter('MAN')" id="filter-MAN" class="filter-btn px-3 py-2 border border-[#24323f] bg-[#0e1318] text-slate-400 hover:border-slate-500 transition">
+            MEN [10]
+          </button>
+          <button onclick="setFilter('WOMAN')" id="filter-WOMAN" class="filter-btn px-3 py-2 border border-[#24323f] bg-[#0e1318] text-slate-400 hover:border-slate-500 transition">
+            WOMEN [6]
+          </button>
+          <button onclick="setFilter('BONDED')" id="filter-BONDED" class="filter-btn px-3 py-2 border border-[#24323f] bg-[#0e1318] text-[#38f274] hover:border-[#38f274]/60 transition">
+            BONDED [&lt;3]
+          </button>
+        </div>
+      </div>
+
+      <!-- 4x4 Responsive Crew Grid -->
+      <div id="roster-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 2: GEMINI SECTOR NAV-MAP / BASE DESTINATION PICKER -->
+    <!-- ======================================================= -->
+    <section id="view-navmap" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0e1318] border border-[#24323f] px-4 py-3">
+        <button onclick="switchView('roster')" class="font-crt text-xs text-slate-300 hover:text-[#ffb000] transition">
+          &lt;&lt; ABORT JUMP / RETURN TO ROSTER
+        </button>
+        <div class="font-crt text-xs text-[#38d9f5]" id="navmap-header-status">
+          TARGET WINGMATE: UNASSIGNED // STAGE 1 JUMP
+        </div>
+      </div>
+
+      <div class="mfd-panel p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#24323f] pb-4">
+          <div>
+            <div class="font-crt text-xs text-[#ffb000]">[+] ASTROGATION JUMP-POINT SELECTION</div>
+            <h2 class="font-hud text-xl sm:text-2xl font-bold text-white mt-1">
+              CHART COURSE FOR RENDEZVOUS STAGE <span id="navmap-stage-num">1</span> OF 3
+            </h2>
+            <p class="text-sm text-slate-300 mt-1">
+              Every pilot in the Gemini Sector has preferred ports of call. Jumping to a base matching their lifestyle yields an immediate <span class="text-[#38f274] font-crt">+12 RAPPORT</span> bonus.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 bg-[#06080a] border border-[#24323f] p-3">
+            <div id="navmap-target-portrait" class="sprite-portrait w-14 h-14 border border-[#ffb000]/60"></div>
+            <div class="font-crt text-xs space-y-0.5">
+              <div id="navmap-target-name" class="text-white font-bold">Pilot Name</div>
+              <div id="navmap-target-faction" class="text-[#38d9f5]">Faction</div>
+              <div id="navmap-target-hint" class="text-[#ffb000]">INTEL: Check Dossier</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Privateer Base Archetypes Grid -->
+        <div id="base-selection-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 3: 3-STAGE PRIVATEER VISUAL NOVEL RENDEZVOUS       -->
+    <!-- ======================================================= -->
+    <section id="view-date" class="hidden space-y-5">
+      <!-- Top Base Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0e1318] border border-[#24323f] px-4 py-2.5">
+        <button onclick="switchView('roster')" class="font-crt text-xs text-slate-300 hover:text-[#ff3b3b] transition py-1">
+          &lt;&lt; LAUNCH TO ORBIT / ABORT DATE
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 font-crt text-xs">
+          <span id="date-location-badge" class="px-2.5 py-1 bg-[#ffb000]/10 border border-[#ffb000]/40 text-[#ffb000]">
+            PORT: NEW DETROIT [REFINERY]
+          </span>
+          <span id="date-stage-badge" class="px-2.5 py-1 bg-[#38d9f5]/10 border border-[#38d9f5]/40 text-[#38d9f5]">
+            STAGE 1 / 3
+          </span>
+        </div>
+      </div>
+
+      <!-- Main Cockpit / Cantina Viewscreen Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN: CRT Viewscreen Portrait + Cargo Hold Gifting -->
+        <div class="lg:col-span-4 space-y-4">
+          <div id="date-portrait-frame" class="mfd-panel p-3.5 border-2 mood-steady transition-all duration-300 relative">
+            <div id="delta-toast-container" class="absolute top-5 right-5 z-20 pointer-events-none font-crt font-bold text-base"></div>
+
+            <!-- 1:1 Sliced Portrait Monitor -->
+            <div id="date-portrait-sprite" class="sprite-portrait w-full border border-[#24323f]"></div>
+
+            <!-- Callsign & Mood Readout -->
+            <div class="mt-3 flex items-center justify-between font-crt text-xs">
+              <span id="date-char-callsign" class="text-[#ffb000] font-bold">CALLSIGN-01</span>
+              <span id="date-mood-label" class="px-2 py-0.5 bg-[#38d9f5]/15 text-[#38d9f5] border border-[#38d9f5]/40">
+                MOOD: STEADY
+              </span>
+            </div>
+
+            <!-- Rapport Sync Gauge -->
+            <div class="mt-3 pt-3 border-t border-[#24323f]">
+              <div class="flex justify-between items-center text-xs font-crt mb-1.5">
+                <span class="text-slate-400">RAPPORT TELEMETRY</span>
+                <span id="date-affection-text" class="text-[#38f274] font-bold">50%</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#06080a] border border-[#24323f] overflow-hidden">
+                <div id="date-affection-bar" class="h-full bg-gradient-to-r from-[#ff3b3b] via-[#ffb000] to-[#38f274] transition-all duration-500" style="width: 50%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARGO HOLD / COMMODITY GIFT DRAWER -->
+          <div class="mfd-panel p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-[#24323f] pb-2">
+              <h3 class="text-xs font-crt font-bold text-[#ffb000] tracking-wider">[+] TARSUS CARGO HOLD // GIFT</h3>
+              <span class="text-[11px] font-crt text-slate-400">1 PER STAGE</span>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-snug">
+              Transfer trade goods from your hold. Loved cargo grants <span class="text-[#38f274] font-crt">+25</span>, liked grants <span class="text-[#38d9f5] font-crt">+12</span>, despised cargo causes <span class="text-[#ff3b3b] font-crt">-10</span>.
+            </p>
+            <div id="cargo-gifts-list" class="grid grid-cols-1 gap-1.5 max-h-[270px] overflow-y-auto pr-1">
+              <!-- Populated dynamically with the 8 Privateer commodities -->
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Base Backdrop Dialogue & Tactical Responses -->
+        <div class="lg:col-span-8 flex flex-col justify-between space-y-4">
+          <div id="date-dialogue-panel" class="mfd-panel base-bg-refinery p-5 sm:p-6 min-h-[260px] flex flex-col justify-between relative transition-all duration-500">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#24323f]">
+                <div>
+                  <h2 id="date-char-name" class="font-hud text-xl sm:text-2xl font-bold text-white tracking-wide">Pilot Name</h2>
+                  <p id="date-char-role" class="text-xs font-crt text-[#38d9f5]">FACTION // SHIP CLASS</p>
+                </div>
+                <div class="text-right font-crt text-[11px] text-slate-400">
+                  <div id="date-base-sector">GEMINI SECTOR</div>
+                  <div id="date-grid-coord">NODE [0,0]</div>
+                </div>
+              </div>
+
+              <!-- Base Atmosphere & Stage Context -->
+              <p id="date-scene-context" class="text-xs sm:text-sm text-[#ffb000] mb-3 font-crt leading-relaxed">
+                &gt; Docking clamps engaged...
+              </p>
+
+              <!-- Spoken Dialogue Box -->
+              <div class="text-base sm:text-lg leading-relaxed text-slate-100 min-h-[90px] bg-[#06080a]/65 p-3.5 border border-[#24323f]/80">
+                <span class="text-[#ffb000] font-bold mr-1">"</span><span id="date-dialogue-text"></span><span class="text-[#ffb000] font-bold ml-0.5">"</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 mt-4 border-t border-[#24323f]/80 text-[11px] font-crt text-slate-400">
+              <span>[CLICK SCREEN TO COMPLETE TEXT]</span>
+              <span id="date-turn-indicator">RENDEZVOUS STAGE 1 OF 3</span>
+            </div>
+          </div>
+
+          <!-- Tactical Dialogue Choices -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-crt text-[#38d9f5] px-1 flex items-center justify-between">
+              <span>[*] SELECT COMM RESPONSE:</span>
+              <span class="text-slate-400">IMPACTS RAPPORT &amp; MOOD</span>
+            </div>
+            <div id="date-choices-container" class="space-y-2.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 4: MISSION / RENDEZVOUS DEBRIEF ENDING SCREEN      -->
+    <!-- ======================================================= -->
+    <section id="view-ending" class="hidden max-w-3xl mx-auto">
+      <div id="ending-panel" class="mfd-panel p-6 sm:p-8 border-2 border-[#ffb000] text-center space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#ffb000]/15 border border-[#ffb000]/50 text-[#ffb000] font-crt text-xs">
+          <span id="ending-badge-tag">[★] SHORE LEAVE LOGGED</span>
+        </div>
+
+        <h2 id="ending-title" class="font-hud text-2xl sm:text-4xl font-bold text-white tracking-wider">
+          WINGMATE FOR LIFE
+        </h2>
+
+        <div class="max-w-[210px] mx-auto">
+          <div id="ending-portrait" class="sprite-portrait w-full border-2 border-[#38f274]"></div>
+        </div>
+
+        <div class="space-y-2 max-w-xl mx-auto">
+          <div id="ending-char-title" class="text-lg font-bold text-[#ffb000]"></div>
+          <div id="ending-final-score" class="font-crt text-sm text-[#38d9f5]">FINAL RAPPORT: 92%</div>
+          <p id="ending-description" class="text-sm sm:text-base text-slate-200 leading-relaxed pt-2">
+            Debrief narrative.
+          </p>
+        </div>
+
+        <div class="pt-4 flex flex-wrap items-center justify-center gap-3 font-crt text-xs">
+          <button onclick="replayCurrentCharacter()" class="px-5 py-3 bg-[#0e1318] hover:bg-[#18222c] border border-[#24323f] text-white font-bold transition">
+            [REPLAY RUN]
+          </button>
+          <button onclick="switchView('roster')" class="px-6 py-3 bg-[#ffb000] hover:bg-[#ffca45] text-black font-bold transition">
+            [RETURN TO NAV-ROSTER]
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: CHARACTER DOSSIER & CARGO PREFERENCES            -->
+  <!-- ========================================================= -->
+  <div id="dossier-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="mfd-panel max-w-2xl w-full p-5 sm:p-7 border border-[#ffb000]/60 relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeDossierModal()" class="absolute top-4 right-4 px-2.5 py-1 bg-[#06080a] border border-[#24323f] text-slate-400 hover:text-white font-crt text-xs">
+        [ESC / X]
+      </button>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+        <div class="sm:col-span-5">
+          <div id="modal-portrait" class="sprite-portrait w-full border-2 border-[#ffb000]/70"></div>
+          <div class="mt-2.5 flex items-center justify-between font-crt text-[11px] text-slate-400">
+            <span id="modal-grid-pos">GRID [0,0]</span>
+            <span id="modal-gender-tag" class="text-[#38d9f5]">PILOT // M</span>
+          </div>
+        </div>
+
+        <div class="sm:col-span-7 space-y-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span id="modal-faction" class="text-[11px] font-crt px-2 py-0.5 bg-[#38d9f5]/15 text-[#38d9f5] border border-[#38d9f5]/40">
+                FACTION
+              </span>
+              <span id="modal-ship" class="text-[11px] font-crt px-2 py-0.5 bg-[#ffb000]/15 text-[#ffb000] border border-[#ffb000]/40">
+                SHIP CLASS
+              </span>
+            </div>
+            <h2 id="modal-name" class="font-hud text-xl sm:text-2xl font-bold text-white">Pilot Name</h2>
+            <p id="modal-role" class="text-xs font-crt text-slate-400">Role &amp; Description</p>
+          </div>
+
+          <p id="modal-bio" class="text-sm text-slate-200 leading-relaxed">
+            Bio details.
+          </p>
+
+          <!-- Privateer Cargo & Base Intelligence -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 font-crt text-xs">
+            <div class="p-2.5 bg-[#06080a] border border-[#38f274]/35">
+              <div class="text-[#38f274] font-bold mb-0.5">[+] CARGO PREFERENCES</div>
+              <div id="modal-cargo-prefs" class="text-slate-300 text-[11px] leading-snug">Loves: X | Likes: Y</div>
+            </div>
+            <div class="p-2.5 bg-[#06080a] border border-[#ff3b3b]/35">
+              <div class="text-[#ff3b3b] font-bold mb-0.5">[-] DESPISED CARGO</div>
+              <div id="modal-cargo-hate" class="text-slate-300 text-[11px] leading-snug">Dislikes: Z</div>
+            </div>
+          </div>
+
+          <div class="p-2.5 bg-[#06080a] border border-[#ffb000]/35 font-crt text-xs flex items-center justify-between">
+            <span class="text-[#ffb000]">[+] FAVORITE SHORE LEAVE PORT:</span>
+            <span id="modal-fav-base" class="text-white font-bold">PLEASURE PLANET</span>
+          </div>
+
+          <div class="pt-1 flex items-center justify-between text-xs font-crt">
+            <span class="text-slate-400">CURRENT RAPPORT:</span>
+            <span id="modal-rapport" class="text-[#38f274] font-bold">50%</span>
+          </div>
+
+          <div class="pt-2 flex flex-wrap gap-2.5">
+            <button onclick="openNavMapFromModal()" class="flex-1 py-3 px-4 bg-[#ffb000] hover:bg-[#ffca45] text-black font-hud font-bold tracking-wider text-xs sm:text-sm transition">
+              &gt;&gt; PLOT JUMP COURSE
+            </button>
+            <button onclick="closeDossierModal()" class="py-3 px-4 bg-[#06080a] hover:bg-[#161e26] border border-[#24323f] text-slate-300 font-crt text-xs transition">
+              CLOSE
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: RESET CONFIRMATION MODAL (NO NATIVE ALERT)       -->
+  <!-- ========================================================= -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="mfd-panel max-w-md w-full p-6 border border-[#ff3b3b]/60 space-y-4 text-center">
+      <div class="text-[#ff3b3b] font-crt text-sm font-bold">[!] NAV-COMPUTER MEMORY WIPE</div>
+      <h3 class="font-hud text-lg font-bold text-white">Erase All Gemini Sector Logs?</h3>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        This will erase all unlocked Wingmate endings, reset rapport ratings across all 16 pilots, and restore your starting balance of 1,500 Credits ([CR]).
+      </p>
+      <div class="flex items-center justify-center gap-3 pt-2 font-crt text-xs">
+        <button onclick="confirmResetProgress()" class="px-4 py-2.5 bg-[#ff3b3b] hover:bg-[#ff5c5c] text-white font-bold transition">
+          [CONFIRM WIPE]
+        </button>
+        <button onclick="closeResetModal()" class="px-4 py-2.5 bg-[#0e1318] hover:bg-[#1a222b] border border-[#24323f] text-slate-300 transition">
+          [CANCEL]
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PRIVATEER ENGINE, COMMODITIES, BASES & 16-PILOT ROSTER    -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * 8 Authentic Wing Commander: Privateer Trade Commodities
+     */
+    const COMMODITIES = [
+      { id: 'grain', name: 'Grain', cost: 150, desc: 'Bulk agricultural harvest from Speke & Eden' },
+      { id: 'generic_food', name: 'Generic Food', cost: 200, desc: 'Standard nutrient blocks & processed rations' },
+      { id: 'tobacco', name: 'Tobacco', cost: 300, desc: 'Cured frontier leaf favored by mercs & miners' },
+      { id: 'liquor', name: 'Liquor', cost: 400, desc: 'Smuggled Firekkan brandy & spiced spirits' },
+      { id: 'holographics', name: 'Holographics', cost: 500, desc: 'Oxford library cubes & entertainment holos' },
+      { id: 'furs', name: 'Furs', cost: 550, desc: 'Rare pelts & exotic cold-world textiles' },
+      { id: 'luxury_food', name: 'Luxury Food', cost: 650, desc: 'Non-synth gourmet delicacies & core vintages' },
+      { id: 'brilliance', name: 'Brilliance', cost: 800, desc: 'High-grade reactor isotopes & rare gems' }
+    ];
+
+    /**
+     * 6 Iconic Wing Commander: Privateer Base / Planet Archetypes
+     */
+    const BASE_TYPES = [
+      {
+        id: 'refinery',
+        name: 'Refinery Base',
+        examples: 'New Detroit // Basra // CM-N1054-A',
+        bgClass: 'base-bg-refinery',
+        tagline: 'Heavy smelting trusses, orange slag glow, and smoky spacer bars.',
+        ambiance: 'Orange smelting glare pulses through reinforced viewport glass as ore freighters hiss into docking clamps.'
+      },
+      {
+        id: 'mining',
+        name: 'Mining Base',
+        examples: 'Achilles // Hector // Thisbury',
+        bgClass: 'base-bg-mining',
+        tagline: 'Asteroid rock caverns, yellow hazard strobes, and roughneck cantinas.',
+        ambiance: 'Yellow hazard strobes sweep across carved asteroid rock while drill rigs rumble deep beneath the deck.'
+      },
+      {
+        id: 'pleasure',
+        name: 'Pleasure Planet',
+        examples: 'Jolson // Edom // Rikel',
+        bgClass: 'base-bg-pleasure',
+        tagline: 'Neon resort promenades, luxury casinos, and warm twilight skies.',
+        ambiance: 'Neon magenta and cyan lights shimmer across a plush orbital promenade overlooking warm resort beaches.'
+      },
+      {
+        id: 'agricultural',
+        name: 'Agricultural Planet',
+        examples: 'Speke // Oakham // Eden',
+        bgClass: 'base-bg-agricultural',
+        tagline: 'Golden amber grain fields, orbital biodomes, and fresh open air.',
+        ambiance: 'Fresh oxygen scented with rain and golden wheat drifts through the open-air biodome terrace.'
+      },
+      {
+        id: 'pirate',
+        name: 'Pirate / Smuggler Base',
+        examples: 'Pentonville // Rygannon // Krakatoa',
+        bgClass: 'base-bg-pirate',
+        tagline: 'Dim crimson hangar bays, black-market booths, and zero Confed patrols.',
+        ambiance: 'Crimson warning lamps bathe a covert black-market cantina where no one asks for transponder codes.'
+      },
+      {
+        id: 'naval',
+        name: 'Naval / Research Base',
+        examples: 'Perry Naval Base // Oxford // New Constantinople',
+        bgClass: 'base-bg-naval',
+        tagline: 'Tactical Confed steel bulkheads, holo-tables, and ancient library spires.',
+        ambiance: 'Cool cyan holo-projectors hum quietly inside a high-security officer lounge above the main fleet.'
+      }
+    ];
+
+    /**
+     * Exact 16-Character Roster (Left-to-Right, Top-to-Bottom) matching date-commander.jpeg:
+     * Row 0: [0,0] Man, [0,1] Woman, [0,2] Man, [0,3] Woman
+     * Row 1: [1,0] Man, [1,1] Man, [1,2] Woman, [1,3] Man
+     * Row 2: [2,0] Man, [2,1] Woman, [2,2] Man, [2,3] Man
+     * Row 3: [3,0] Woman, [3,1] Man, [3,2] Woman, [3,3] Man
+     */
+    const CHARACTERS = [
+      // ROW 0
+      {
+        id: 0, row: 0, col: 0, gender: 'MAN',
+        name: 'Gavin Drake',
+        callsign: 'ACE-01',
+        faction: "Mercenaries' Guild",
+        ship: 'Centurion Heavy Fighter',
+        role: 'Wing Leader & Escort Ace',
+        appearance: 'Auburn wavy hair, piercing blue eyes, square jaw',
+        bio: 'A charismatic Centurion pilot who runs high-risk convoy escorts through the Junction and Perry sectors. He lives by the Mercenary Code and appreciates fine core-world luxuries between dogfights.',
+        loveCargo: 'luxury_food',
+        likeCargo: 'liquor',
+        hateCargo: 'generic_food',
+        favBase: 'pleasure',
+        baseRapport: 45,
+        stages: [
+          {
+            prompt: "Just racked my Centurion's meson cannons after a tangle with Kilrathi Dralthi near Perry. Tell me you're buying the first round before the Guild board posts new contracts.",
+            choices: [
+              { text: "Only if you tell me how you survived three Dralthi with half shields.", delta: 20, mood: 'pulse', reply: "Hah! Now that's the kind of question a pilot likes to hear. Pull up a chair—let me buy you a drink instead." },
+              { text: "A top Mercenaries' Guild ace deserves a proper shore leave.", delta: 14, mood: 'intrigued', reply: "Music to my ears. Out in the black, good company is rarer than tungsten." },
+              { text: "Mercenaries only care about credits, not the mission.", delta: -12, mood: 'hostile', reply: "Watch your vector, friend. My word is worth more than Confed gold." }
+            ]
+          },
+          {
+            prompt: "I've flown every jump point from New Constantinople to Rygannon. Funny how the whole Gemini Sector feels smaller the moment you walk into the docking bay.",
+            choices: [
+              { text: "Maybe it's time we chart a two-ship flight plan permanently.", delta: 20, mood: 'pulse', reply: "Careful... keep talking like that and I'll clear my nav-computer for your coordinates alone." },
+              { text: "Having a wingman you trust changes everything out here.", delta: 14, mood: 'intrigued', reply: "Amen to that. Knowing you're on my six makes every ambush feel like a milk run." },
+              { text: "Don't get sentimental before our next bounty run.", delta: -10, mood: 'hostile', reply: "Fair enough. Keep it strictly business on the comms then." }
+            ]
+          },
+          {
+            prompt: "Docking clamps release in ten minutes. Before I fire up the Centurion's afterburners... am I flying solo out of this system, or with you?",
+            choices: [
+              { text: "Lock my transponder to yours, Gavin. Wherever you jump, I follow.", delta: 20, mood: 'pulse', reply: "Best contract I ever signed. Form up on my wing—let's own this sector." },
+              { text: "Let's meet back here after our next run for another round.", delta: 14, mood: 'intrigued', reply: "Count on it. Clear skies until we dock again." },
+              { text: "Safe travels, pilot. Watch your blind spot.", delta: -5, mood: 'steady', reply: "Always do. See you on the trade lanes." }
+            ]
+          }
+        ],
+        endingSummary: "From smoky Guild bars to high-speed jump runs, you and Gavin Drake became the most feared—and devoted—Centurion wing pair in the Gemini Sector."
+      },
+      {
+        id: 1, row: 0, col: 1, gender: 'WOMAN',
+        name: 'Talia Vance',
+        callsign: 'VIPER-02',
+        faction: "Mercenaries' Guild",
+        ship: 'Demon Light Interceptor',
+        role: 'Bounty Hunter & Tachyon Specialist',
+        appearance: 'Copper-red layered hair with bangs, emerald green eyes',
+        bio: 'With copper-red bangs and razor-sharp emerald eyes, Talia flies a stripped-down Demon interceptor tuned for ambush strikes. She respects grit, hate-watches Retro broadcasts, and secretly loves exotic furs.',
+        loveCargo: 'furs',
+        likeCargo: 'brilliance',
+        hateCargo: 'grain',
+        favBase: 'refinery',
+        baseRapport: 40,
+        stages: [
+          {
+            prompt: "You're standing right in front of my Demon's intake manifold. Unless you're hauling exotic pelts or a lead on a Retro pirate bounty, make it quick.",
+            choices: [
+              { text: "I tracked a Retro Talon pack hiding behind the New Detroit refinery.", delta: 20, mood: 'intrigued', reply: "Now you're speaking my frequency! Pull up a holo-map—let's split the bounty 50/50." },
+              { text: "I came to see the fastest Demon pilot in the Gemini Sector.", delta: 15, mood: 'pulse', reply: "Smooth talk doesn't boost tachyon output... though I won't tell you to leave." },
+              { text: "That light interceptor looks too fragile for heavy combat.", delta: -15, mood: 'hostile', reply: "You can't hit what you can't lock onto, rookie. Step away from my hull." }
+            ]
+          },
+          {
+            prompt: "Most pilots take one look at my copper hair and think I'm an easy mark—right up until my dual tachyon guns strip their shields in two seconds flat.",
+            choices: [
+              { text: "Anyone who underestimates you deserves the escape pod.", delta: 20, mood: 'pulse', reply: "Hah! I like your style. Maybe you're sharp enough to fly on my wing after all." },
+              { text: "Speed and precision always beat bulky armor plating.", delta: 14, mood: 'intrigued', reply: "Exactly. Finally someone who understands interceptor tactics." },
+              { text: "Still, a Galaxy freighter makes way safer credits.", delta: -10, mood: 'hostile', reply: "Go haul fertilizer then. I live for the hunt." }
+            ]
+          },
+          {
+            prompt: "I usually fly alone—fewer people to slow my turn rate. Yet having you around feels less like dead weight and more like an upgrade. What's your call?",
+            choices: [
+              { text: "Two interceptors, zero mercy, and every shore leave together.", delta: 20, mood: 'pulse', reply: "Target locked. Don't you dare fall behind when I hit the afterburners." },
+              { text: "Let's hunt the outer rim bounties side by side.", delta: 14, mood: 'intrigued', reply: "Deal. Keep your shields angled forward and follow my lead." },
+              { text: "Good hunting out there, Talia.", delta: -5, mood: 'steady', reply: "Same to you. Watch the jump points." }
+            ]
+          }
+        ],
+        endingSummary: "Fast, lethal, and fiercely loyal—Talia Vance cleared space beside her Demon's cockpit for the one partner sharp enough to match her velocity."
+      },
+      {
+        id: 2, row: 0, col: 2, gender: 'MAN',
+        name: 'Cmdr. Vance Sterling',
+        callsign: 'CONFED-03',
+        faction: 'Confed Militia',
+        ship: 'Broadsword Heavy Bomber',
+        role: 'Sector Patrol Commander',
+        appearance: 'Silver-grey swept hair, weathered features, steel-blue eyes',
+        bio: 'A decorated Confed veteran stationed out of Perry Naval Base. Silver-haired and steadfast, he patrols the border against Kilrathi raiders while yearning for refined music and genuine companionship.',
+        loveCargo: 'holographics',
+        likeCargo: 'luxury_food',
+        hateCargo: 'liquor',
+        favBase: 'naval',
+        baseRapport: 45,
+        stages: [
+          {
+            prompt: "At ease, privateer. My scanners show your transponder is clean—for now. What brings an independent captain to a Confed officer's table?",
+            choices: [
+              { text: "Wanted to thank the commander keeping the Perry lanes safe from Kilrathi.", delta: 20, mood: 'intrigued', reply: "A privateer with respect for order? Rare indeed. Have a seat—tell me what you've seen on the border." },
+              { text: "A distinguished officer shouldn't spend shore leave staring at patrol logs.", delta: 15, mood: 'pulse', reply: "At my rank, one rarely hears such direct charm. You've certainly earned my attention." },
+              { text: "Confed patrols always slow down honest cargo runs.", delta: -15, mood: 'hostile', reply: "Those inspections keep Retro terrorists from bombing your home port, captain." }
+            ]
+          },
+          {
+            prompt: "Thirty years in a Broadsword turret teaches you the price of peace. Sometimes I wonder if there's room left in my logbook for a personal life.",
+            choices: [
+              { text: "The best chapters start when you step off the duty roster.", delta: 20, mood: 'pulse', reply: "Wisely spoken. When I'm with you, the weight of command feels remarkably light." },
+              { text: "Your dedication protects every merchant in the Gemini Sector.", delta: 14, mood: 'intrigued', reply: "Thank you. Knowing capable pilots stand with us makes the vigil worthwhile." },
+              { text: "High command expects sacrifice, Commander.", delta: -10, mood: 'hostile', reply: "I know the regulations better than you, privateer." }
+            ]
+          },
+          {
+            prompt: "Even a seasoned Confed officer recognizes a true ally when he meets one. When my patrol tour ends, will you share a quiet orbit with me?",
+            choices: [
+              { text: "Say the coordinates, Vance. I'll be waiting at the airlock.", delta: 20, mood: 'pulse', reply: "Coordinates locked. For the first time in years, I'm counting the hours until shore leave." },
+              { text: "It's an honor to fly alongside you, Commander.", delta: 14, mood: 'intrigued', reply: "The honor is entirely mine. Safe flights until we meet again." },
+              { text: "Keep the space lanes clear, sir.", delta: -5, mood: 'steady', reply: "Always. Dismissed, captain." }
+            ]
+          }
+        ],
+        endingSummary: "Duty met devotion. Commander Vance Sterling found his true harbor beyond the Confed patrol lines—right beside you."
+      },
+      {
+        id: 3, row: 0, col: 3, gender: 'WOMAN',
+        name: 'Mei-Ling Zhou',
+        callsign: 'OXFORD-04',
+        faction: "Merchants' Guild",
+        ship: 'Galaxy Armed Transport',
+        role: 'Senior Guild Factor & Archivist',
+        appearance: 'Dark hair tied back with loose front strand, sharp features',
+        bio: 'Operating between Oxford University and New Constantinople, Mei-Ling commands a heavily shielded Galaxy merchantman. She trades rare Oxford holographics and treasures sharp minds over brute firepower.',
+        loveCargo: 'holographics',
+        likeCargo: 'furs',
+        hateCargo: 'tobacco',
+        favBase: 'naval',
+        baseRapport: 40,
+        stages: [
+          {
+            prompt: "My Galaxy's cargo manifest is balanced to the tenth of a credit. Unless you have rare Oxford data-cubes or an intriguing proposition, don't waste my docking fees.",
+            choices: [
+              { text: "I brought trade route telemetry that cuts two jumps off the Oxford run.", delta: 20, mood: 'intrigued', reply: "Let me verify those coordinates... Impressive! You have the mind of a master Guild factor." },
+              { text: "Profit margins can wait—I wanted to meet the sharpest captain in port.", delta: 15, mood: 'pulse', reply: "Flattery has zero market value... yet coming from you, I'll allow a brief exception." },
+              { text: "Guild merchants overcharge honest privateers.", delta: -15, mood: 'hostile', reply: "Without Guild trade grids, you'd be bartering scrap metal in asteroid caves." }
+            ]
+          },
+          {
+            prompt: "Everyone in the Gemini Sector chases quick pirate bounties, yet real civilization is built on knowledge, art, and safe trade lanes.",
+            choices: [
+              { text: "Preserving culture among the stars is worth more than any bounty.", delta: 20, mood: 'pulse', reply: "...Few pilots ever look beyond their gun sights. Talking with you feels like discovering a hidden library." },
+              { text: "A strong economy keeps every ship fueled and flying.", delta: 14, mood: 'intrigued', reply: "Precisely. You understand the true engine of the frontier." },
+              { text: "Books don't stop Kilrathi plasma bolts.", delta: -10, mood: 'hostile', reply: "Neither does narrow-minded bravado." }
+            ]
+          },
+          {
+            prompt: "My algorithms show our partnership yields maximum mutual profit—and unexpected personal warmth. Shall we merge our flight plans?",
+            choices: [
+              { text: "A lifetime merger, Mei-Ling. No buyout clauses.", delta: 20, mood: 'pulse', reply: "Contract sealed. Welcome aboard my Galaxy—and my life." },
+              { text: "Let's chart the richest trade routes in Gemini together.", delta: 14, mood: 'intrigued', reply: "With you flying escort, no pirate will ever touch our cargo." },
+              { text: "Safe trading out there, Factor Zhou.", delta: -5, mood: 'steady', reply: "Profitable runs to you as well." }
+            ]
+          }
+        ],
+        endingSummary: "Through Oxford archives and profitable star-lanes, you and Mei-Ling Zhou forged a partnership richer than all the vaults of New Constantinople."
+      },
+
+      // ROW 1
+      {
+        id: 4, row: 1, col: 0, gender: 'MAN',
+        name: 'Marcus Cole',
+        callsign: 'FOREMAN-05',
+        faction: "Merchants' Guild",
+        ship: 'Drayman Bulk Freighter',
+        role: 'Heavy Ore Convoy Captain',
+        appearance: 'Short dark hair, neat mustache, stern expression',
+        bio: 'Captain of a massive Drayman bulk transport hauling raw tungsten out of New Detroit and Basra. Stern-faced and traditional, Marcus values hard work, cured tobacco, and unbreakable loyalty.',
+        loveCargo: 'tobacco',
+        likeCargo: 'grain',
+        hateCargo: 'holographics',
+        favBase: 'refinery',
+        baseRapport: 45,
+        stages: [
+          {
+            prompt: "Four thousand tons of refined tungsten in my Drayman's hold, and Confed customs wants another inspection. Sit down before I lose my temper.",
+            choices: [
+              { text: "Hardest working captain in the sector deserves a break from customs.", delta: 20, mood: 'intrigued', reply: "Hah! Finally someone who respects bulk haulers. Pull up a stool, friend." },
+              { text: "That stern scowl doesn't fool me—you care deeply about your crew.", delta: 15, mood: 'pulse', reply: "Keep your voice down... a freighter captain has to look tough out here." },
+              { text: "A Drayman is just a slow target for border pirates.", delta: -15, mood: 'hostile', reply: "My turrets have sent plenty of cocky pirate Talons to the scrapheap." }
+            ]
+          },
+          {
+            prompt: "Folks on the core worlds forget that every ship hull in the fleet starts as raw ore hauled out of smoky refinery ports by guys like me.",
+            choices: [
+              { text: "You're the backbone of the entire Gemini Sector, Marcus.", delta: 20, mood: 'pulse', reply: "Means a lot hearing that from a pilot who actually flies the lanes. Thank you." },
+              { text: "Steady hands and patience keep the frontier supplied.", delta: 14, mood: 'intrigued', reply: "Damn right. Flashy guns don't feed colonies—reliable hauls do." },
+              { text: "Still, hauling ore sounds pretty dull.", delta: -10, mood: 'hostile', reply: "Dull keeps people alive. Go bother someone else." }
+            ]
+          },
+          {
+            prompt: "I'm a plain-spoken man. When I find someone worth anchoring to, I don't let go—not even in a gravity well. What do you say?",
+            choices: [
+              { text: "Drop anchor right here, Marcus. I'm with you for the long haul.", delta: 20, mood: 'pulse', reply: "Best cargo I ever secured. You have my word, forever." },
+              { text: "I'll gladly fly escort on every run you make.", delta: 14, mood: 'intrigued', reply: "With you watching the scanners, the lanes already feel brighter." },
+              { text: "Safe hauling out there, Captain Cole.", delta: -5, mood: 'steady', reply: "Appreciate it. Watch your six." }
+            ]
+          }
+        ],
+        endingSummary: "Steady as a Drayman hull and warm beneath his stern mustache, Marcus Cole anchored his heart to yours for every lightyear ahead."
+      },
+      {
+        id: 5, row: 1, col: 1, gender: 'MAN',
+        name: 'Cassian Holt',
+        callsign: 'ROGUE-06',
+        faction: 'Independent Free Trader',
+        ship: 'Tarsus Armed Scout',
+        role: 'Blockade Runner & Smuggler',
+        appearance: 'Wavy blonde hair, blue eyes, jagged cheek scar',
+        bio: 'With tousled golden hair and a jagged plasma scar across his left cheek from a Pentonville ambush, Cassian runs contraband Firekkan liquor past Confed blockades with a reckless grin.',
+        loveCargo: 'liquor',
+        likeCargo: 'tobacco',
+        hateCargo: 'generic_food',
+        favBase: 'pirate',
+        baseRapport: 45,
+        stages: [
+          {
+            prompt: "Staring at the cheek scar? Took that grazing a Confed destroyer's laser turret near Pentonville. Relax—my Tarsus still outran 'em with fifty crates of Firekkan brandy.",
+            choices: [
+              { text: "Actually, the scar makes you look pretty dashing, rogue.", delta: 20, mood: 'pulse', reply: "Whoa—hold on! Usually folks flinch or ask for a bounty warrant. You're my kind of trouble." },
+              { text: "Outrunning a Confed destroyer in a Tarsus takes serious skill.", delta: 14, mood: 'intrigued', reply: "It's all in the afterburner timing and a prayer to the jump drive!" },
+              { text: "Smuggling illegal liquor is a quick ticket to a Confed brig.", delta: -15, mood: 'hostile', reply: "Spare me the lecture, Boy Scout. Enjoy your synth-water." }
+            ]
+          },
+          {
+            prompt: "People see the smirk and think I only run contraband for the credits. Truth is, half my runs are medicine and food for blockaded mining outposts.",
+            choices: [
+              { text: "A smuggler with a conscience—now that's worth flying with.", delta: 20, mood: 'pulse', reply: "...Don't ruin my bad-boy reputation, okay? Though I'm glad you see the real me." },
+              { text: "Someone has to help the rim colonies when bureaucracy fails.", delta: 14, mood: 'intrigued', reply: "You get it. Rules don't feed starving miners on Achilles." },
+              { text: "Sounds like an excuse for breaking sector law.", delta: -10, mood: 'hostile', reply: "Believe whatever the Confed newsnets tell you." }
+            ]
+          },
+          {
+            prompt: "I've dodged pirate ambushes and Confed cruisers without blinking, yet asking you to be my permanent co-pilot actually has me nervous. Crazy, right?",
+            choices: [
+              { text: "Best gamble you'll ever take, Cassian. Count me in.", delta: 20, mood: 'pulse', reply: "Jackpot! Strap in, partner—the whole Gemini Sector is ours." },
+              { text: "Let's split the next cargo run and see where the stars lead.", delta: 14, mood: 'intrigued', reply: "Deal! I'll clear the co-pilot's seat right now." },
+              { text: "Keep your stealth drive warm out there.", delta: -5, mood: 'steady', reply: "Always do. See you in the shadows." }
+            ]
+          }
+        ],
+        endingSummary: "You saw past the reckless grin and cheek scar of Cassian Holt—turning a lone-wolf blockade runner into your devoted co-pilot for life."
+      },
+      {
+        id: 6, row: 1, col: 2, gender: 'WOMAN',
+        name: 'Astrid Lindholm',
+        callsign: 'EDEN-07',
+        faction: 'Independent Free Trader',
+        ship: 'Galaxy Light Cruiser',
+        role: 'Agricultural Botanist & Colony Supplier',
+        appearance: 'Blonde hair in side braid, light freckles, bright blue eyes',
+        bio: 'With sun-kissed freckles and a golden side braid, Astrid supplies frontier biodomes on Speke and Eden with rare seeds, fresh grain, and medical supplies. Warm, optimistic, and endlessly kind.',
+        loveCargo: 'grain',
+        likeCargo: 'luxury_food',
+        hateCargo: 'tobacco',
+        favBase: 'agricultural',
+        baseRapport: 50,
+        stages: [
+          {
+            prompt: "Welcome aboard! Mind the hydroponic trays by the hatch—I'm transporting golden wheat cultivars to Speke. Did you stop by for fresh air or good company?",
+            choices: [
+              { text: "Purely for the warmest smile in the Gemini Sector, Astrid.", delta: 20, mood: 'pulse', reply: "Oh! My freckles are definitely turning bright red right now. You're wonderful!" },
+              { text: "I love seeing real living plants instead of cold steel bulkheads.", delta: 14, mood: 'intrigued', reply: "Right? A little green life makes the whole galaxy feel like home!" },
+              { text: "Hauling wheat doesn't pay nearly as well as weapons.", delta: -15, mood: 'hostile', reply: "People can't eat laser cannons, captain. Life comes first." }
+            ]
+          },
+          {
+            prompt: "Out between jump points, it's easy to forget what real rain and open fields feel like. That's why I love docking at agricultural worlds whenever I can.",
+            choices: [
+              { text: "Being with you feels just like stepping into warm sunlight.", delta: 20, mood: 'pulse', reply: "You have such a gentle heart... I'm so glad our flight paths crossed." },
+              { text: "Your supply runs keep frontier colonies thriving.", delta: 14, mood: 'intrigued', reply: "Thank you! Knowing families have fresh harvests makes every jump worthwhile." },
+              { text: "Frontier farms are too exposed to pirate raids.", delta: -10, mood: 'hostile', reply: "That's why brave pilots stand together instead of hiding." }
+            ]
+          },
+          {
+            prompt: "I've planted gardens on a dozen worlds, yet nothing has bloomed faster than the way I feel when you're near. Will you stay beside me?",
+            choices: [
+              { text: "Always, Astrid. Let's build our own sanctuary among the stars.", delta: 20, mood: 'pulse', reply: "Yes! A thousand times yes—come here!" },
+              { text: "I'll protect every supply convoy you fly, always.", delta: 14, mood: 'intrigued', reply: "With you beside me, I'll never fear the dark between stars." },
+              { text: "Safe harvests out there, Astrid.", delta: -5, mood: 'steady', reply: "Thank you, friend. Fly safe!" }
+            ]
+          }
+        ],
+        endingSummary: "Warmth, fresh horizons, and effortless affection bloomed between you and Astrid Lindholm—turning deep space into home."
+      },
+      {
+        id: 7, row: 1, col: 3, gender: 'MAN',
+        name: 'Victor Kael',
+        callsign: 'RETRO-08',
+        faction: 'Retros (Church of Man)',
+        ship: 'Talon Light Fighter',
+        role: 'Disillusioned Ex-Deacon & Tech Skeptic',
+        appearance: 'Receding greying hair, intense focused gaze, sharp brow',
+        bio: 'Once a high-ranking orator in the Church of Man, Victor grew disillusioned with Retro piracy and now wanders the rim seeking quiet truth, rare star-charts, and someone who sees past his grim reputation.',
+        loveCargo: 'brilliance',
+        likeCargo: 'grain',
+        hateCargo: 'holographics',
+        favBase: 'mining',
+        baseRapport: 40,
+        stages: [
+          {
+            prompt: "Save your plasma bolts—I left the Retros' fanatics behind three systems ago. Still, most pilots shoot first when they recognize my face. Why haven't you?",
+            choices: [
+              { text: "I judge a pilot by their actions today, not their old faction tag.", delta: 20, mood: 'intrigued', reply: "...Rare wisdom in a trigger-happy sector. Sit down—perhaps you're worth speaking with." },
+              { text: "There's more depth behind that intense gaze than any fanatic has.", delta: 15, mood: 'pulse', reply: "You look straight through armor plating, don't you? Careful what you uncover." },
+              { text: "Once a Retro pirate, always a Retro pirate.", delta: -15, mood: 'hostile', reply: "Then draw your sidearm or walk away. I have nothing to prove to you." }
+            ]
+          },
+          {
+            prompt: "I preached against machines because I feared humanity was losing its soul in cold metal. Now I realize it's the people inside the ships that matter.",
+            choices: [
+              { text: "Starting over takes more courage than flying into a fleet.", delta: 20, mood: 'pulse', reply: "Your words cut through years of regret... Thank you for seeing the man, not the past." },
+              { text: "Technology is just a tool—our choices define us.", delta: 14, mood: 'intrigued', reply: "A simple truth, yet it took me half a lifetime to learn it." },
+              { text: "Tell that to the merchants your old squadrons raided.", delta: -10, mood: 'hostile', reply: "I carry that weight every waking hour. Leave me be." }
+            ]
+          },
+          {
+            prompt: "For the first time since leaving the Church, I have a course worth believing in—and it leads straight to you. Will you walk this new road with me?",
+            choices: [
+              { text: "Your past is behind you, Victor. Our future starts right now.", delta: 20, mood: 'pulse', reply: "Redemption found. I swear my life and my wing to you." },
+              { text: "Let's build an honest life on the frontier together.", delta: 14, mood: 'intrigued', reply: "Agreed. Side by side, without looking back." },
+              { text: "Keep flying straight, Victor.", delta: -5, mood: 'steady', reply: "I intend to. Farewell for now." }
+            ]
+          }
+        ],
+        endingSummary: "You offered grace where others saw an enemy—turning Victor Kael from a haunted outcast into a fiercely devoted partner."
+      },
+
+      // ROW 2
+      {
+        id: 8, row: 2, col: 0, gender: 'MAN',
+        name: 'Kenji Takahashi',
+        callsign: 'ORION-09',
+        faction: 'Confed Militia',
+        ship: 'Orion Heavy Gunship',
+        role: 'Tactical Escort & Shield Specialist',
+        appearance: 'Dark swept hair, calm composed expression, warm dark eyes',
+        bio: 'Poised and serene at the controls of an armored Orion gunship, Kenji escorts medical convoys through contested space. He appreciates luxury cuisine, classical holo-art, and tranquil conversation.',
+        loveCargo: 'luxury_food',
+        likeCargo: 'holographics',
+        hateCargo: 'pirate',
+        favBase: 'agricultural',
+        baseRapport: 50,
+        stages: [
+          {
+            prompt: "My Orion's shields are recharging after a quiet watch. Rarely do I meet a privateer who moves with such calm composure. Care to share a quiet moment?",
+            choices: [
+              { text: "Sitting beside you is the most peaceful spot in the whole sector.", delta: 20, mood: 'pulse', reply: "You honor me. Truthfully, my pulse was far calmer in the asteroid belt than it is right now." },
+              { text: "Your disciplined shield management saved that freighter convoy.", delta: 14, mood: 'intrigued', reply: "Thank you. Patience and balance always outlast reckless aggression." },
+              { text: "An Orion gunship is way too slow for real action.", delta: -15, mood: 'hostile', reply: "Speed without endurance is merely haste. Good day, pilot." }
+            ]
+          },
+          {
+            prompt: "In the chaos of deep space, stillness of mind is a pilot's greatest shield. Yet when you are near, I welcome the way you stir my spirit.",
+            choices: [
+              { text: "Let me be your sanctuary whenever you step off the bridge.", delta: 20, mood: 'pulse', reply: "A sanctuary among the stars... I could imagine no sweeter destination." },
+              { text: "You bring grace to a rough frontier, Kenji.", delta: 14, mood: 'intrigued', reply: "And you bring warmth that melts the chill of the void." },
+              { text: "Save the poetry for Oxford scholars.", delta: -10, mood: 'hostile', reply: "A warrior without poetry is merely a machine." }
+            ]
+          },
+          {
+            prompt: "Every jump point has a destination. Tonight, every heading brings me back to you. Will you share this next orbit with me?",
+            choices: [
+              { text: "Set the course, Kenji. Wherever you fly, I am yours.", delta: 20, mood: 'pulse', reply: "Course locked. Thank you for becoming my guiding star." },
+              { text: "To many peaceful horizons side by side.", delta: 14, mood: 'intrigued', reply: "And to the finest partner in the Gemini Sector." },
+              { text: "Fly safe out there, Kenji.", delta: -5, mood: 'steady', reply: "And you as well, my friend." }
+            ]
+          }
+        ],
+        endingSummary: "Serene strength and unspoken devotion united you and Kenji Takahashi—two steady souls navigating the Gemini Sector as one."
+      },
+      {
+        id: 9, row: 2, col: 1, gender: 'WOMAN',
+        name: 'Sofia Reyes',
+        callsign: 'JOLSON-10',
+        faction: "Merchants' Guild",
+        ship: 'Galaxy Luxury Liner',
+        role: 'Pleasure-Port Broker & VIP Liaison',
+        appearance: 'Dark curly shoulder-length hair, gold hoop earrings, warm gaze',
+        bio: 'With cascading dark curls and gold hoop earrings, Sofia runs high-stakes luxury trade between Jolson and New Constantinople. Radiant, witty, and magnetic, she adores fine furs and gourmet delicacies.',
+        loveCargo: 'furs',
+        likeCargo: 'luxury_food',
+        hateCargo: 'generic_food',
+        favBase: 'pleasure',
+        baseRapport: 50,
+        stages: [
+          {
+            prompt: "Well, look who finally docked! Tell me you're here to rescue me from tedious trade tariffs—and please tell me you appreciate the finer things in Gemini.",
+            choices: [
+              { text: "Only the finest—starting with the most captivating woman in port.", delta: 20, mood: 'pulse', reply: "Bold, smooth, and effortless! You just jumped straight to the top of my manifest." },
+              { text: "Your trade network keeps the luxury ports thriving, Sofia.", delta: 14, mood: 'intrigued', reply: "Flatterer! Prosperity is all about rhythm—and you certainly strike the right chord." },
+              { text: "Luxury goods are a waste of valuable cargo tonnage.", delta: -15, mood: 'hostile', reply: "How tragic to fly across the galaxy and never enjoy living." }
+            ]
+          },
+          {
+            prompt: "I broker deals worth millions of credits every week, yet nothing shines brighter than meeting someone who truly sees the woman behind the gold hoops.",
+            choices: [
+              { text: "You make it impossible to look at anyone else in the room.", delta: 20, mood: 'pulse', reply: "Keep looking at me like that and I'll cancel every contract on my slate." },
+              { text: "Your charm and sharp business sense are unbeatable.", delta: 14, mood: 'intrigued', reply: "And your perception is unmatched. We make quite a pair, don't we?" },
+              { text: "Just don't let charm cloud your profit margins.", delta: -10, mood: 'hostile', reply: "My margins are just fine, thank you." }
+            ]
+          },
+          {
+            prompt: "No contracts, no Guild ledgers, no docking timers—just you and me under the starlight. What do you say, partner?",
+            choices: [
+              { text: "Best deal in the universe, Sofia. I'm all yours.", delta: 20, mood: 'pulse', reply: "Signed, sealed, and unforgettable, cariño." },
+              { text: "Let's tour every pleasure port in the sector together.", delta: 14, mood: 'intrigued', reply: "With you beside me, every port will feel like paradise." },
+              { text: "Pleasant voyages, Sofia.", delta: -5, mood: 'steady', reply: "Until next time, friend." }
+            ]
+          }
+        ],
+        endingSummary: "Effortless glamour, laughter, and genuine passion united you and Sofia Reyes across the glittering resort worlds of Gemini."
+      },
+      {
+        id: 10, row: 2, col: 2, gender: 'MAN',
+        name: 'Magnus Krall',
+        callsign: 'IRON-11',
+        faction: "Mercenaries' Guild",
+        ship: 'Orion Heavy Assault',
+        role: 'Veteran Kilrathi-Border Mercenary',
+        appearance: 'Grey hair and full grey beard, scar over left eyebrow',
+        bio: 'With a silver-streaked beard and a jagged scar slicing through his left eyebrow from the Kilrathi skirmishes, Magnus is a gruff legend of the frontier who favors strong liquor, cured tobacco, and fierce loyalty.',
+        loveCargo: 'liquor',
+        likeCargo: 'tobacco',
+        hateCargo: 'holographics',
+        favBase: 'mining',
+        baseRapport: 40,
+        stages: [
+          {
+            prompt: "Most greenhorns take one look at my eyebrow scar and turn back toward Confed space. Either you're lost, or you've got iron in your spine. Which is it?",
+            choices: [
+              { text: "Came to share a drink with the toughest merc in Gemini.", delta: 20, mood: 'intrigued', reply: "Hah! Steady nerve and good manners. Pull up a crate—the Firekkan rye is strong." },
+              { text: "That scar tells a story of survival—and I like a survivor.", delta: 15, mood: 'pulse', reply: "Look at the fire in you! Careful, kid, this old wolf might start liking your company." },
+              { text: "Old mercs like you should retire before you get spaced.", delta: -15, mood: 'hostile', reply: "I'll outfly you with one thruster dead. Get out of my sight." }
+            ]
+          },
+          {
+            prompt: "Took this brow scar dragging a wounded wingman out of a burning Tarsus near Rygannon. Credits come and go, but you never leave your partner behind.",
+            choices: [
+              { text: "Loyalty like yours is worth more than a fleet of warships.", delta: 20, mood: 'intrigued', reply: "Aye. You've got the heart of a true wingman. That's rare out here." },
+              { text: "And who watches out for the man taking all the hits?", delta: 20, mood: 'pulse', reply: "...Nobody's asked me that in fifteen years. You're getting straight past my armor." },
+              { text: "Sounds like a costly tactical mistake.", delta: -15, mood: 'hostile', reply: "Save your spreadsheet math for the Guild clerks." }
+            ]
+          },
+          {
+            prompt: "I'm rough around the edges and built for heavy fire. Yet when you're around, I actually look forward to docking. Stay in my corner?",
+            choices: [
+              { text: "Always, Magnus. Through quiet ports and heavy fire alike.", delta: 20, mood: 'pulse', reply: "Then nothing in this sector can touch us. You have my oath." },
+              { text: "I'm proud to fly on your wing, Magnus.", delta: 14, mood: 'intrigued', reply: "And I'm proud to call you mine." },
+              { text: "Good hunting out there, veteran.", delta: -5, mood: 'steady', reply: "Stay sharp out in the black." }
+            ]
+          }
+        ],
+        endingSummary: "Behind the silver beard and battle-scarred brow beat a heart of solid iron. Magnus Krall swore his unbreakable loyalty to you."
+      },
+      {
+        id: 11, row: 2, col: 3, gender: 'MAN',
+        name: 'Liam O’Connor',
+        callsign: 'SPARK-12',
+        faction: 'Independent Free Trader',
+        ship: 'Tarsus Custom Tuned',
+        role: 'Jump-Drive Tuner & Salvage Prodigy',
+        appearance: 'Curly ginger/red hair, bright green eyes, light freckles',
+        bio: 'With curly ginger hair, bright green eyes, and freckles, Liam overclocks Tarsus jump drives in a cluttered docking bay. Enthusiastic, earnest, and slightly bashful, he treasures Brilliance isotopes and rare holographics.',
+        loveCargo: 'brilliance',
+        likeCargo: 'holographics',
+        hateCargo: 'tobacco',
+        favBase: 'refinery',
+        baseRapport: 55,
+        stages: [
+          {
+            prompt: "Whoa—watch the plasma torch! Sorry about the grease, I was just tuning my Tarsus's reactor manifolds! Did you need jump-drive repairs, or... did you come to see me?",
+            choices: [
+              { text: "Definitely came to see the smartest mechanic in the sector.", delta: 20, mood: 'pulse', reply: "M-me?! Okay, stay cool, Liam... Seriously, that just made my whole year!" },
+              { text: "Heard you squeezed twenty percent extra speed out of a stock Tarsus.", delta: 14, mood: 'intrigued', reply: "You heard about that?! Look, I bypassed the secondary coolant loop—check this out!" },
+              { text: "Your hangar bay is a complete hazard zone.", delta: -10, mood: 'hostile', reply: "Aw, man... it's organized chaos, I swear!" }
+            ]
+          },
+          {
+            prompt: "Growing up on a dusty mining rock, I dreamed of owning my own ship. Now I'm flying the stars—and talking to someone amazing without tripping over my boots!",
+            choices: [
+              { text: "You belong out here more than anyone, Liam. Never doubt it.", delta: 20, mood: 'pulse', reply: "When you smile at me like that, I feel like I could outrun a Kilrathi cruiser!" },
+              { text: "Your passion makes every jump feel like a grand adventure.", delta: 14, mood: 'intrigued', reply: "Space is incredible! Having someone cool to share it with makes it twice as bright." },
+              { text: "Just don't blow up your reactor with those mods.", delta: -10, mood: 'hostile', reply: "My math is solid, I promise!" }
+            ]
+          },
+          {
+            prompt: "I machined this tiny star-charm out of salvaged hull titanium during my break. It's a bit nerdy, I know, but... I wanted you to have it.",
+            choices: [
+              { text: "It's my favorite treasure in Gemini, Liam. Put it on me?", delta: 20, mood: 'pulse', reply: "Really?! Best shore leave in galactic history! I'm never forgetting tonight!" },
+              { text: "Your craftsmanship is awesome. Thank you, Liam.", delta: 14, mood: 'intrigued', reply: "Anytime! Whenever you look at it, know I've got your back." },
+              { text: "That's sweet, kid. Keep up the wrench work.", delta: -10, mood: 'hostile', reply: "K-kid? Oh... yeah, sure. See you around." }
+            ]
+          }
+        ],
+        endingSummary: "Bright, earnest, and endlessly inventive—Liam O'Connor gave you his whole heart and a custom-tuned starship ready for every horizon."
+      },
+
+      // ROW 3
+      {
+        id: 12, row: 3, col: 0, gender: 'WOMAN',
+        name: 'Maya Navarro',
+        callsign: 'STAR-13',
+        faction: 'Independent Free Trader',
+        ship: 'Galaxy Explorer',
+        role: 'Jump-Point Cartographer & Scout',
+        appearance: 'Dark wavy hair, gold hoop earrings, warm dark eyes',
+        bio: 'With lush dark waves, gold hoop earrings, and warm dark eyes, Maya charts unstable jump points on the edge of the Gemini Sector. Soulful and grounded, she loves rare holographics, fresh grain, and quiet twilight skies.',
+        loveCargo: 'holographics',
+        likeCargo: 'grain',
+        hateCargo: 'liquor',
+        favBase: 'agricultural',
+        baseRapport: 50,
+        stages: [
+          {
+            prompt: "Step softly—I'm calibrating fresh jump-point telemetry from the outer rim. Come look at the nebula spectrum on this holo-display; isn't it breathtaking?",
+            choices: [
+              { text: "The nebula is gorgeous, though the cartographer steals the spotlight.", delta: 20, mood: 'pulse', reply: "Now you're making me blush in front of a billion-year-old star. Stay right beside me." },
+              { text: "Charting uncharted jump points takes true explorer's courage.", delta: 14, mood: 'intrigued', reply: "Somebody has to map the path so others can travel safely!" },
+              { text: "Just tell me if there are pirates on that jump route.", delta: -10, mood: 'hostile', reply: "Not everything in space is a gunfight, pilot. Take a breath and look." }
+            ]
+          },
+          {
+            prompt: "Most privateers jump from port to port so fast they never notice the beauty between systems. Thank you for slowing down with me tonight.",
+            choices: [
+              { text: "Anywhere with you is worth slowing down for, Maya.", delta: 20, mood: 'pulse', reply: "You speak straight to the soul... I don't want this shore leave to end." },
+              { text: "You bring wonder back to deep-space travel.", delta: 14, mood: 'intrigued', reply: "And you make me feel truly understood. That's rarer than Brilliance." },
+              { text: "Time is credits in the trade lanes, Maya.", delta: -10, mood: 'hostile', reply: "Credits can't buy a sunrise over a new world." }
+            ]
+          },
+          {
+            prompt: "I've mapped a hundred jump points, yet I've never felt more certain of my coordinates than I do right now. Are we on the same star-chart?",
+            choices: [
+              { text: "Same chart, same coordinates, same destination—together.", delta: 20, mood: 'pulse', reply: "Then let's explore the rest of our lives side by side." },
+              { text: "You're my favorite discovery in the Gemini Sector.", delta: 14, mood: 'intrigued', reply: "And you are mine, completely." },
+              { text: "Safe mapping out there, Maya.", delta: -5, mood: 'steady', reply: "Clear skies to you, my friend." }
+            ]
+          }
+        ],
+        endingSummary: "Through starlight and unhurried grace, you and Maya Navarro charted a constellation belonging exclusively to the two of you."
+      },
+      {
+        id: 13, row: 3, col: 1, gender: 'MAN',
+        name: 'Brock Callahan',
+        callsign: 'GOLIATH-14',
+        faction: "Mercenaries' Guild",
+        ship: 'Orion Heavy Gunship',
+        role: 'Heavy Turret Gunner & Ore Guard',
+        appearance: 'Short cropped light-brown buzzcut, heavy brow, broad jaw',
+        bio: 'Built like an armored bulkhead with a close-cropped buzzcut and broad jaw, Brock mans heavy turrets on mining convoys—yet he loves simple hearty food, rescues stray station cats, and has a heart of pure gold.',
+        loveCargo: 'generic_food',
+        likeCargo: 'grain',
+        hateCargo: 'furs',
+        favBase: 'mining',
+        baseRapport: 45,
+        stages: [
+          {
+            prompt: "Uh... hey there. Most folks cross to the other side of the docking bay when they see my size. Did my Orion block your landing pad?",
+            choices: [
+              { text: "Not at all—I came to meet the hero who saved that trapped mining crew.", delta: 20, mood: 'pulse', reply: "Y-you heard about that? Aw, man, my ears are burning. Nobody ever comes over just to talk!" },
+              { text: "I don't judge by armor plating. How's your shore leave going?", delta: 14, mood: 'intrigued', reply: "Way better now! Pull up a chair—I actually baked fresh ration-tarts in my galley." },
+              { text: "Just keep your heavy gunship clear of the main lane.", delta: -15, mood: 'hostile', reply: "Yeah... got it. Always out of the way. Story of my life." }
+            ]
+          },
+          {
+            prompt: "People see the buzzcut and the square jaw and think I'm spoiling for a brawl. Truth is, I only learned to shoot heavy turrets so nobody around me ever gets hurt.",
+            choices: [
+              { text: "Gentle strength is the rarest kind in the galaxy, Brock.", delta: 20, mood: 'pulse', reply: "Gosh... if you keep saying things like that, I'm gonna cook for you every single day." },
+              { text: "Anyone who knows you knows you're the heart of the convoy.", delta: 14, mood: 'intrigued', reply: "Thanks, partner. Having someone in my corner means everything." },
+              { text: "A mercenary should look intimidating—it's good for business.", delta: -10, mood: 'hostile', reply: "Maybe in a firefight. Not when you just want someone to smile back." }
+            ]
+          },
+          {
+            prompt: "I'm not great with fancy core-world speeches. I just know that when you're around, I don't feel like a hired gun—I just feel like me. Can I stick with you?",
+            choices: [
+              { text: "I wouldn't trade you for an entire armada, Brock.", delta: 20, mood: 'pulse', reply: "Best day of my life! I'll keep you safe forever, I swear it." },
+              { text: "You're one of a kind, Brock. Always welcome on my wing.", delta: 14, mood: 'intrigued', reply: "Right back at you, partner. Always." },
+              { text: "Good work out there, gunner.", delta: -5, mood: 'steady', reply: "Thanks, pilot. Have a good flight." }
+            ]
+          }
+        ],
+        endingSummary: "Behind the towering frame and armored silhouette, you discovered Brock Callahan's boundless kindness—gaining a gentle giant who treasures you above all."
+      },
+      {
+        id: 14, row: 3, col: 2, gender: 'WOMAN',
+        name: 'Evelyn Voss',
+        callsign: 'CROWN-15',
+        faction: "Merchants' Guild",
+        ship: 'Galaxy Executive Cruiser',
+        role: 'Guild High Councilor & Trade Baroness',
+        appearance: 'Silver-white wavy bob hair, piercing blue eyes, poised features',
+        bio: 'With an immaculate silver-white wavy bob and crystalline blue eyes, Guild Councilor Evelyn Voss controls lucrative trade charters across New Constantinople and Jolson. Refined, razor-witted, and captivated by bold equals.',
+        loveCargo: 'brilliance',
+        likeCargo: 'furs',
+        hateCargo: 'generic_food',
+        favBase: 'pleasure',
+        baseRapport: 40,
+        stages: [
+          {
+            prompt: "Shore leave is a scarce commodity, privateer. Few pilots possess the audacity to approach a High Councilor's table uninvited. Impress me.",
+            choices: [
+              { text: "The highest profits—and best company—aren't found on approved itineraries.", delta: 20, mood: 'pulse', reply: "Oh, very well played. Audacity paired with poise—my evening just became infinitely more interesting." },
+              { text: "Your trade tariffs stabilized the entire New Constantinople exchange.", delta: 14, mood: 'intrigued', reply: "You have an eye for elegance in economics. Sit—tell me how you'd expand our outer-rim routes." },
+              { text: "Apologies, Councilor—I'll file a formal request with your clerk.", delta: -15, mood: 'hostile', reply: "If you retreat at the first challenge, you'll never survive high commerce." }
+            ]
+          },
+          {
+            prompt: "When you hold a seat on the Guild Council, everyone tells you what you want to hear. I've missed the thrill of someone who treats me as a woman rather than a title.",
+            choices: [
+              { text: "Right now, I only see Evelyn—and she's extraordinary.", delta: 20, mood: 'pulse', reply: "Careful... speak to me like that and you'll ruin every other captain in Gemini for me." },
+              { text: "Candor is the highest respect I can offer you.", delta: 14, mood: 'intrigued', reply: "And that is precisely why I trust you above my entire board." },
+              { text: "Titles exist to maintain Guild hierarchy.", delta: -10, mood: 'hostile', reply: "How painfully predictable. Leave the lectures to the bureaucrats." }
+            ]
+          },
+          {
+            prompt: "I choose my business partners with extreme care, and my heart with even greater precision. Step beside me—not behind me—as we claim the stars.",
+            choices: [
+              { text: "Side by side, Evelyn. Always as equals.", delta: 20, mood: 'pulse', reply: "Magnificent. Together, there isn't a sector in this galaxy we cannot own." },
+              { text: "It's the privilege of a lifetime to stand with you.", delta: 14, mood: 'intrigued', reply: "And mine to have found you. Here is to our shared horizon." },
+              { text: "Profitable quarters, Councilor Voss.", delta: -5, mood: 'steady', reply: "And to you, captain." }
+            ]
+          }
+        ],
+        endingSummary: "You met the regal brilliance of Councilor Evelyn Voss without flinching—earning a place not in her shadow, but right beside her throne among the stars."
+      },
+      {
+        id: 15, row: 3, col: 3, gender: 'MAN',
+        name: 'Dante Thorne',
+        callsign: 'SHADOW-16',
+        faction: 'Firekkan / Border Pirates',
+        ship: 'Centurion Stealth Custom',
+        role: 'Covert Broker & Rim Corsair',
+        appearance: 'Dark wavy hair, full dark beard, intense blue eyes',
+        bio: 'With thick dark waves, a neatly trimmed full beard, and striking blue eyes, Dante operates out of hidden asteroid bases like Pentonville and Rygannon. Quietly magnetic, deeply intense, and fiercely devoted once won.',
+        loveCargo: 'liquor',
+        likeCargo: 'furs',
+        hateCargo: 'grain',
+        favBase: 'pirate',
+        baseRapport: 45,
+        stages: [
+          {
+            prompt: "Most pilots dock at Pentonville and keep their eyes on their boots. Either you're working for Confed Intelligence... or you were specifically looking for me.",
+            choices: [
+              { text: "No Confed badge—I was definitely looking for you, Dante.", delta: 20, mood: 'pulse', reply: "...Direct and fearless. In my line of work, that's dangerous. On shore leave, it's irresistible." },
+              { text: "Word on the rim is you're the only broker who keeps his word.", delta: 14, mood: 'intrigued', reply: "Reputation is the only currency that matters outside Confed space. Have a seat." },
+              { text: "Just passing through this pirate dump for fuel.", delta: -15, mood: 'hostile', reply: "Then top off your tanks and jump before someone claims your hull." }
+            ]
+          },
+          {
+            prompt: "When you spend years running covert jump lanes beyond Confed law, you start forgetting what peace feels like. Until someone looks at you and sees the real man.",
+            choices: [
+              { text: "You never have to wear a mask with me, Dante.", delta: 20, mood: 'pulse', reply: "You have no idea what those words do to me... Stay close tonight." },
+              { text: "Honor exists on the rim just as much as on the core worlds.", delta: 14, mood: 'intrigued', reply: "Coming from you, that means more than a chest of Brilliance." },
+              { text: "Outlaws always pay the price eventually.", delta: -15, mood: 'hostile', reply: "Save the sermon for the Retros, friend." }
+            ]
+          },
+          {
+            prompt: "I've flown through fire across every hidden jump point in Gemini without looking back. For the first time, I want a home port to return to. Will you be mine?",
+            choices: [
+              { text: "Always, Dante. Come back to me after every jump.", delta: 20, mood: 'pulse', reply: "Nothing in the universe could keep me away. You have my heart, completely." },
+              { text: "No matter how far the rim takes you, I'll be on your wing.", delta: 14, mood: 'intrigued', reply: "Then I'm already home." },
+              { text: "Watch the patrol sensors out there, Dante.", delta: -5, mood: 'steady', reply: "Always do. Safe flying." }
+            ]
+          }
+        ],
+        endingSummary: "Out of the hidden jump lanes of the outer rim, Dante Thorne found his true home in your arms—bound by unbreakable trust and smoldering devotion."
+      }
+    ];
+
+    /**
+     * Persistent Game State
+     */
+    const STORAGE_KEY = 'gemini_sector_privateer_save_v1';
+    let gameState = {
+      creds: 1500,
+      rapport: {},
+      bonded: {},
+      filter: 'ALL',
+      soundOn: true
+    };
+
+    // Active Rendezvous Session State
+    let activeCharId = null;
+    let modalCharId = null;
+    let currentStageIdx = 0;
+    let selectedBaseId = 'refinery';
+    let currentMood = 'steady';
+    let stageAnswered = false;
+    let stageGifted = false;
+    let typewriterTimer = null;
+    let fullDialogueStr = '';
+    let slicedPortraits = {};
+
+    /**
+     * Web Audio API Retro 1993 PC Sound Effects (Zero external dependencies)
+     */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSfx(type) {
+      if (!gameState.soundOn) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const playTone = (freq, dur, wave = 'square', gainVal = 0.045, delay = 0) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + delay);
+          gain.gain.setValueAtTime(gainVal, now + delay);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + delay);
+          osc.stop(now + delay + dur);
+        };
+
+        if (type === 'click') {
+          playTone(680, 0.05, 'square', 0.035);
+        } else if (type === 'jump') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(110, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.42);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.46);
+        } else if (type === 'cargo') {
+          playTone(440, 0.08, 'triangle', 0.05, 0);
+          playTone(660, 0.12, 'triangle', 0.05, 0.08);
+        } else if (type === 'positive') {
+          playTone(523.25, 0.09, 'triangle', 0.05, 0);
+          playTone(659.25, 0.09, 'triangle', 0.05, 0.08);
+          playTone(783.99, 0.14, 'triangle', 0.05, 0.16);
+        } else if (type === 'pulse') {
+          playTone(587.33, 0.08, 'triangle', 0.055, 0);
+          playTone(739.99, 0.08, 'triangle', 0.055, 0.07);
+          playTone(880.00, 0.08, 'triangle', 0.055, 0.14);
+          playTone(1174.66, 0.18, 'triangle', 0.055, 0.21);
+        } else if (type === 'negative') {
+          playTone(240, 0.12, 'sawtooth', 0.045, 0);
+          playTone(185, 0.18, 'sawtooth', 0.045, 0.11);
+        } else if (type === 'ending') {
+          [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+            playTone(f, 0.22, 'triangle', 0.055, i * 0.1);
+          });
+        }
+      } catch (e) {
+        // Ignore browser autoplay restrictions until first user interaction
+      }
+    }
+
+    function toggleAudio() {
+      gameState.soundOn = !gameState.soundOn;
+      document.getElementById('audio-label').textContent = gameState.soundOn ? '[COM: ON]' : '[COM: OFF]';
+      document.getElementById('btn-audio-toggle').classList.toggle('text-slate-500', !gameState.soundOn);
+      document.getElementById('btn-audio-toggle').classList.toggle('text-[#38d9f5]', gameState.soundOn);
+      if (gameState.soundOn) playSfx('click');
+      saveState();
+    }
+
+    /**
+     * Load & Save State
+     */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          gameState = { ...gameState, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+      CHARACTERS.forEach(c => {
+        if (typeof gameState.rapport[c.id] !== 'number') {
+          gameState.rapport[c.id] = c.baseRapport;
+        }
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+      updateTopTelemetry();
+    }
+
+    function updateTopTelemetry() {
+      document.getElementById('hud-creds').textContent = gameState.creds;
+      const bondedCount = Object.values(gameState.bonded).filter(Boolean).length;
+      document.getElementById('hud-bonded-count').textContent = `${bondedCount}/16`;
+      document.getElementById('audio-label').textContent = gameState.soundOn ? '[COM: ON]' : '[COM: OFF]';
+    }
+
+    /**
+     * Exact 4x4 Sprite Sheet Slicing (HTML5 Canvas + CSS Fallback)
+     */
+    function preloadCanvasSlices() {
+      const img = new Image();
+      img.src = 'date-commander.jpeg';
+      img.onload = () => {
+        try {
+          const tileW = Math.floor(img.naturalWidth / 4);
+          const tileH = Math.floor(img.naturalHeight / 4);
+          CHARACTERS.forEach(c => {
+            const canvas = document.createElement('canvas');
+            canvas.width = tileW;
+            canvas.height = tileH;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(
+              img,
+              c.col * tileW,
+              c.row * tileH,
+              tileW,
+              tileH,
+              0,
+              0,
+              tileW,
+              tileH
+            );
+            slicedPortraits[c.id] = canvas.toDataURL('image/jpeg', 0.94);
+          });
+          renderRoster();
+        } catch (err) {
+          // CSS percentage cropping handles rendering seamlessly
+        }
+      };
+    }
+
+    function applyPortraitToElement(el, charObj) {
+      if (!el || !charObj) return;
+      if (slicedPortraits[charObj.id]) {
+        el.style.backgroundImage = `url('${slicedPortraits[charObj.id]}')`;
+        el.style.backgroundSize = 'cover';
+        el.style.backgroundPosition = 'center center';
+      } else {
+        const xPct = (charObj.col * 100) / 3;
+        const yPct = (charObj.row * 100) / 3;
+        el.style.backgroundImage = `url('date-commander.jpeg')`;
+        el.style.backgroundSize = '400% 400%';
+        el.style.backgroundPosition = `${xPct.toFixed(4)}% ${yPct.toFixed(4)}%`;
+      }
+    }
+
+    /**
+     * Helper Lookups
+     */
+    function getCommodityName(id) {
+      const found = COMMODITIES.find(c => c.id === id);
+      return found ? found.name : id;
+    }
+
+    function getBaseObj(id) {
+      return BASE_TYPES.find(b => b.id === id) || BASE_TYPES[0];
+    }
+
+    /**
+     * Roster Rendering & Filtering
+     */
+    function setFilter(filterType) {
+      playSfx('click');
+      gameState.filter = filterType;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('border-[#ffb000]', 'bg-[#ffb000]/15', 'text-[#ffb000]', 'font-bold');
+        btn.classList.add('border-[#24323f]', 'bg-[#0e1318]', 'text-slate-400');
+      });
+      const activeBtn = document.getElementById(`filter-${filterType}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('border-[#24323f]', 'bg-[#0e1318]', 'text-slate-400');
+        activeBtn.classList.add('border-[#ffb000]', 'bg-[#ffb000]/15', 'text-[#ffb000]', 'font-bold');
+      }
+      renderRoster();
+    }
+
+    function renderRoster() {
+      const grid = document.getElementById('roster-grid');
+      grid.innerHTML = '';
+
+      const filtered = CHARACTERS.filter(c => {
+        if (gameState.filter === 'MAN') return c.gender === 'MAN';
+        if (gameState.filter === 'WOMAN') return c.gender === 'WOMAN';
+        if (gameState.filter === 'BONDED') return !!gameState.bonded[c.id];
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full mfd-panel p-10 text-center space-y-2">
+            <div class="font-crt text-[#ffb000] text-sm">[!] NO WINGMATES LOGGED IN THIS SECTOR FILTER</div>
+            <p class="text-xs text-slate-400">Complete a 3-stage Shore Leave run with 75%+ Rapport to earn Wingmate status.</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(char => {
+        const rapport = gameState.rapport[char.id] ?? char.baseRapport;
+        const isBonded = !!gameState.bonded[char.id];
+        const genderBadge = char.gender === 'WOMAN'
+          ? 'text-[#ffb000] border-[#ffb000]/40 bg-[#ffb000]/10'
+          : 'text-[#38d9f5] border-[#38d9f5]/40 bg-[#38d9f5]/10';
+        const favBase = getBaseObj(char.favBase);
+
+        const card = document.createElement('div');
+        card.className = 'roster-card mfd-panel p-3.5 cursor-pointer flex flex-col justify-between';
+        card.onclick = () => openDossierModal(char.id);
+
+        card.innerHTML = `
+          <div>
+            <div class="relative mb-3">
+              <div id="roster-portrait-${char.id}" class="sprite-portrait w-full border border-[#24323f]"></div>
+              
+              <span class="absolute top-2 left-2 px-1.5 py-0.5 bg-black/85 border border-[#24323f] font-crt text-[10px] text-slate-300">
+                [${char.row},${char.col}]
+              </span>
+
+              <div class="absolute top-2 right-2 flex items-center gap-1">
+                ${isBonded ? `<span class="px-1.5 py-0.5 bg-[#38f274] text-black font-crt text-[10px] font-bold">&lt;3 WINGMATE</span>` : ''}
+                <span class="px-1.5 py-0.5 border font-crt text-[10px] font-bold ${genderBadge}">
+                  ${char.gender === 'WOMAN' ? 'F' : 'M'}
+                </span>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-1 font-crt text-[10px]">
+                <span class="text-[#ffb000]">${char.callsign}</span>
+                <span class="text-[#38d9f5] truncate">${char.faction}</span>
+              </div>
+              <h3 class="font-hud font-bold text-sm sm:text-base text-white leading-tight truncate">${char.name}</h3>
+              <p class="text-xs text-slate-400 truncate">${char.ship}</p>
+              <div class="pt-1 font-crt text-[10px] text-slate-300 flex items-center justify-between">
+                <span>LOVES: <span class="text-[#38f274]">${getCommodityName(char.loveCargo)}</span></span>
+                <span>PORT: <span class="text-[#ffb000]">${favBase.name.split(' ')[0]}</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-[#24323f]">
+            <div class="flex justify-between items-center text-[11px] font-crt mb-1">
+              <span class="text-slate-400">RAPPORT</span>
+              <span class="${isBonded ? 'text-[#38f274] font-bold' : 'text-[#ffb000]'}">${rapport}%</span>
+            </div>
+            <div class="w-full h-1.5 bg-[#06080a] overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-[#ff3b3b] via-[#ffb000] to-[#38f274]" style="width: ${rapport}%"></div>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+        applyPortraitToElement(document.getElementById(`roster-portrait-${char.id}`), char);
+      });
+    }
+
+    /**
+     * Dossier Modal Handlers
+     */
+    function openDossierModal(charId) {
+      playSfx('click');
+      modalCharId = charId;
+      const char = CHARACTERS.find(c => c.id === charId);
+      if (!char) return;
+
+      const rapport = gameState.rapport[char.id] ?? char.baseRapport;
+      const favBase = getBaseObj(char.favBase);
+      applyPortraitToElement(document.getElementById('modal-portrait'), char);
+
+      document.getElementById('modal-grid-pos').textContent = `NODE [${char.row},${char.col}] // ${char.callsign}`;
+      document.getElementById('modal-gender-tag').textContent = `PILOT // ${char.gender}`;
+      document.getElementById('modal-faction').textContent = char.faction.toUpperCase();
+      document.getElementById('modal-ship').textContent = char.ship.toUpperCase();
+      document.getElementById('modal-name').textContent = char.name;
+      document.getElementById('modal-role').textContent = `${char.role} — (${char.appearance})`;
+      document.getElementById('modal-bio').textContent = char.bio;
+      document.getElementById('modal-cargo-prefs').textContent = `Loves: ${getCommodityName(char.loveCargo)} (+25) | Likes: ${getCommodityName(char.likeCargo)} (+12)`;
+      document.getElementById('modal-cargo-hate').textContent = `Despises: ${getCommodityName(char.hateCargo)} (-10)`;
+      document.getElementById('modal-fav-base').textContent = favBase.name.toUpperCase();
+      document.getElementById('modal-rapport').textContent = `${rapport}%`;
+
+      const modal = document.getElementById('dossier-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDossierModal() {
+      playSfx('click');
+      const modal = document.getElementById('dossier-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openNavMapFromModal() {
+      if (modalCharId === null) return;
+      activeCharId = modalCharId;
+      currentStageIdx = 0;
+      const char = CHARACTERS.find(c => c.id === activeCharId);
+      if ((gameState.rapport[activeCharId] ?? 0) < char.baseRapport) {
+        gameState.rapport[activeCharId] = char.baseRapport;
+      }
+      closeDossierModal();
+      openNavMapForStage(0);
+    }
+
+    /**
+     * Nav-Map Destination Selector + Jump Drive Flash Transition
+     */
+    function triggerJumpFlash(callback) {
+      playSfx('jump');
+      const flash = document.getElementById('jump-flash');
+      flash.classList.add('active');
+      setTimeout(() => {
+        if (callback) callback();
+        flash.classList.remove('active');
+      }, 280);
+    }
+
+    function openNavMapForStage(stageIdx) {
+      currentStageIdx = stageIdx;
+      const char = CHARACTERS.find(c => c.id === activeCharId);
+      const favBase = getBaseObj(char.favBase);
+
+      applyPortraitToElement(document.getElementById('navmap-target-portrait'), char);
+      document.getElementById('navmap-header-status').textContent = `TARGET WINGMATE: ${char.name.toUpperCase()} // STAGE ${stageIdx + 1} JUMP`;
+      document.getElementById('navmap-stage-num').textContent = stageIdx + 1;
+      document.getElementById('navmap-target-name').textContent = `${char.name} (${char.callsign})`;
+      document.getElementById('navmap-target-faction').textContent = `${char.faction} // ${char.ship}`;
+      document.getElementById('navmap-target-hint').textContent = `FAVORED PORT: ${favBase.name.toUpperCase()}`;
+
+      const grid = document.getElementById('base-selection-grid');
+      grid.innerHTML = '';
+
+      BASE_TYPES.forEach(base => {
+        const isFav = char.favBase === base.id;
+        const card = document.createElement('button');
+        card.className = `text-left mfd-panel ${base.bgClass} p-4 border ${isFav ? 'border-[#38f274]' : 'border-[#24323f]'} hover:border-[#ffb000] transition flex flex-col justify-between space-y-3 group`;
+        card.onclick = () => selectDestinationBase(base.id);
+
+        card.innerHTML = `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between font-crt text-[11px]">
+              <span class="text-[#ffb000] font-bold">[NAV-BEACON]</span>
+              ${isFav
+                ? `<span class="px-2 py-0.5 bg-[#38f274]/20 border border-[#38f274]/50 text-[#38f274] font-bold">[+12 FAVORED PORT]</span>`
+                : `<span class="text-slate-400">STANDARD DOCK</span>`
+              }
+            </div>
+            <h3 class="font-hud text-base sm:text-lg font-bold text-white group-hover:text-[#ffb000] transition">${base.name}</h3>
+            <div class="font-crt text-[11px] text-[#38d9f5]">${base.examples}</div>
+            <p class="text-xs text-slate-300 leading-relaxed pt-1">${base.tagline}</p>
+          </div>
+          <div class="pt-2 border-t border-[#24323f]/80 font-crt text-xs text-[#ffb000] flex items-center justify-between">
+            <span>&gt;&gt; ENGAGE JUMP DRIVE</span>
+            <span>[ENTER]</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      switchView('navmap');
+    }
+
+    function selectDestinationBase(baseId) {
+      selectedBaseId = baseId;
+      triggerJumpFlash(() => {
+        switchView('date');
+        loadDateStage();
+      });
+    }
+
+    /**
+     * View Switching
+     */
+    function switchView(viewName) {
+      document.getElementById('view-roster').classList.add('hidden');
+      document.getElementById('view-navmap').classList.add('hidden');
+      document.getElementById('view-date').classList.add('hidden');
+      document.getElementById('view-ending').classList.add('hidden');
+
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+      if (viewName === 'roster') {
+        renderRoster();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Visual Novel Rendezvous Engine
+     */
+    function replayCurrentCharacter() {
+      if (activeCharId !== null) {
+        const char = CHARACTERS.find(c => c.id === activeCharId);
+        gameState.rapport[activeCharId] = char.baseRapport;
+        saveState();
+        openNavMapForStage(0);
+      }
+    }
+
+    function setMood(mood) {
+      currentMood = mood;
+      const frame = document.getElementById('date-portrait-frame');
+      const label = document.getElementById('date-mood-label');
+
+      frame.classList.remove('mood-steady', 'mood-intrigued', 'mood-pulse', 'mood-hostile');
+      frame.classList.add(`mood-${mood}`);
+
+      const moodMap = {
+        steady: { text: 'MOOD: STEADY', cls: 'bg-[#38d9f5]/15 text-[#38d9f5] border-[#38d9f5]/40' },
+        intrigued: { text: 'MOOD: INTRIGUED [+]', cls: 'bg-[#38f274]/15 text-[#38f274] border-[#38f274]/40' },
+        pulse: { text: 'MOOD: PULSE SPIKE <3', cls: 'bg-[#ffb000]/20 text-[#ffb000] border-[#ffb000]/50' },
+        hostile: { text: 'MOOD: GUARDED [-]', cls: 'bg-[#ff3b3b]/20 text-[#ff3b3b] border-[#ff3b3b]/50' }
+      };
+
+      const cfg = moodMap[mood] || moodMap.steady;
+      label.textContent = cfg.text;
+      label.className = `px-2 py-0.5 border ${cfg.cls}`;
+    }
+
+    function updateRapportUI(delta = 0) {
+      const char = CHARACTERS.find(c => c.id === activeCharId);
+      let val = gameState.rapport[char.id] ?? char.baseRapport;
+      val = Math.max(0, Math.min(100, val + delta));
+      gameState.rapport[char.id] = val;
+      saveState();
+
+      document.getElementById('date-affection-text').textContent = `${val}%`;
+      document.getElementById('date-affection-bar').style.width = `${val}%`;
+
+      if (delta !== 0) {
+        const container = document.getElementById('delta-toast-container');
+        const toast = document.createElement('div');
+        toast.className = `delta-toast px-2.5 py-1 bg-black/90 border ${delta > 0 ? 'text-[#38f274] border-[#38f274]/60' : 'text-[#ff3b3b] border-[#ff3b3b]/60'}`;
+        toast.textContent = delta > 0 ? `+${delta} RAPPORT` : `${delta} RAPPORT`;
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 1450);
+      }
+    }
+
+    function typewriteDialogue(text) {
+      clearInterval(typewriterTimer);
+      fullDialogueStr = text;
+      const target = document.getElementById('date-dialogue-text');
+      target.textContent = '';
+      let idx = 0;
+
+      typewriterTimer = setInterval(() => {
+        if (idx < fullDialogueStr.length) {
+          target.textContent += fullDialogueStr.charAt(idx);
+          idx++;
+        } else {
+          clearInterval(typewriterTimer);
+        }
+      }, 15);
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#view-date') && fullDialogueStr) {
+        const target = document.getElementById('date-dialogue-text');
+        if (target && target.textContent.length < fullDialogueStr.length && !e.target.closest('button')) {
+          clearInterval(typewriterTimer);
+          target.textContent = fullDialogueStr;
+        }
+      }
+    });
+
+    function loadDateStage() {
+      const char = CHARACTERS.find(c => c.id === activeCharId);
+      const stage = char.stages[currentStageIdx];
+      const base = getBaseObj(selectedBaseId);
+      stageAnswered = false;
+      stageGifted = false;
+
+      applyPortraitToElement(document.getElementById('date-portrait-sprite'), char);
+
+      // Apply selected base background theme to dialogue panel
+      const panel = document.getElementById('date-dialogue-panel');
+      BASE_TYPES.forEach(b => panel.classList.remove(b.bgClass));
+      panel.classList.add(base.bgClass);
+
+      document.getElementById('date-char-callsign').textContent = `${char.callsign} // ${char.gender}`;
+      document.getElementById('date-char-name').textContent = char.name;
+      document.getElementById('date-char-role').textContent = `${char.faction.toUpperCase()} // ${char.ship.toUpperCase()}`;
+      document.getElementById('date-base-sector').textContent = base.examples.split('//')[0].trim().toUpperCase();
+      document.getElementById('date-grid-coord').textContent = `NODE [${char.row},${char.col}]`;
+
+      document.getElementById('date-location-badge').textContent = `PORT: ${base.name.toUpperCase()}`;
+      document.getElementById('date-stage-badge').textContent = `STAGE ${currentStageIdx + 1} / 3`;
+      document.getElementById('date-turn-indicator').textContent = `RENDEZVOUS STAGE ${currentStageIdx + 1} OF 3`;
+
+      // Base Compatibility Bonus Check
+      const isFavBase = char.favBase === base.id;
+      const baseNote = isFavBase
+        ? `[FAVORED PORT +12 RAPPORT] ${base.ambiance} ${char.name} looks right at home here.`
+        : `${base.ambiance}`;
+
+      document.getElementById('date-scene-context').textContent = `> ${baseNote}`;
+      setMood(isFavBase ? 'intrigued' : 'steady');
+      updateRapportUI(isFavBase ? 12 : 0);
+      renderCargoHoldList();
+      typewriteDialogue(stage.prompt);
+
+      const choicesBox = document.getElementById('date-choices-container');
+      choicesBox.innerHTML = '';
+
+      stage.choices.forEach((choice, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left p-3.5 sm:p-4 bg-[#0e1318] hover:bg-[#16202a] border border-[#24323f] hover:border-[#ffb000] transition flex items-start gap-3 group';
+        btn.innerHTML = `
+          <span class="font-crt text-xs text-[#ffb000] group-hover:text-[#38d9f5] font-bold mt-0.5">[0${idx + 1}]</span>
+          <span class="text-sm sm:text-base text-slate-200 group-hover:text-white">${choice.text}</span>
+        `;
+        btn.onclick = () => selectDialogueChoice(choice);
+        choicesBox.appendChild(btn);
+      });
+    }
+
+    function selectDialogueChoice(choice) {
+      if (stageAnswered) return;
+      stageAnswered = true;
+
+      if (choice.mood === 'pulse') playSfx('pulse');
+      else if (choice.delta > 0) playSfx('positive');
+      else playSfx('negative');
+
+      setMood(choice.mood);
+      updateRapportUI(choice.delta);
+      typewriteDialogue(choice.reply);
+
+      const choicesBox = document.getElementById('date-choices-container');
+      const isLastStage = currentStageIdx >= 2;
+
+      choicesBox.innerHTML = `
+        <div class="p-4 bg-[#06080a] border border-[#24323f] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="font-crt text-xs ${choice.delta > 0 ? 'text-[#38f274]' : 'text-[#ff3b3b]'}">
+            ${choice.delta > 0 ? '[+] RAPPORT TELEMETRY INCREASED' : '[-] SHIELD FRICTION DETECTED'}
+          </div>
+          <button onclick="advanceDateStage()" class="px-5 py-2.5 bg-[#ffb000] hover:bg-[#ffca45] text-black font-crt text-xs font-bold tracking-wider transition">
+            ${isLastStage ? '&gt;&gt; COMPLETE SHORE LEAVE DEBRIEF' : '&gt;&gt; CHART JUMP TO NEXT PORT'}
+          </button>
+        </div>
+      `;
+    }
+
+    function advanceDateStage() {
+      playSfx('click');
+      if (currentStageIdx < 2) {
+        openNavMapForStage(currentStageIdx + 1);
+      } else {
+        showEndingScreen();
+      }
+    }
+
+    /**
+     * Cargo Hold / Commodity Gifting System
+     */
+    function renderCargoHoldList() {
+      const list = document.getElementById('cargo-gifts-list');
+      list.innerHTML = '';
+
+      COMMODITIES.forEach(item => {
+        const disabled = stageGifted || gameState.creds < item.cost;
+        const btn = document.createElement('button');
+        btn.disabled = disabled;
+        btn.className = `w-full text-left px-3 py-2 border font-crt text-xs flex items-center justify-between transition ${
+          stageGifted
+            ? 'bg-[#06080a] border-[#1a222b] text-slate-600 cursor-not-allowed'
+            : gameState.creds >= item.cost
+              ? 'bg-[#06080a] hover:bg-[#141c24] border-[#24323f] hover:border-[#ffb000] text-slate-200'
+              : 'bg-[#06080a] border-[#1a222b] text-slate-600 cursor-not-allowed'
+        }`;
+
+        btn.innerHTML = `
+          <div class="pr-2">
+            <div class="font-bold ${disabled ? 'text-slate-500' : 'text-white'}">${item.name}</div>
+            <div class="text-[10px] text-slate-400 leading-tight">${item.desc}</div>
+          </div>
+          <span class="px-2 py-0.5 bg-[#0e1318] border border-[#ffb000]/40 text-[#ffb000] font-bold shrink-0">
+            ${stageGifted ? 'LOCKED' : `${item.cost} CR`}
+          </span>
+        `;
+
+        btn.onclick = () => transferCommodityGift(item);
+        list.appendChild(btn);
+      });
+    }
+
+    function transferCommodityGift(item) {
+      if (stageGifted || gameState.creds < item.cost) return;
+
+      gameState.creds -= item.cost;
+      stageGifted = true;
+      saveState();
+      renderCargoHoldList();
+
+      const char = CHARACTERS.find(c => c.id === activeCharId);
+      let delta = 5;
+      let mood = 'intrigued';
+      let reaction = `A canister of ${item.name}? That's a thoughtful gesture, captain. Appreciated.`;
+
+      if (char.loveCargo === item.id) {
+        delta = 25;
+        mood = 'pulse';
+        playSfx('pulse');
+        reaction = `Hold on... is that genuine ${item.name} from your cargo hold?! How did you know that's my absolute favorite commodity in Gemini?`;
+      } else if (char.likeCargo === item.id) {
+        delta = 12;
+        mood = 'intrigued';
+        playSfx('cargo');
+        reaction = `You transferred ${item.name} over to my ship? Good taste—this will definitely come in handy on the next run.`;
+      } else if (char.hateCargo === item.id) {
+        delta = -10;
+        mood = 'hostile';
+        playSfx('negative');
+        reaction = `${item.name}? Seriously? I dump that stuff out the airlock before jumping. Keep it in your own hold.`;
+      } else {
+        playSfx('cargo');
+      }
+
+      setMood(mood);
+      updateRapportUI(delta);
+      typewriteDialogue(reaction);
+    }
+
+    /**
+     * Final Debrief / Outcome Calculation
+     */
+    function showEndingScreen() {
+      const char = CHARACTERS.find(c => c.id === activeCharId);
+      const finalScore = gameState.rapport[char.id] ?? char.baseRapport;
+
+      let title = 'TRUSTED CO-PILOT';
+      let badge = '[+] SHORE LEAVE COMPLETE (+250 CR)';
+      let bonusCreds = 250;
+      let summary = '';
+
+      if (finalScore >= 75) {
+        title = 'WINGMATE FOR LIFE';
+        badge = '[<3] WINGMATE BOND UNLOCKED (+500 CR CONTRACT BONUS)';
+        bonusCreds = 500;
+        gameState.bonded[char.id] = true;
+        summary = char.endingSummary;
+        playSfx('ending');
+      } else if (finalScore >= 50) {
+        title = 'TRUSTED SECTOR ALLY';
+        badge = '[+] SOLID RAPPORT (+250 CR)';
+        bonusCreds = 250;
+        summary = `You and ${char.name} parted ways on strong terms aboard your ${char.ship}. Jump to their favored port or transfer their favorite cargo next time to reach 75%+ and unlock their permanent Wingmate Bond.`;
+        playSfx('positive');
+      } else {
+        title = 'AIRLOCKED // COLD VECTOR';
+        badge = '[!] LOW RAPPORT (+100 CR CONSOLATION)';
+        bonusCreds = 100;
+        summary = `Your comm frequencies never quite aligned with ${char.name}. Check their faction dossier for favored ports and preferred trade commodities before charting your next rendezvous.`;
+        playSfx('negative');
+      }
+
+      gameState.creds += bonusCreds;
+      saveState();
+
+      applyPortraitToElement(document.getElementById('ending-portrait'), char);
+      document.getElementById('ending-badge-tag').textContent = badge;
+      document.getElementById('ending-title').textContent = title;
+      document.getElementById('ending-char-title').textContent = `${char.name} // ${char.faction} (${char.ship})`;
+      document.getElementById('ending-final-score').textContent = `FINAL RAPPORT TELEMETRY: ${finalScore}% ${finalScore >= 75 ? '[WINGMATE STATUS ACHIEVED]' : '(75%+ REQUIRED FOR WINGMATE)'}`;
+      document.getElementById('ending-description').textContent = summary;
+
+      switchView('ending');
+    }
+
+    /**
+     * Reset Modal Controls
+     */
+    function openResetModal() {
+      playSfx('click');
+      const m = document.getElementById('reset-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      playSfx('click');
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmResetProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      gameState = {
+        creds: 1500,
+        rapport: {},
+        bonded: {},
+        filter: 'ALL',
+        soundOn: gameState.soundOn
+      };
+      CHARACTERS.forEach(c => {
+        gameState.rapport[c.id] = c.baseRapport;
+      });
+      saveState();
+      closeResetModal();
+      setFilter('ALL');
+      switchView('roster');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDossierModal();
+        closeResetModal();
+      }
+    });
+
+    // Boot Terminal
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateTopTelemetry();
+      renderRoster();
+      preloadCanvasSlices();
+    });
+  </script>
+</body>
+</html>
