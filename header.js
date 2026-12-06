@@ -11,7 +11,8 @@
         'ships': 'Ships and Weapons',
         'nomad_virtues': 'Nomad Virtues',
         'universe': 'Universe Browser',
-        'bridge': 'Operations Commander'
+        'bridge': 'Operations Commander',
+        'comic': 'Sunday Comics'
     };
 
     function injectHeader() {
@@ -57,6 +58,12 @@
         if (folderName === 'minerals') {
             header.innerHTML += `<p>Market-grade mineral registry. Prices fluctuate ±30% from base value.<br>
             All readings pulled from deep-field spectrograph scans.</p>`;
+        }
+
+        // Description for the Sunday comics archive
+        if (folderName === 'comic') {
+            header.innerHTML += `<p>Thrak of Clan Kilrah and Timmy, the most dangerous Terran larva
+            aboard the TCS Tiger's Claw. By McCall.</p>`;
         }
 
         // Remove existing header if it exists

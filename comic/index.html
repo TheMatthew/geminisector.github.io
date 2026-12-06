@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thrak &amp; Timmy — Sunday Comics — Gemini Sector</title>
+    <meta name="description" content="Thrak &amp; Timmy, the Confederation Dispatch Sunday comic strip. Read every episode of the Kilrathi warrior and his Terran larva sidekick aboard the TCS Tiger's Claw.">
+    <link rel="icon" type="image/x-icon" href="../images/favicon.gif">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        /* ── Masthead ─────────────────────────────────────────────────────────── */
+        .comic-masthead {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px 24px;
+            margin: 0 auto 28px;
+            padding: 10px 18px;
+            border-top: 1px solid rgba(242, 232, 213, 0.28);
+            border-bottom: 1px solid rgba(242, 232, 213, 0.28);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #b9a98a;
+        }
+
+        .comic-masthead .masthead-title {
+            color: #e9dcc0;
+            font-weight: 700;
+        }
+
+        .comic-intro {
+            max-width: 720px;
+            margin: 0 auto 34px;
+            text-align: center;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.92rem;
+            line-height: 1.8;
+            color: var(--text-color);
+        }
+
+        .comic-intro strong {
+            color: var(--accent-color);
+            font-weight: 400;
+        }
+
+        /* ── Reader shell ─────────────────────────────────────────────────────── */
+        .comic-reader {
+            background-color: var(--card-bg);
+            border: 1px solid var(--accent-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-glow);
+            padding: 20px;
+            margin-bottom: 40px;
+        }
+
+        .comic-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px 24px;
+            padding: 2px 4px 16px;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.18);
+            margin-bottom: 18px;
+        }
+
+        .comic-kicker {
+            display: block;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            margin-bottom: 4px;
+        }
+
+        .comic-bar h2 {
+            font-size: clamp(1.15rem, 3vw, 1.7rem);
+            color: var(--text-color);
+            line-height: 1.25;
+            margin: 0;
+        }
+
+        .comic-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-color);
+        }
+
+        .comic-bar-right .comic-full {
+            color: var(--text-color);
+            text-decoration: none;
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            border-radius: 50px;
+            padding: 6px 14px;
+            transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .comic-bar-right .comic-full:hover,
+        .comic-bar-right .comic-full:focus-visible {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: var(--shadow-glow-hover);
+        }
+
+        /* ── Stage ────────────────────────────────────────────────────────────── */
+        .comic-stage {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                radial-gradient(ellipse at center, rgba(0, 240, 255, 0.07), transparent 70%),
+                #0a0c14;
+            border-radius: calc(var(--border-radius) - 2px);
+            padding: 14px 64px;
+        }
+
+        .comic-frame {
+            margin: 0;
+            max-width: 100%;
+            background: #f4ecd8;
+            border-radius: 3px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .comic-frame img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 76vh;
+            transition: opacity 0.18s ease;
+            touch-action: pan-y;
+        }
+
+        .comic-frame img.is-loading {
+            opacity: 0.35;
+        }
+
+        .comic-credit {
+            margin: 0;
+            padding: 8px 12px 9px;
+            background: #f4ecd8;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.65rem;
+            line-height: 1.5;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-align: right;
+            color: #8a6a5a;
+        }
+
+        /* ── Flip buttons ─────────────────────────────────────────────────────── */
+        .comic-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid var(--accent-color);
+            background: rgba(11, 13, 23, 0.78);
+            color: var(--accent-color);
+            font-size: 1.7rem;
+            line-height: 1;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .comic-nav.prev { left: 8px; }
+        .comic-nav.next { right: 8px; }
+
+        .comic-nav:hover,
+        .comic-nav:focus-visible {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: var(--shadow-glow-hover);
+        }
+
+        .comic-nav:active {
+            transform: translateY(-50%) scale(0.94);
+        }
+
+        /* ── Filmstrip ────────────────────────────────────────────────────────── */
+        .comic-thumbs {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            padding: 4px 4px 10px;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-color) rgba(0, 240, 255, 0.08);
+        }
+
+        .comic-thumbs::-webkit-scrollbar { height: 6px; }
+        .comic-thumbs::-webkit-scrollbar-track { background: rgba(0, 240, 255, 0.08); border-radius: 99px; }
+        .comic-thumbs::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 99px; }
+
+        .comic-thumb {
+            position: relative;
+            flex: 0 0 auto;
+            width: 122px;
+            padding: 0;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 4px;
+            background: #0a0c14;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .comic-thumb img {
+            display: block;
+            width: 100%;
+            height: auto;
+            opacity: 0.8;
+            transition: opacity 0.2s ease;
+        }
+
+        .comic-thumb:hover,
+        .comic-thumb:focus-visible {
+            border-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .comic-thumb:hover img,
+        .comic-thumb:focus-visible img { opacity: 1; }
+
+        .comic-thumb[aria-current="true"] {
+            border-color: var(--accent-color);
+            box-shadow: var(--shadow-glow-hover);
+        }
+
+        .comic-thumb[aria-current="true"] img { opacity: 1; }
+
+        .comic-thumb .thumb-num {
+            position: absolute;
+            right: 5px;
+            bottom: 5px;
+            padding: 1px 5px;
+            border-radius: 3px;
+            background: rgba(11, 13, 23, 0.82);
+            color: var(--accent-color);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.08em;
+        }
+
+        .comic-hint {
+            margin-top: 6px;
+            text-align: center;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            color: #7a88aa;
+        }
+
+        .comic-hint kbd {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.72rem;
+            padding: 1px 5px;
+            border: 1px solid rgba(122, 136, 170, 0.55);
+            border-radius: 3px;
+            color: var(--text-color);
+        }
+
+        .comic-back {
+            text-align: center;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            margin-bottom: 30px;
+        }
+
+        .comic-back a { color: var(--accent-color); text-decoration: none; }
+        .comic-back a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ── Mobile ───────────────────────────────────────────────────────────── */
+        @media (max-width: 640px) {
+            .comic-reader { padding: 12px; }
+            .comic-stage { padding: 8px; }
+            .comic-frame img { max-height: 64vh; }
+            .comic-nav {
+                width: 38px;
+                height: 38px;
+                font-size: 1.4rem;
+                background: rgba(11, 13, 23, 0.85);
+            }
+            .comic-nav.prev { left: 6px; }
+            .comic-nav.next { right: 6px; }
+            .comic-thumb { width: 92px; }
+            .comic-masthead { font-size: 0.62rem; letter-spacing: 0.16em; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .comic-thumb, .comic-nav, .comic-frame img { transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="page-header">
+        <p class="breadcrumb"><a href="../index.html">Gemini Sector Hub</a> / Sunday Comics</p>
+        <h1>THRAK &amp; TIMMY</h1>
+        <p>Thrak of Clan Kilrah and Timmy, the most dangerous Terran larva<br>
+           aboard the TCS Tiger's Claw. By McCall.</p>
+    </div>
+
+    <div class="comic-masthead" aria-hidden="true">
+        <span class="masthead-title">The Confederation Dispatch</span>
+        <span>Sunday Comics · Stardate 2665</span>
+        <span>TCS Tiger's Claw</span>
+    </div>
+
+    <p class="comic-intro">
+        A warrior of the Empire. A boy with a cardboard box. One <strong>highly classified</strong> friendship.
+        Flip through every recovered issue of the Tiger's Claw's least secret intelligence asset.
+    </p>
+
+    <main class="comic-reader" id="comicReader">
+        <div class="comic-bar">
+            <div class="comic-bar-left">
+                <span class="comic-kicker" id="comicKicker">Issue 01</span>
+                <h2 id="comicTitle">The Secret Password</h2>
+            </div>
+            <div class="comic-bar-right">
+                <span id="comicCounter">1 / 9</span>
+                <a class="comic-full" id="comicFull" href="../images/comic/tnt_001.webp" target="_blank" rel="noopener">Full size ↗</a>
+            </div>
+        </div>
+
+        <div class="comic-stage" id="comicStage">
+            <button type="button" class="comic-nav prev" id="prevBtn" aria-label="Previous issue">&#8249;</button>
+            <figure class="comic-frame">
+                <img id="comicPage" src="../images/comic/tnt_001.webp"
+                     alt="Thrak &amp; Timmy, issue 1: The Secret Password"
+                     width="1152" height="864" decoding="async">
+                <figcaption class="comic-credit" id="comicCredit">By McCall · The Confederation Dispatch</figcaption>
+            </figure>
+            <button type="button" class="comic-nav next" id="nextBtn" aria-label="Next issue">&#8250;</button>
+        </div>
+
+        <div class="comic-thumbs" id="comicThumbs" role="group" aria-label="Choose an issue"></div>
+
+        <p class="comic-hint">
+            <kbd>&#8592;</kbd> <kbd>&#8594;</kbd> flip <span aria-hidden="true">·</span>
+            <kbd>Home</kbd> <kbd>End</kbd> jump <span aria-hidden="true">·</span>
+            click a strip below to jump <span aria-hidden="true">·</span>
+            swipe on touch
+        </p>
+        <p class="sr-only" id="comicLive" role="status" aria-live="polite"></p>
+    </main>
+
+    <p class="comic-back"><a href="../index.html">← Back to the Gemini Sector Hub</a></p>
+</div>
+
+<script src="../header.js"></script>
+<script src="../footer.js"></script>
+<script>
+(function () {
+    'use strict';
+
+    var EPISODES = [
+        { title: 'The Secret Password' },
+        { title: 'The Tiny Terror' },
+        { title: 'The Hyperspace Gate' },
+        { title: 'Warrior Mathematics' },
+        { title: 'The Bio-Decon Incident' },
+        { title: 'The Deadly Stalker' },
+        { title: 'Flight of the Blood-Fang' },
+        { title: 'An Epic Duel of Honor' },
+        { title: 'The Feline Menace & The Frontier Kid' }
+    ];
+
+    var BASE = '../images/comic/';
+    var pageEl = document.getElementById('comicPage');
+    var kickerEl = document.getElementById('comicKicker');
+    var titleEl = document.getElementById('comicTitle');
+    var counterEl = document.getElementById('comicCounter');
+    var fullEl = document.getElementById('comicFull');
+    var thumbsEl = document.getElementById('comicThumbs');
+    var liveEl = document.getElementById('comicLive');
+    var stageEl = document.getElementById('comicStage');
+    var prevBtn = document.getElementById('prevBtn');
+    var nextBtn = document.getElementById('nextBtn');
+
+    var current = 1;
+    var thumbButtons = [];
+    var preloaded = {};
+
+    function pad(n) {
+        return String(n).padStart(3, '0');
+    }
+
+    function pageSrc(n) {
+        return BASE + 'tnt_' + pad(n) + '.webp';
+    }
+
+    function thumbSrc(n) {
+        return BASE + 'thumbs/tnt_' + pad(n) + '.webp';
+    }
+
+    function episode(n) {
+        return EPISODES[n - 1];
+    }
+
+    function artAlt(n) {
+        return 'Thrak & Timmy, issue ' + n + ': ' + episode(n).title;
+    }
+
+    function preload(n) {
+        if (n < 1 || n > EPISODES.length || preloaded[n]) {
+            return;
+        }
+        preloaded[n] = true;
+        var img = new Image();
+        img.src = pageSrc(n);
+    }
+
+    function buildThumbs() {
+        EPISODES.forEach(function (ep, i) {
+            var n = i + 1;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'comic-thumb';
+            btn.setAttribute('aria-current', 'false');
+            btn.setAttribute('aria-label', 'Issue ' + n + ': ' + ep.title);
+            btn.title = 'Issue ' + n + ': ' + ep.title;
+
+            var img = document.createElement('img');
+            img.src = thumbSrc(n);
+            img.alt = '';
+            img.loading = 'lazy';
+            img.width = 480;
+            img.height = 360;
+
+            var label = document.createElement('span');
+            label.className = 'thumb-num';
+            label.textContent = pad(n);
+
+            btn.appendChild(img);
+            btn.appendChild(label);
+            btn.addEventListener('click', function () {
+                show(n, true);
+            });
+
+            thumbsEl.appendChild(btn);
+            thumbButtons.push(btn);
+        });
+    }
+
+    function show(n, updateHash) {
+        var count = EPISODES.length;
+        // Wrap around so the strip reads as a continuous newspaper run.
+        current = ((n - 1) % count + count) % count + 1;
+
+        var ep = episode(current);
+        var src = pageSrc(current);
+
+        kickerEl.textContent = 'Issue ' + pad(current);
+        titleEl.textContent = ep.title;
+        counterEl.textContent = current + ' / ' + count;
+        fullEl.href = src;
+        pageEl.alt = artAlt(current);
+        document.title = 'Thrak & Timmy — ' + ep.title + ' — Gemini Sector';
+
+        thumbButtons.forEach(function (btn, i) {
+            btn.setAttribute('aria-current', i + 1 === current ? 'true' : 'false');
+        });
+
+        var activeThumb = thumbButtons[current - 1];
+        if (activeThumb) {
+            // Keep the strip centred on the active issue without scrolling the page itself.
+            var stripRect = thumbsEl.getBoundingClientRect();
+            var thumbRect = activeThumb.getBoundingClientRect();
+            if (thumbRect.left < stripRect.left || thumbRect.right > stripRect.right) {
+                thumbsEl.scrollLeft += (thumbRect.left - stripRect.left) -
+                    (stripRect.width - thumbRect.width) / 2;
+            }
+        }
+
+        pageEl.classList.add('is-loading');
+        var buffer = new Image();
+        buffer.onload = function () {
+            pageEl.src = src;
+            pageEl.classList.remove('is-loading');
+        };
+        buffer.onerror = function () {
+            // Fall back to a direct swap so the browser can show its own error state.
+            pageEl.src = src;
+            pageEl.classList.remove('is-loading');
+        };
+        buffer.src = src;
+
+        preload(current + 1);
+        preload(current - 1);
+
+        liveEl.textContent = 'Now showing issue ' + current + ' of ' + count + ': ' + ep.title;
+
+        if (updateHash) {
+            var hash = '#' + current;
+            if (window.location.hash !== hash) {
+                try {
+                    history.replaceState(null, '', hash);
+                } catch (err) {
+                    // Some file:// contexts disallow history updates; deep links still work on load.
+                }
+            }
+        }
+    }
+
+    prevBtn.addEventListener('click', function () { show(current - 1, true); });
+    nextBtn.addEventListener('click', function () { show(current + 1, true); });
+
+    // Keyboard navigation.
+    document.addEventListener('keydown', function (e) {
+        var tag = (e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) {
+            return;
+        }
+        if (e.altKey || e.ctrlKey || e.metaKey) {
+            return;
+        }
+        switch (e.key) {
+            case 'ArrowLeft':
+            case 'ArrowUp':
+                e.preventDefault();
+                show(current - 1, true);
+                break;
+            case 'ArrowRight':
+            case 'ArrowDown':
+                e.preventDefault();
+                show(current + 1, true);
+                break;
+            case 'Home':
+                e.preventDefault();
+                show(1, true);
+                break;
+            case 'End':
+                e.preventDefault();
+                show(EPISODES.length, true);
+                break;
+        }
+    });
+
+    // Touch / pointer swipe across the page art.
+    var startX = null;
+    var startY = null;
+    stageEl.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse') {
+            return;
+        }
+        startX = e.clientX;
+        startY = e.clientY;
+    });
+    stageEl.addEventListener('pointerup', function (e) {
+        if (startX === null) {
+            return;
+        }
+        var dx = e.clientX - startX;
+        var dy = e.clientY - startY;
+        startX = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            show(current + (dx < 0 ? 1 : -1), true);
+        }
+    });
+    stageEl.addEventListener('pointercancel', function () {
+        startX = null;
+    });
+
+    // Keep the flip buttons out of the tab order past the strip? No: they stay, but
+    // forward/back browser history navigation still resolves to an issue.
+    window.addEventListener('hashchange', function () {
+        var n = parseInt(window.location.hash.replace('#', ''), 10);
+        if (!isNaN(n) && n !== current) {
+            show(n, false);
+        }
+    });
+
+    buildThumbs();
+
+    var initial = parseInt(window.location.hash.replace('#', ''), 10);
+    show(isNaN(initial) ? 1 : initial, false);
+})();
+</script>
+
+</body>
+</html>
