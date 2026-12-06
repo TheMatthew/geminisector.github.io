@@ -12,7 +12,8 @@
         'nomad_virtues': 'Nomad Virtues',
         'universe': 'Universe Browser',
         'bridge': 'Operations Commander',
-        'comic': 'Sunday Comics'
+        'comic': 'Sunday Comics',
+        'date-commander': 'Date Commander'
     };
 
     function injectHeader() {
@@ -64,6 +65,12 @@
         if (folderName === 'comic') {
             header.innerHTML += `<p>Thrak of Clan Kilrah and Timmy, the most dangerous Terran larva
             aboard the TCS Tiger's Claw. By McCall.</p>`;
+        }
+
+        // Description for the Date Commander romance sim
+        if (folderName === 'date-commander') {
+            header.innerHTML += `<p>Sixteen Privateer pilots, six ports of call, and one very
+            questionable nav-computer. A tongue-in-cheek Gemini Sector romance sim.</p>`;
         }
 
         // Remove existing header if it exists

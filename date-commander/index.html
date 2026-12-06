@@ -4,10 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GEMINI SECTOR RENDEZVOUS // Wing Commander: Privateer Romance Sim</title>
+  <link rel="icon" type="image/x-icon" href="../images/favicon.gif" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css" />
   <style>
     :root {
       --bg-void: #06080a;
@@ -219,13 +221,16 @@
   <div class="crt-scanlines"></div>
   <div id="jump-flash" class="jump-flash-overlay"></div>
 
+  <!-- Shared Gemini Sector header injected by ../header.js -->
+  <div class="container"></div>
+
   <!-- ========================================================= -->
-  <!-- TOP COCKPIT / BASE TERMINAL HEADER                        -->
+  <!-- COCKPIT / BASE TERMINAL TOOLBAR                           -->
   <!-- ========================================================= -->
-  <header class="sticky top-0 z-30 border-b border-[#24323f] bg-[#06080a]/95 backdrop-blur-md">
+  <div class="sticky top-0 z-30 border-b border-[#24323f] bg-[#06080a]/95 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <button id="btn-home" onclick="switchView('roster')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <button id="btn-home" onclick="switchView('roster')" class="flex items-center gap-3 text-left group focus:outline-none" aria-label="Return to crew roster">
           <!-- Custom Tactical Wing Emblem SVG (No Emojis) -->
           <div class="w-10 h-10 rounded bg-[#0e1318] border border-[#ffb000]/60 flex items-center justify-center group-hover:border-[#38d9f5] transition">
             <svg class="w-6 h-6 text-[#ffb000] group-hover:text-[#38d9f5] transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -233,13 +238,7 @@
               <line x1="12" y1="7" x2="12" y2="15"></line>
             </svg>
           </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-hud font-bold tracking-wider text-sm sm:text-base text-[#ffb000]">DATE COMMANDER</span>
-              <span class="hidden md:inline-block text-[10px] font-crt px-1.5 py-0.5 bg-[#38f274]/10 text-[#38f274] border border-[#38f274]/40">ORIGIN-OS // v2.93</span>
-            </div>
-            <p class="text-[11px] font-crt text-slate-400 tracking-wide">WING COMMANDER: PRIVATEER // MERCENARY ROMANCE TERMINAL</p>
-          </div>
+          <span class="font-crt text-xs tracking-wider text-slate-300 group-hover:text-[#ffb000] transition">ROSTER</span>
         </button>
       </div>
 
@@ -266,7 +265,7 @@
         </button>
       </div>
     </div>
-  </header>
+  </div>
 
   <!-- ========================================================= -->
   <!-- MAIN APPLICATION VIEWPORT                                 -->
@@ -284,9 +283,9 @@
             <span class="text-slate-600">|</span>
             <span class="text-[#38d9f5]">GEMINI SECTOR CONTACTS: 16</span>
           </div>
-          <h1 class="font-hud text-lg sm:text-2xl font-bold text-white tracking-wide">
+          <h2 class="font-hud text-base sm:text-xl font-bold text-white tracking-wide">
             SELECT A PILOT OR OPERATIVE FOR SHORE LEAVE
-          </h1>
+          </h2>
           <p class="text-sm text-slate-300">
             Inspect faction dossiers, load commodities like <span class="text-[#ffb000] font-semibold">Grain</span>, <span class="text-[#ffb000] font-semibold">Luxury Food</span>, or <span class="text-[#ffb000] font-semibold">Furs</span> into your cargo hold, and chart a jump to their favored Refinery, Mining Base, or Pleasure Planet.
           </p>
@@ -2126,5 +2125,7 @@
       preloadCanvasSlices();
     });
   </script>
+  <script src="../header.js"></script>
+  <script src="../footer.js"></script>
 </body>
 </html>
