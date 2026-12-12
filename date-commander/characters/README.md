@@ -66,7 +66,16 @@ Regenerate the split files from the sheet with:
 python3 tools/split_portraits.py
 ```
 
-Portrait art is credited per record as `"credits": { "portraits": "DMJC" }`.
+Portrait art is credited per mood in each record:
+
+```json
+"credits": {
+  "portraits": {
+    "neutral": "DMJC",
+    "happy": "DMJC"
+  }
+}
+```
 
 ## Expression sheets
 
@@ -151,7 +160,7 @@ warning.
 
 ## Credits
 
-- Portrait art: **DMJC**
+- Portrait art: **DMJC** (credited per mood in each record)
 
 ## Gameplay save state
 

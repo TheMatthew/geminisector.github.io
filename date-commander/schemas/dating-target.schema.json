@@ -54,8 +54,12 @@
       "description": "Optional attribution for the character's assets, keyed by contribution type (e.g. 'portraits').",
       "properties": {
         "portraits": {
-          "type": "string",
-          "description": "Artist or generator credit for the portrait images."
+          "type": "object",
+          "description": "Per-mood attribution for the portrait images, keyed by the same mood keys as `portraits`.",
+          "additionalProperties": { "type": "string" },
+          "examples": [
+            { "neutral": "DMJC", "happy": "DMJC" }
+          ]
         },
         "writing": {
           "type": "string",
@@ -68,7 +72,7 @@
       },
       "additionalProperties": { "type": "string" },
       "examples": [
-        { "portraits": "DMJC" }
+        { "portraits": { "neutral": "DMJC", "happy": "DMJC" } }
       ]
     },
     "preferences": {

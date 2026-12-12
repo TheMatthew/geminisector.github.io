@@ -19,7 +19,19 @@
     "win": "portraits/win.png"
   },
   "credits": {
-    "portraits": "DMJC"
+    "portraits": {
+      "neutral": "DMJC",
+      "steady": "DMJC",
+      "intrigued": "DMJC",
+      "pulse": "DMJC",
+      "hostile": "DMJC",
+      "happy": "DMJC",
+      "blushing": "DMJC",
+      "sad": "DMJC",
+      "annoyed": "DMJC",
+      "surprised": "DMJC",
+      "win": "DMJC"
+    }
   },
   "preferences": {
     "gifts": {
