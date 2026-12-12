@@ -6,7 +6,11 @@
   "bio": "Poised and serene at the controls of an armored Orion gunship, Kenji escorts medical convoys through contested space. He appreciates luxury cuisine, classical holo-art, and tranquil conversation.",
   "default_mood": "neutral",
   "portraits": {
-    "neutral": "portraits/neutral.png"
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/neutral.png",
+    "intrigued": "portraits/neutral.png",
+    "pulse": "portraits/neutral.png",
+    "hostile": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {

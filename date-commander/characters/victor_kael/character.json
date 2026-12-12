@@ -6,7 +6,11 @@
   "bio": "Once a high-ranking orator in the Church of Man, Victor grew disillusioned with Retro piracy and now wanders the rim seeking quiet truth, rare star-charts, and someone who sees past his grim reputation.",
   "default_mood": "neutral",
   "portraits": {
-    "neutral": "portraits/neutral.png"
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/neutral.png",
+    "intrigued": "portraits/neutral.png",
+    "pulse": "portraits/neutral.png",
+    "hostile": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {

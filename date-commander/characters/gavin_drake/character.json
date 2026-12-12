@@ -6,7 +6,11 @@
   "bio": "A charismatic Centurion pilot who runs high-risk convoy escorts through the Junction and Perry sectors. He lives by the Mercenary Code and appreciates fine core-world luxuries between dogfights.",
   "default_mood": "neutral",
   "portraits": {
-    "neutral": "portraits/neutral.png"
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/neutral.png",
+    "intrigued": "portraits/neutral.png",
+    "pulse": "portraits/neutral.png",
+    "hostile": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {

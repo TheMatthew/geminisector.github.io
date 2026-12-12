@@ -11,14 +11,12 @@ date-commander/
 ├── schemas/
 │   └── dating-target.schema.json   # DatingTarget schema (draft 2020-12)
 ├── characters/
-│   ├── characters.js               # generated folder roster (static hosts)
 │   ├── activities.json             # activity/date id catalog
 │   └── <slug>/
 │       ├── character.json          # DatingTarget record
 │       └── portraits/
 │           └── neutral.png         # 256x256 cell split from date-commander.jpeg
 ├── tools/
-│   ├── build_roster.py             # scans characters/*/ -> characters.js
 │   └── split_portraits.py          # re-crops the 4x4 sheet into portraits/
 └── date-commander.jpeg             # unsplit 4x4 contact sheet (working source, untracked)
 ```
@@ -54,11 +52,13 @@ faces. Each face was split into its own character folder:
 
 - `grid.row` = 0-3 top to bottom, `grid.col` = 0-3 left to right, recorded in
   each `character.json`.
-- Only `neutral` art exists, so `portraits` maps just `"neutral"`; the game
-  falls back to it for every mood.
-- To add a mood, drop `portraits/<mood>.png` in the character folder and add
-  `"<mood>": "portraits/<mood>.png"` to `portraits`. Keys used by the page:
-  `steady`, `intrigued`, `pulse`, `hostile`.
+- Only `neutral` art exists, so every mood key is a placeholder pointing at
+  `portraits/neutral.png`: `steady`, `intrigued`, `pulse` and `hostile` in
+  addition to the required `neutral`.
+- To add real art, drop `portraits/<mood>.png` in the character folder and
+  point that key at the new file, for example
+  `"pulse": "portraits/pulse.png"`. Any key still pointing at neutral keeps
+  using the placeholder.
 
 Regenerate the split files from the sheet with:
 
@@ -93,23 +93,20 @@ commodity id.
 
 ## Auto-discovered roster
 
-Character folders are discovered automatically — there is no manifest to edit.
+Character folders are discovered automatically — there is no manifest and no
+generated list. At boot the page fetches the `characters/` directory index,
+takes every subdirectory link, and loads `characters/<slug>/character.json`
+from it.
 
-- On a dev server with directory indexes (for example `python3 -m http.server`)
-  the page lists `characters/` live, so a new folder appears on reload.
-- GitHub Pages and other static hosts cannot list directories. The page then
-  loads [`characters/characters.js`](characters.js), a generated list, and
-  fetches `characters/<slug>/character.json` itself. Regenerate it after adding,
-  removing or renaming a folder:
-
-```bash
-python3 tools/build_roster.py           # rewrite characters/characters.js
-python3 tools/build_roster.py --check   # fail if it is stale
-```
+- The host must expose directory indexes: `python3 -m http.server`, nginx
+  `autoindex on`, and most local dev servers do.
+- GitHub Pages and other hosts that return 404 for a directory cannot be used
+  as-is; there is no client-side way to enumerate folders without a listing.
+- Folders without a valid `character.json` are skipped with a console warning.
 
 To add a character: create `characters/<slug>/character.json` (schema-valid,
-with `id` equal to the folder name), add `portraits/neutral.png`, then run
-`tools/build_roster.py`. Its `legacy_id` controls roster order.
+with `id` equal to the folder name) plus `portraits/neutral.png`. It appears on
+the next reload; `legacy_id` controls roster order.
 
 ## Running the page
 

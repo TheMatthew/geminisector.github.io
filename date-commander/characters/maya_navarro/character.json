@@ -6,7 +6,11 @@
   "bio": "With lush dark waves, gold hoop earrings, and warm dark eyes, Maya charts unstable jump points on the edge of the Gemini Sector. Soulful and grounded, she loves rare holographics, fresh grain, and quiet twilight skies.",
   "default_mood": "neutral",
   "portraits": {
-    "neutral": "portraits/neutral.png"
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/neutral.png",
+    "intrigued": "portraits/neutral.png",
+    "pulse": "portraits/neutral.png",
+    "hostile": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {

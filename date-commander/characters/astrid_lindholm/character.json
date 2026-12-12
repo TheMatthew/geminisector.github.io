@@ -6,7 +6,11 @@
   "bio": "With sun-kissed freckles and a golden side braid, Astrid supplies frontier biodomes on Speke and Eden with rare seeds, fresh grain, and medical supplies. Warm, optimistic, and endlessly kind.",
   "default_mood": "neutral",
   "portraits": {
-    "neutral": "portraits/neutral.png"
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/neutral.png",
+    "intrigued": "portraits/neutral.png",
+    "pulse": "portraits/neutral.png",
+    "hostile": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {

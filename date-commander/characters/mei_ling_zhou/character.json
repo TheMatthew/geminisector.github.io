@@ -6,7 +6,11 @@
   "bio": "Operating between Oxford University and New Constantinople, Mei-Ling commands a heavily shielded Galaxy merchantman. She trades rare Oxford holographics and treasures sharp minds over brute firepower.",
   "default_mood": "neutral",
   "portraits": {
-    "neutral": "portraits/neutral.png"
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/neutral.png",
+    "intrigued": "portraits/neutral.png",
+    "pulse": "portraits/neutral.png",
+    "hostile": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {

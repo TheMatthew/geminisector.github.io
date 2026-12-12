@@ -6,7 +6,11 @@
   "bio": "With an immaculate silver-white wavy bob and crystalline blue eyes, Guild Councilor Evelyn Voss controls lucrative trade charters across New Constantinople and Jolson. Refined, razor-witted, and captivated by bold equals.",
   "default_mood": "neutral",
   "portraits": {
-    "neutral": "portraits/neutral.png"
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/neutral.png",
+    "intrigued": "portraits/neutral.png",
+    "pulse": "portraits/neutral.png",
+    "hostile": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {

@@ -6,7 +6,11 @@
   "bio": "With cascading dark curls and gold hoop earrings, Sofia runs high-stakes luxury trade between Jolson and New Constantinople. Radiant, witty, and magnetic, she adores fine furs and gourmet delicacies.",
   "default_mood": "neutral",
   "portraits": {
-    "neutral": "portraits/neutral.png"
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/neutral.png",
+    "intrigued": "portraits/neutral.png",
+    "pulse": "portraits/neutral.png",
+    "hostile": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {

@@ -6,7 +6,11 @@
   "bio": "With copper-red bangs and razor-sharp emerald eyes, Talia flies a stripped-down Demon interceptor tuned for ambush strikes. She respects grit, hate-watches Retro broadcasts, and secretly loves exotic furs.",
   "default_mood": "neutral",
   "portraits": {
-    "neutral": "portraits/neutral.png"
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/neutral.png",
+    "intrigued": "portraits/neutral.png",
+    "pulse": "portraits/neutral.png",
+    "hostile": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {

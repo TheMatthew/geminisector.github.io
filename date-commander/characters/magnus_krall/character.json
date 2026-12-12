@@ -6,7 +6,11 @@
   "bio": "With a silver-streaked beard and a jagged scar slicing through his left eyebrow from the Kilrathi skirmishes, Magnus is a gruff legend of the frontier who favors strong liquor, cured tobacco, and fierce loyalty.",
   "default_mood": "neutral",
   "portraits": {
-    "neutral": "portraits/neutral.png"
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/neutral.png",
+    "intrigued": "portraits/neutral.png",
+    "pulse": "portraits/neutral.png",
+    "hostile": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {

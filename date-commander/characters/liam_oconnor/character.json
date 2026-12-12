@@ -6,7 +6,11 @@
   "bio": "With curly ginger hair, bright green eyes, and freckles, Liam overclocks Tarsus jump drives in a cluttered docking bay. Enthusiastic, earnest, and slightly bashful, he treasures Brilliance isotopes and rare holographics.",
   "default_mood": "neutral",
   "portraits": {
-    "neutral": "portraits/neutral.png"
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/neutral.png",
+    "intrigued": "portraits/neutral.png",
+    "pulse": "portraits/neutral.png",
+    "hostile": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {

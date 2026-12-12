@@ -6,7 +6,11 @@
   "bio": "With tousled golden hair and a jagged plasma scar across his left cheek from a Pentonville ambush, Cassian runs contraband Firekkan liquor past Confed blockades with a reckless grin.",
   "default_mood": "neutral",
   "portraits": {
-    "neutral": "portraits/neutral.png"
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/neutral.png",
+    "intrigued": "portraits/neutral.png",
+    "pulse": "portraits/neutral.png",
+    "hostile": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {

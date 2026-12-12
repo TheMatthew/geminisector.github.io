@@ -6,7 +6,11 @@
   "bio": "Captain of a massive Drayman bulk transport hauling raw tungsten out of New Detroit and Basra. Stern-faced and traditional, Marcus values hard work, cured tobacco, and unbreakable loyalty.",
   "default_mood": "neutral",
   "portraits": {
-    "neutral": "portraits/neutral.png"
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/neutral.png",
+    "intrigued": "portraits/neutral.png",
+    "pulse": "portraits/neutral.png",
+    "hostile": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {

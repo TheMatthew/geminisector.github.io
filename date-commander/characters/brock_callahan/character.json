@@ -6,7 +6,11 @@
   "bio": "Built like an armored bulkhead with a close-cropped buzzcut and broad jaw, Brock mans heavy turrets on mining convoys—yet he loves simple hearty food, rescues stray station cats, and has a heart of pure gold.",
   "default_mood": "neutral",
   "portraits": {
-    "neutral": "portraits/neutral.png"
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/neutral.png",
+    "intrigued": "portraits/neutral.png",
+    "pulse": "portraits/neutral.png",
+    "hostile": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {

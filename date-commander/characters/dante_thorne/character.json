@@ -6,7 +6,11 @@
   "bio": "With thick dark waves, a neatly trimmed full beard, and striking blue eyes, Dante operates out of hidden asteroid bases like Pentonville and Rygannon. Quietly magnetic, deeply intense, and fiercely devoted once won.",
   "default_mood": "neutral",
   "portraits": {
-    "neutral": "portraits/neutral.png"
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/neutral.png",
+    "intrigued": "portraits/neutral.png",
+    "pulse": "portraits/neutral.png",
+    "hostile": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {

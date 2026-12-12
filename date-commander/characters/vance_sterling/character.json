@@ -6,7 +6,11 @@
   "bio": "A decorated Confed veteran stationed out of Perry Naval Base. Silver-haired and steadfast, he patrols the border against Kilrathi raiders while yearning for refined music and genuine companionship.",
   "default_mood": "neutral",
   "portraits": {
-    "neutral": "portraits/neutral.png"
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/neutral.png",
+    "intrigued": "portraits/neutral.png",
+    "pulse": "portraits/neutral.png",
+    "hostile": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {
