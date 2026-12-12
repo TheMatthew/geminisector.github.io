@@ -53,10 +53,8 @@ faces. Each face was split into its own character folder:
 
 - `grid.row` = 0-3 top to bottom, `grid.col` = 0-3 left to right, recorded in
   each `character.json`.
-- Ten folders currently have extracted mood art: Astrid Lindholm, Brock
-  Callahan, Cassian Holt, Dante Thorne, Evelyn Voss, Kenji Takahashi, Liam
-  O’Connor, Maya Navarro, Mei-Ling Zhou and Sofia Reyes. The rest still map
-  every mood to `portraits/neutral.png`.
+- Thirteen folders currently have extracted mood art. Talia Vance, Vance
+  Sterling and Victor Kael still map every mood to `portraits/neutral.png`.
 - To add art by hand, drop `portraits/<mood>.png` in the character folder and
   point that key at the new file, for example
   `"pulse": "portraits/pulse.png"`. Any key still pointing at neutral keeps

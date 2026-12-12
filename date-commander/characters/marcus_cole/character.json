@@ -7,16 +7,16 @@
   "default_mood": "neutral",
   "portraits": {
     "neutral": "portraits/neutral.png",
-    "steady": "portraits/neutral.png",
-    "intrigued": "portraits/neutral.png",
-    "pulse": "portraits/neutral.png",
-    "hostile": "portraits/neutral.png",
-    "happy": "portraits/neutral.png",
-    "blushing": "portraits/neutral.png",
-    "sad": "portraits/neutral.png",
-    "annoyed": "portraits/neutral.png",
-    "surprised": "portraits/neutral.png",
-    "win": "portraits/neutral.png"
+    "steady": "portraits/steady.png",
+    "intrigued": "portraits/intrigued.png",
+    "pulse": "portraits/pulse.png",
+    "hostile": "portraits/hostile.png",
+    "happy": "portraits/happy.png",
+    "blushing": "portraits/blushing.png",
+    "sad": "portraits/sad.png",
+    "annoyed": "portraits/annoyed.png",
+    "surprised": "portraits/surprised.png",
+    "win": "portraits/win.png"
   },
   "preferences": {
     "gifts": {
