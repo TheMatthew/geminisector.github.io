@@ -101,3 +101,33 @@ python3 -m http.server 8000
 
 If character data cannot be fetched the roster shows a "CHARACTER DATABASE
 OFFLINE" notice instead of failing silently.
+
+## Gameplay save state
+
+Character files are static templates. The live relationship state for the
+browser game is kept in `localStorage` under `gemini_sector_privateer_save_v1`:
+
+| field | meaning |
+| --- | --- |
+| `rapport` | per-slug relationship score, 0–100; never silently floored |
+| `bonded` | per-slug wingmate bond flag (revoked below 50% on debrief) |
+| `energy` | the MC's remaining energy for the current rendezvous (0–100) |
+| `turn` | actions taken in the current rendezvous |
+| `discovery` | `{ "<slug>": { "<fact>": true } }` — facts learned so far |
+
+Characters start classified: the roster, dossier, nav-map and date header show
+only the portrait and slot until a fact is discovered. `CHAT` reveals personal
+facts in this order — `name`, `callsign`, `role`, `faction`, `ship`,
+`appearance`, `bio`. `OBSERVE` reveals preferences — `fav_base`, `loved`,
+`liked`, `disliked`. Gifting the right or wrong cargo confirms `loved`,
+`liked` or `disliked`. Discovery is permanent per save.
+
+Energy is 100 at the start of each rendezvous and is spent per action:
+`CHAT` 10, `SHOW AFFECTION` 20, `OBSERVE` 10, gift 10 (+ cargo cost). The
+rendezvous ends when energy drops below 10 or the player ends it early. A
+known favoured port still grants +12 rapport on arrival; an undiscovered one
+grants nothing and is not highlighted.
+
+Rapport tiers: 75+ `WINGMATE`, 50–74 `ALLY`, 25–49 `COLD`, under 25
+`HOSTILE`. Reaching 75+ confirms the pilot's identity and unlocks their
+written ending; dropping below 50 revokes an existing bond.

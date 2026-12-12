@@ -287,7 +287,7 @@
             SELECT A PILOT OR OPERATIVE FOR SHORE LEAVE
           </h2>
           <p class="text-sm text-slate-300">
-            Inspect faction dossiers, load commodities like <span class="text-[#ffb000] font-semibold">Grain</span>, <span class="text-[#ffb000] font-semibold">Luxury Food</span>, or <span class="text-[#ffb000] font-semibold">Furs</span> into your cargo hold, and chart a jump to their favored Refinery, Mining Base, or Pleasure Planet.
+            Names, hulls and tastes are classified until you spend energy discovering them. Chart a jump, choose your actions, and learn who is actually sitting across the table.
           </p>
         </div>
 
@@ -323,7 +323,7 @@
           &lt;&lt; ABORT JUMP / RETURN TO ROSTER
         </button>
         <div class="font-crt text-xs text-[#38d9f5]" id="navmap-header-status">
-          TARGET WINGMATE: UNASSIGNED // STAGE 1 JUMP
+          TARGET: UNASSIGNED // RENDEZVOUS
         </div>
       </div>
 
@@ -332,10 +332,10 @@
           <div>
             <div class="font-crt text-xs text-[#ffb000]">[+] ASTROGATION JUMP-POINT SELECTION</div>
             <h2 class="font-hud text-xl sm:text-2xl font-bold text-white mt-1">
-              CHART COURSE FOR RENDEZVOUS STAGE <span id="navmap-stage-num">1</span> OF 3
+              CHART COURSE FOR A RENDEZVOUS
             </h2>
             <p class="text-sm text-slate-300 mt-1">
-              Every pilot in the Gemini Sector has preferred ports of call. Jumping to a base matching their lifestyle yields an immediate <span class="text-[#38f274] font-crt">+12 RAPPORT</span> bonus.
+              Ports are public; tastes are not. Arriving at a pilot's favoured port — once you have discovered it — grants an immediate <span class="text-[#38f274] font-crt">+12 RAPPORT</span>.
             </p>
           </div>
           <div class="flex items-center gap-3 bg-[#06080a] border border-[#24323f] p-3">
@@ -356,7 +356,7 @@
     </section>
 
     <!-- ======================================================= -->
-    <!-- VIEW 3: 3-STAGE PRIVATEER VISUAL NOVEL RENDEZVOUS       -->
+    <!-- VIEW 3: PRIVATEER VISUAL NOVEL RENDEZVOUS (ACTION LOOP) -->
     <!-- ======================================================= -->
     <section id="view-date" class="hidden space-y-5">
       <!-- Top Base Bar -->
@@ -370,7 +370,7 @@
             PORT: NEW DETROIT [REFINERY]
           </span>
           <span id="date-stage-badge" class="px-2.5 py-1 bg-[#38d9f5]/10 border border-[#38d9f5]/40 text-[#38d9f5]">
-            STAGE 1 / 3
+            ENERGY 100/100
           </span>
         </div>
       </div>
@@ -404,16 +404,27 @@
                 <div id="date-affection-bar" class="h-full bg-gradient-to-r from-[#ff3b3b] via-[#ffb000] to-[#38f274] transition-all duration-500" style="width: 50%"></div>
               </div>
             </div>
+
+            <!-- MC Energy Gauge -->
+            <div class="mt-3 pt-3 border-t border-[#24323f]">
+              <div class="flex justify-between items-center text-xs font-crt mb-1.5">
+                <span class="text-slate-400">MC ENERGY</span>
+                <span id="date-energy-text" class="text-[#38d9f5] font-bold">100/100</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#06080a] border border-[#24323f] overflow-hidden">
+                <div id="date-energy-bar" class="h-full bg-[#38d9f5] transition-all duration-500" style="width: 100%"></div>
+              </div>
+            </div>
           </div>
 
           <!-- CARGO HOLD / COMMODITY GIFT DRAWER -->
           <div class="mfd-panel p-4 space-y-3">
             <div class="flex items-center justify-between border-b border-[#24323f] pb-2">
               <h3 class="text-xs font-crt font-bold text-[#ffb000] tracking-wider">[+] TARSUS CARGO HOLD // GIFT</h3>
-              <span class="text-[11px] font-crt text-slate-400">1 PER STAGE</span>
+              <span class="text-[11px] font-crt text-slate-400">1 PER MISSION</span>
             </div>
             <p class="text-[11px] text-slate-400 leading-snug">
-              Transfer trade goods from your hold. Loved cargo grants <span class="text-[#38f274] font-crt">+25</span>, liked grants <span class="text-[#38d9f5] font-crt">+12</span>, despised cargo causes <span class="text-[#ff3b3b] font-crt">-10</span>.
+              Transfer trade goods from your hold (<span class="text-[#38d9f5] font-crt">10 ENERGY</span> + credits). Loved cargo grants <span class="text-[#38f274] font-crt">+25</span>, liked <span class="text-[#38d9f5] font-crt">+12</span>, despised <span class="text-[#ff3b3b] font-crt">-10</span> — and teaches you one of their tastes.
             </p>
             <div id="cargo-gifts-list" class="grid grid-cols-1 gap-1.5 max-h-[270px] overflow-y-auto pr-1">
               <!-- Populated dynamically with the 8 Privateer commodities -->
@@ -443,21 +454,24 @@
 
               <!-- Spoken Dialogue Box -->
               <div class="text-base sm:text-lg leading-relaxed text-slate-100 min-h-[90px] bg-[#06080a]/65 p-3.5 border border-[#24323f]/80">
-                <span class="text-[#ffb000] font-bold mr-1">"</span><span id="date-dialogue-text"></span><span class="text-[#ffb000] font-bold ml-0.5">"</span>
+                <span id="date-dialogue-text"></span>
               </div>
             </div>
 
             <div class="flex items-center justify-between pt-3 mt-4 border-t border-[#24323f]/80 text-[11px] font-crt text-slate-400">
               <span>[CLICK SCREEN TO COMPLETE TEXT]</span>
-              <span id="date-turn-indicator">RENDEZVOUS STAGE 1 OF 3</span>
+              <span id="date-turn-indicator">TURN 0 // 100 ENERGY</span>
             </div>
           </div>
 
           <!-- Tactical Dialogue Choices -->
           <div class="space-y-2.5">
-            <div class="text-xs font-crt text-[#38d9f5] px-1 flex items-center justify-between">
-              <span>[*] SELECT COMM RESPONSE:</span>
-              <span class="text-slate-400">IMPACTS RAPPORT &amp; MOOD</span>
+            <div class="text-xs font-crt text-[#38d9f5] px-1 flex flex-wrap items-center justify-between gap-2">
+              <span>[*] CHOOSE AN ACTION:</span>
+              <span class="flex items-center gap-3">
+                <span class="text-slate-400">EACH COSTS ENERGY</span>
+                <button onclick="endRendezvous()" class="px-2 py-1 border border-[#ff3b3b]/50 text-[#ff3b3b] hover:bg-[#ff3b3b]/10 transition">[END RENDEZVOUS]</button>
+              </span>
             </div>
             <div id="date-choices-container" class="space-y-2.5">
               <!-- Populated dynamically -->
@@ -561,6 +575,11 @@
           <div class="pt-1 flex items-center justify-between text-xs font-crt">
             <span class="text-slate-400">CURRENT RAPPORT:</span>
             <span id="modal-rapport" class="text-[#38f274] font-bold">50%</span>
+          </div>
+
+          <div class="pt-1 flex items-center justify-between text-xs font-crt">
+            <span class="text-slate-400">INTEL DISCOVERED:</span>
+            <span id="modal-intel" class="text-[#38d9f5] font-bold">0 / 11</span>
           </div>
 
           <div class="pt-2 flex flex-wrap gap-2.5">
@@ -685,17 +704,19 @@
       rapport: {},
       bonded: {},
       filter: 'ALL',
-      soundOn: true
+      soundOn: true,
+      energy: 100,
+      turn: 0,
+      discovery: {}
     };
 
     // Active Rendezvous Session State
     let activeCharId = null;
     let modalCharId = null;
-    let currentStageIdx = 0;
     let selectedBaseId = 'refinery';
     let currentMood = 'steady';
-    let stageAnswered = false;
-    let stageGifted = false;
+    let giftUsed = false;
+    let dateEnded = false;
     let typewriterTimer = null;
     let fullDialogueStr = '';
 
@@ -795,6 +816,11 @@
       } catch (e) {
         console.warn('Could not load saved state:', e);
       }
+      // Older saves predate energy and discovery.
+      if (!gameState.discovery || typeof gameState.discovery !== 'object') gameState.discovery = {};
+      if (typeof gameState.energy !== 'number') gameState.energy = 100;
+      if (typeof gameState.turn !== 'number') gameState.turn = 0;
+
       // Migrate saves written before characters moved to slug ids.
       let migrated = false;
       CHARACTERS.forEach(c => {
@@ -945,6 +971,82 @@
     }
 
     /**
+     * Discovery: every pilot starts classified. CHAT uncovers personal facts,
+     * OBSERVE uncovers preferences, gifting confirms a taste.
+     */
+    const CHAT_FACTS = ['name', 'callsign', 'role', 'faction', 'ship', 'appearance', 'bio'];
+    const OBSERVE_FACTS = ['fav_base', 'loved', 'liked', 'disliked'];
+    const ALL_FACTS = [...CHAT_FACTS, ...OBSERVE_FACTS];
+    const FACT_LABELS = {
+      name: 'NAME', callsign: 'CALLSIGN', role: 'ROLE', faction: 'FACTION',
+      ship: 'SHIP', appearance: 'APPEARANCE', bio: 'BIO',
+      fav_base: 'FAVOURED PORT', loved: 'LOVED CARGO', liked: 'LIKED CARGO', disliked: 'DESPISED CARGO'
+    };
+
+    const DATE_ACTIONS = [
+      { id: 'chat', label: 'CHAT', cost: 10, hint: 'Learn one personal fact' },
+      { id: 'affection', label: 'SHOW AFFECTION', cost: 20, hint: 'Risk warmth — expensive when rebuffed' },
+      { id: 'observe', label: 'OBSERVE', cost: 10, hint: 'Read one preference tell' }
+    ];
+    const GIFT_ENERGY_COST = 10;
+    const MIN_ACTION_COST = 10;
+
+    function isDiscovered(charId, fact) {
+      const record = gameState.discovery[charId];
+      return !!(record && record[fact]);
+    }
+
+    function markDiscovered(charId, fact) {
+      if (!gameState.discovery[charId]) gameState.discovery[charId] = {};
+      if (gameState.discovery[charId][fact]) return false;
+      gameState.discovery[charId][fact] = true;
+      saveState();
+      return true;
+    }
+
+    function nextFact(charId, facts) {
+      return facts.find(f => !isDiscovered(charId, f)) || null;
+    }
+
+    function discoveredCount(charId) {
+      return ALL_FACTS.filter(f => isDiscovered(charId, f)).length;
+    }
+
+    function knownName(char) {
+      return isDiscovered(char.id, 'name') ? char.name : 'UNKNOWN CONTACT';
+    }
+
+    function factValue(char, fact) {
+      if (!isDiscovered(char.id, fact)) return '???';
+      switch (fact) {
+        case 'name': return char.name;
+        case 'callsign': return char.callsign;
+        case 'role': return char.role;
+        case 'faction': return char.faction;
+        case 'ship': return char.ship;
+        case 'appearance': return char.appearance;
+        case 'bio': return char.bio;
+        case 'fav_base': return getBaseObj(char.favBase).name;
+        case 'loved': return getCommodityName(char.loveCargo);
+        case 'liked': return getCommodityName(char.likeCargo);
+        case 'disliked': return getCommodityName(char.hateCargo);
+        default: return '???';
+      }
+    }
+
+    function currentRapport(char) {
+      return gameState.rapport[char.id] ?? char.baseRapport;
+    }
+
+    function getActiveChar() {
+      return CHARACTERS.find(c => c.id === activeCharId) || null;
+    }
+
+    function pickLine(lines) {
+      return lines[Math.floor(Math.random() * lines.length)];
+    }
+
+    /**
      * Roster Rendering & Filtering
      */
     function setFilter(filterType) {
@@ -977,7 +1079,7 @@
         grid.innerHTML = `
           <div class="col-span-full mfd-panel p-10 text-center space-y-2">
             <div class="font-crt text-[#ffb000] text-sm">[!] NO WINGMATES LOGGED IN THIS SECTOR FILTER</div>
-            <p class="text-xs text-slate-400">Complete a 3-stage Shore Leave run with 75%+ Rapport to earn Wingmate status.</p>
+            <p class="text-xs text-slate-400">Run a rendezvous, read the tells and reach 75%+ Rapport to earn Wingmate status.</p>
           </div>
         `;
         return;
@@ -995,7 +1097,9 @@
         const genderBadge = char.gender === 'WOMAN'
           ? 'text-[#ffb000] border-[#ffb000]/40 bg-[#ffb000]/10'
           : 'text-[#38d9f5] border-[#38d9f5]/40 bg-[#38d9f5]/10';
-        const favBase = getBaseObj(char.favBase);
+        const intel = discoveredCount(char.id);
+        const port = factValue(char, 'fav_base');
+        const dossierState = intel === 0 ? 'NO DOSSIER DATA' : intel === ALL_FACTS.length ? 'FULL DOSSIER' : 'PARTIAL DOSSIER';
 
         const card = document.createElement('div');
         card.className = 'roster-card mfd-panel p-3.5 cursor-pointer flex flex-col justify-between';
@@ -1020,14 +1124,14 @@
 
             <div class="space-y-1">
               <div class="flex items-center justify-between gap-1 font-crt text-[10px]">
-                <span class="text-[#ffb000]">${char.callsign}</span>
-                <span class="text-[#38d9f5] truncate">${char.faction}</span>
+                <span class="text-[#ffb000]">${factValue(char, 'callsign')}</span>
+                <span class="text-[#38d9f5] truncate">${factValue(char, 'faction')}</span>
               </div>
-              <h3 class="font-hud font-bold text-sm sm:text-base text-white leading-tight truncate">${char.name}</h3>
-              <p class="text-xs text-slate-400 truncate">${char.ship}</p>
+              <h3 class="font-hud font-bold text-sm sm:text-base text-white leading-tight truncate">${knownName(char)}</h3>
+              <p class="text-xs text-slate-400 truncate">${factValue(char, 'ship')}</p>
               <div class="pt-1 font-crt text-[10px] text-slate-300 flex items-center justify-between">
-                <span>LOVES: <span class="text-[#38f274]">${getCommodityName(char.loveCargo)}</span></span>
-                <span>PORT: <span class="text-[#ffb000]">${favBase.name.split(' ')[0]}</span></span>
+                <span>LOVES: <span class="text-[#38f274]">${factValue(char, 'loved')}</span></span>
+                <span>PORT: <span class="text-[#ffb000]">${isDiscovered(char.id, 'fav_base') ? port.split(' ')[0] : '???'}</span></span>
               </div>
             </div>
           </div>
@@ -1039,6 +1143,10 @@
             </div>
             <div class="w-full h-1.5 bg-[#06080a] overflow-hidden">
               <div class="h-full bg-gradient-to-r from-[#ff3b3b] via-[#ffb000] to-[#38f274]" style="width: ${rapport}%"></div>
+            </div>
+            <div class="mt-1 font-crt text-[10px] text-slate-500 flex justify-between">
+              <span>INTEL ${intel}/${ALL_FACTS.length}</span>
+              <span>${dossierState}</span>
             </div>
           </div>
         `;
@@ -1058,19 +1166,23 @@
       if (!char) return;
 
       const rapport = gameState.rapport[char.id] ?? char.baseRapport;
-      const favBase = getBaseObj(char.favBase);
       applyPortraitToElement(document.getElementById('modal-portrait'), char);
 
-      document.getElementById('modal-grid-pos').textContent = `NODE [${char.row},${char.col}] // ${char.callsign}`;
+      document.getElementById('modal-grid-pos').textContent = `NODE [${char.row},${char.col}] // ${factValue(char, 'callsign')}`;
       document.getElementById('modal-gender-tag').textContent = `PILOT // ${char.gender}`;
-      document.getElementById('modal-faction').textContent = char.faction.toUpperCase();
-      document.getElementById('modal-ship').textContent = char.ship.toUpperCase();
-      document.getElementById('modal-name').textContent = char.name;
-      document.getElementById('modal-role').textContent = `${char.role} — (${char.appearance})`;
-      document.getElementById('modal-bio').textContent = char.bio;
-      document.getElementById('modal-cargo-prefs').textContent = `Loves: ${getCommodityName(char.loveCargo)} (+25) | Likes: ${getCommodityName(char.likeCargo)} (+12)`;
-      document.getElementById('modal-cargo-hate').textContent = `Despises: ${getCommodityName(char.hateCargo)} (-10)`;
-      document.getElementById('modal-fav-base').textContent = favBase.name.toUpperCase();
+      document.getElementById('modal-faction').textContent = factValue(char, 'faction').toUpperCase();
+      document.getElementById('modal-ship').textContent = factValue(char, 'ship').toUpperCase();
+      document.getElementById('modal-name').textContent = knownName(char);
+      const roleText = isDiscovered(char.id, 'role') ? char.role : '???';
+      const appearanceText = isDiscovered(char.id, 'appearance') ? char.appearance : null;
+      document.getElementById('modal-role').textContent = `${roleText}${appearanceText ? ` — (${appearanceText})` : ''}`;
+      document.getElementById('modal-bio').textContent = isDiscovered(char.id, 'bio')
+        ? char.bio
+        : '[CLASSIFIED] No dossier on file. Spend energy during a rendezvous to learn who this pilot is.';
+      document.getElementById('modal-cargo-prefs').textContent = `Loves: ${factValue(char, 'loved')} (+25) | Likes: ${factValue(char, 'liked')} (+12)`;
+      document.getElementById('modal-cargo-hate').textContent = `Despises: ${factValue(char, 'disliked')} (-10)`;
+      document.getElementById('modal-fav-base').textContent = factValue(char, 'fav_base').toUpperCase();
+      document.getElementById('modal-intel').textContent = `${discoveredCount(char.id)} / ${ALL_FACTS.length}`;
       const rapportTierInfo = rapportTier(rapport);
       const modalRapport = document.getElementById('modal-rapport');
       modalRapport.textContent = `${rapport}% // ${rapportTierInfo.label}`;
@@ -1088,15 +1200,23 @@
       modal.classList.remove('flex');
     }
 
+    function startNewMission() {
+      gameState.energy = 100;
+      gameState.turn = 0;
+      giftUsed = false;
+      dateEnded = false;
+      saveState();
+    }
+
     function openNavMapFromModal() {
       if (modalCharId === null) return;
       if (!CHARACTERS.some(c => c.id === modalCharId)) return;
       activeCharId = modalCharId;
-      currentStageIdx = 0;
+      startNewMission();
       // Rapport is never refunded here. A pilot who dislikes you still dislikes
       // you at the next rendezvous; only a full nav-computer wipe resets it.
       closeDossierModal();
-      openNavMapForStage(0);
+      openNavMapForMission();
     }
 
     /**
@@ -1112,23 +1232,26 @@
       }, 280);
     }
 
-    function openNavMapForStage(stageIdx) {
-      currentStageIdx = stageIdx;
-      const char = CHARACTERS.find(c => c.id === activeCharId);
+    function openNavMapForMission() {
+      const char = getActiveChar();
+      if (!char) return;
+
+      const favKnown = isDiscovered(char.id, 'fav_base');
       const favBase = getBaseObj(char.favBase);
 
       applyPortraitToElement(document.getElementById('navmap-target-portrait'), char);
-      document.getElementById('navmap-header-status').textContent = `TARGET WINGMATE: ${char.name.toUpperCase()} // STAGE ${stageIdx + 1} JUMP`;
-      document.getElementById('navmap-stage-num').textContent = stageIdx + 1;
-      document.getElementById('navmap-target-name').textContent = `${char.name} (${char.callsign})`;
-      document.getElementById('navmap-target-faction').textContent = `${char.faction} // ${char.ship}`;
-      document.getElementById('navmap-target-hint').textContent = `FAVORED PORT: ${favBase.name.toUpperCase()}`;
+      document.getElementById('navmap-header-status').textContent = `TARGET: ${knownName(char).toUpperCase()} // RENDEZVOUS`;
+      document.getElementById('navmap-target-name').textContent = knownName(char);
+      document.getElementById('navmap-target-faction').textContent = `${factValue(char, 'faction')} // ${factValue(char, 'ship')}`;
+      document.getElementById('navmap-target-hint').textContent = favKnown
+        ? `FAVOURED PORT: ${favBase.name.toUpperCase()}`
+        : 'INTEL: UNKNOWN — OBSERVE them to learn their port';
 
       const grid = document.getElementById('base-selection-grid');
       grid.innerHTML = '';
 
       BASE_TYPES.forEach(base => {
-        const isFav = char.favBase === base.id;
+        const isFav = favKnown && char.favBase === base.id;
         const card = document.createElement('button');
         card.className = `text-left mfd-panel ${base.bgClass} p-4 border ${isFav ? 'border-[#38f274]' : 'border-[#24323f]'} hover:border-[#ffb000] transition flex flex-col justify-between space-y-3 group`;
         card.onclick = () => selectDestinationBase(base.id);
@@ -1138,7 +1261,7 @@
             <div class="flex items-center justify-between font-crt text-[11px]">
               <span class="text-[#ffb000] font-bold">[NAV-BEACON]</span>
               ${isFav
-                ? `<span class="px-2 py-0.5 bg-[#38f274]/20 border border-[#38f274]/50 text-[#38f274] font-bold">[+12 FAVORED PORT]</span>`
+                ? `<span class="px-2 py-0.5 bg-[#38f274]/20 border border-[#38f274]/50 text-[#38f274] font-bold">[+12 FAVOURED PORT]</span>`
                 : `<span class="text-slate-400">STANDARD DOCK</span>`
               }
             </div>
@@ -1161,7 +1284,7 @@
       selectedBaseId = baseId;
       triggerJumpFlash(() => {
         switchView('date');
-        loadDateStage();
+        startRendezvous();
       });
     }
 
@@ -1186,8 +1309,9 @@
      */
     function replayCurrentCharacter() {
       if (activeCharId === null) return;
-      // Re-fly the three stages from your current standing, no rapport refund.
-      openNavMapForStage(0);
+      // Re-fly a rendezvous from your current standing, no rapport refund.
+      startNewMission();
+      openNavMapForMission();
     }
 
     function setMood(mood) {
@@ -1266,91 +1390,266 @@
       }
     });
 
-    function loadDateStage() {
-      const char = CHARACTERS.find(c => c.id === activeCharId);
-      const stage = char.stages[currentStageIdx];
+    function updateDateHeader(char) {
+      const c = char || getActiveChar();
+      if (!c) return;
+      document.getElementById('date-char-callsign').textContent = `${factValue(c, 'callsign')} // ${c.gender}`;
+      document.getElementById('date-char-name').textContent = knownName(c);
+      document.getElementById('date-char-role').textContent = `${factValue(c, 'faction').toUpperCase()} // ${factValue(c, 'ship').toUpperCase()}`;
+    }
+
+    function updateEnergyUI() {
+      const energy = Math.max(0, Math.min(100, gameState.energy));
+      const text = document.getElementById('date-energy-text');
+      const bar = document.getElementById('date-energy-bar');
+      const badge = document.getElementById('date-stage-badge');
+      const color = energy > 50 ? 'text-[#38d9f5]' : energy > 20 ? 'text-[#ffb000]' : 'text-[#ff3b3b]';
+      if (text) {
+        text.textContent = `${energy}/100`;
+        text.className = `font-bold ${color}`;
+      }
+      if (bar) {
+        bar.style.width = `${energy}%`;
+        bar.className = `h-full transition-all duration-500 ${energy > 50 ? 'bg-[#38d9f5]' : energy > 20 ? 'bg-[#ffb000]' : 'bg-[#ff3b3b]'}`;
+      }
+      if (badge) badge.textContent = `ENERGY ${energy}/100`;
+    }
+
+    function updateTurnUI() {
+      const turn = Math.max(1, gameState.turn + 1);
+      const el = document.getElementById('date-turn-indicator');
+      if (el) el.textContent = `TURN ${turn} // ${Math.max(0, gameState.energy)} ENERGY`;
+    }
+
+    function showIntelToast(fact) {
+      const container = document.getElementById('delta-toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'delta-toast px-2.5 py-1 bg-black/90 border border-[#38d9f5]/60 text-[#38d9f5]';
+      toast.textContent = `[INTEL] ${FACT_LABELS[fact] || fact.toUpperCase()}`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 1800);
+    }
+
+    function openingLine(char, base) {
+      if (currentRapport(char) < 25) {
+        return pickLine([
+          '"You again. Make it quick — my patience is shorter than my fuel line."',
+          '"I remember you. Sit down, but do not expect a warm welcome."'
+        ]);
+      }
+      return pickLine([
+        '"You are the one burning fuel to find me. Sit down and show me it was worth the trip."',
+        `"The ${base.name.toLowerCase()} is loud tonight. Good — nobody will be listening to us."`,
+        '"You have questions. I have prices. Start talking."'
+      ]);
+    }
+
+    function chatLine(char, fact) {
+      if (!fact) {
+        return pickLine([
+          '"We have covered my life story, captain. Tell me something that is not on my dossier."',
+          '"You know my name, my hull and my habits. The rest you will have to earn somewhere quieter."'
+        ]);
+      }
+      switch (fact) {
+        case 'name': return `"Fine. ${char.name}. Say it properly and maybe I will answer to it."`;
+        case 'callsign': return `"Comms calls me ${char.callsign}. Do not make me regret giving you that."`;
+        case 'role': return `"${char.role}. Somebody has to keep this sector turning."`;
+        case 'faction': return `"${char.faction}. Draw whatever conclusion you like from that."`;
+        case 'ship': return `"The ${char.ship} in the dock is mine. Scratched, patched, still flying."`;
+        case 'appearance': return `"You keep looking at me like that. Fine — ${char.appearance.toLowerCase()}."`;
+        case 'bio': return `${char.bio} You get the sense that is the edited version.`;
+        default: return '"Ask a better question."';
+      }
+    }
+
+    function observeLine(char, fact) {
+      if (!fact) {
+        return pickLine([
+          'You have read every tell they have. Nothing left to learn at this table.',
+          'They catch you watching and raise an eyebrow. The dossier is as full as it is going to get tonight.'
+        ]);
+      }
+      switch (fact) {
+        case 'fav_base':
+          return `They relax the moment the ${getBaseObj(char.favBase).name} beacon scrolls past the window. This is where they belong.`;
+        case 'loved':
+          return `A ${getCommodityName(char.loveCargo)} crate bangs past the table and their whole posture changes. They love it.`;
+        case 'liked':
+          return `They haggle over ${getCommodityName(char.likeCargo)} without thinking. A safe gift.`;
+        case 'disliked':
+          return `Someone mentions ${getCommodityName(char.hateCargo)} and their jaw tightens. Keep it out of your hold.`;
+        default:
+          return 'You watch them a while longer, but nothing new surfaces.';
+      }
+    }
+
+    function startRendezvous() {
+      const char = getActiveChar();
+      if (!char) { switchView('roster'); return; }
+
       const base = getBaseObj(selectedBaseId);
-      stageAnswered = false;
-      stageGifted = false;
+      dateEnded = false;
+      giftUsed = false;
+      gameState.turn = 0;
+      if (typeof gameState.energy !== 'number') gameState.energy = 100;
 
       applyPortraitToElement(document.getElementById('date-portrait-sprite'), char, currentMood);
 
-      // Apply selected base background theme to dialogue panel
       const panel = document.getElementById('date-dialogue-panel');
       BASE_TYPES.forEach(b => panel.classList.remove(b.bgClass));
       panel.classList.add(base.bgClass);
 
-      document.getElementById('date-char-callsign').textContent = `${char.callsign} // ${char.gender}`;
-      document.getElementById('date-char-name').textContent = char.name;
-      document.getElementById('date-char-role').textContent = `${char.faction.toUpperCase()} // ${char.ship.toUpperCase()}`;
+      updateDateHeader(char);
       document.getElementById('date-base-sector').textContent = base.examples.split('//')[0].trim().toUpperCase();
       document.getElementById('date-grid-coord').textContent = `NODE [${char.row},${char.col}]`;
-
       document.getElementById('date-location-badge').textContent = `PORT: ${base.name.toUpperCase()}`;
-      document.getElementById('date-stage-badge').textContent = `STAGE ${currentStageIdx + 1} / 3`;
-      document.getElementById('date-turn-indicator').textContent = `RENDEZVOUS STAGE ${currentStageIdx + 1} OF 3`;
 
-      // Base Compatibility Bonus Check
-      const isFavBase = char.favBase === base.id;
-      const baseNote = isFavBase
-        ? `[FAVORED PORT +12 RAPPORT] ${base.ambiance} ${char.name} looks right at home here.`
-        : `${base.ambiance}`;
-
+      const favKnown = isDiscovered(char.id, 'fav_base');
+      const isFav = favKnown && char.favBase === base.id;
+      const baseNote = isFav
+        ? `[KNOWN FAVOURED PORT +12 RAPPORT] ${base.ambiance}`
+        : base.ambiance;
       document.getElementById('date-scene-context').textContent = `> ${baseNote}`;
-      setMood(isFavBase ? 'intrigued' : 'steady');
-      updateRapportUI(isFavBase ? 12 : 0);
+
+      setMood(currentRapport(char) < 25 ? 'hostile' : isFav ? 'intrigued' : 'steady');
+      updateRapportUI(isFav ? 12 : 0);
+      updateEnergyUI();
+      updateTurnUI();
       renderCargoHoldList();
-      typewriteDialogue(stage.prompt);
+      renderDateActions();
+      typewriteDialogue(openingLine(char, base));
+    }
 
-      const choicesBox = document.getElementById('date-choices-container');
-      choicesBox.innerHTML = '';
+    function renderDateActions() {
+      const box = document.getElementById('date-choices-container');
+      const char = getActiveChar();
+      if (!box || !char) return;
 
-      stage.choices.forEach((choice, idx) => {
+      if (dateEnded || gameState.energy < MIN_ACTION_COST) {
+        dateEnded = true;
+        box.innerHTML = `
+          <div class="p-4 bg-[#06080a] border border-[#ff3b3b]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="font-crt text-xs text-[#ff3b3b]">
+              [!] ENERGY DEPLETED — ${isDiscovered(char.id, 'name') ? char.name : 'The pilot'}'s patience is spent for tonight.
+            </div>
+            <button onclick="endRendezvous()" class="px-5 py-2.5 bg-[#ffb000] hover:bg-[#ffca45] text-black font-crt text-xs font-bold tracking-wider transition">
+              &gt;&gt; COMPLETE DEBRIEF
+            </button>
+          </div>`;
+        return;
+      }
+
+      box.innerHTML = '';
+      DATE_ACTIONS.forEach((action, idx) => {
+        const affordable = gameState.energy >= action.cost;
         const btn = document.createElement('button');
-        btn.className = 'w-full text-left p-3.5 sm:p-4 bg-[#0e1318] hover:bg-[#16202a] border border-[#24323f] hover:border-[#ffb000] transition flex items-start gap-3 group';
+        btn.disabled = !affordable;
+        btn.className = `w-full text-left p-3.5 sm:p-4 border transition flex items-center justify-between gap-3 ${
+          affordable
+            ? 'bg-[#0e1318] hover:bg-[#16202a] border-[#24323f] hover:border-[#ffb000]'
+            : 'bg-[#06080a] border-[#1a222b] opacity-50 cursor-not-allowed'
+        }`;
         btn.innerHTML = `
-          <span class="font-crt text-xs text-[#ffb000] group-hover:text-[#38d9f5] font-bold mt-0.5">[0${idx + 1}]</span>
-          <span class="text-sm sm:text-base text-slate-200 group-hover:text-white">${choice.text}</span>
-        `;
-        btn.onclick = () => selectDialogueChoice(choice);
-        choicesBox.appendChild(btn);
+          <span class="flex items-start gap-3">
+            <span class="font-crt text-xs text-[#ffb000] font-bold mt-0.5">[0${idx + 1}]</span>
+            <span>
+              <span class="block text-sm sm:text-base ${affordable ? 'text-slate-100' : 'text-slate-500'}">${action.label}</span>
+              <span class="block text-[11px] text-slate-400 mt-0.5">${action.hint}</span>
+            </span>
+          </span>
+          <span class="px-2 py-1 border ${affordable ? 'border-[#38d9f5]/40 text-[#38d9f5]' : 'border-[#24323f] text-slate-500'} font-bold shrink-0 font-crt text-xs">
+            ${action.cost} ENERGY
+          </span>`;
+        btn.onclick = () => performDateAction(action.id);
+        box.appendChild(btn);
       });
     }
 
-    function selectDialogueChoice(choice) {
-      if (stageAnswered) return;
-      stageAnswered = true;
+    function performDateAction(actionId) {
+      const char = getActiveChar();
+      const action = DATE_ACTIONS.find(a => a.id === actionId);
+      if (!char || !action || dateEnded) return;
+      if (gameState.energy < action.cost) return;
 
-      if (choice.mood === 'pulse') playSfx('pulse');
-      else if (choice.delta > 0) playSfx('positive');
-      else playSfx('negative');
+      gameState.energy -= action.cost;
+      gameState.turn += 1;
+      updateEnergyUI();
+      updateTurnUI();
+      saveState();
 
-      setMood(choice.mood);
-      updateRapportUI(choice.delta);
-      typewriteDialogue(choice.reply);
+      let delta = 0;
+      let mood = 'steady';
+      let line = '';
+      let revealed = null;
 
-      const choicesBox = document.getElementById('date-choices-container');
-      const isLastStage = currentStageIdx >= 2;
+      if (actionId === 'chat') {
+        const fact = nextFact(char.id, CHAT_FACTS);
+        delta = currentRapport(char) < 25 ? 1 : 3;
+        mood = fact ? 'intrigued' : 'steady';
+        line = chatLine(char, fact);
+        revealed = fact;
+        playSfx('click');
+      } else if (actionId === 'affection') {
+        const rapportNow = currentRapport(char);
+        if (rapportNow < 25) {
+          delta = -6;
+          mood = 'hostile';
+          line = pickLine([
+            '"Back off. We are not there, and one smooth line will not get you there."',
+            '"Save it for someone who asked. I am still deciding whether you are worth the table."'
+          ]);
+          playSfx('negative');
+        } else if (rapportNow < 50) {
+          delta = 4;
+          mood = 'intrigued';
+          line = pickLine([
+            '"That is... friendly of you. Do not make it weird."',
+            '"Careful, captain. I am not cheap to impress, but I am listening."'
+          ]);
+          playSfx('positive');
+        } else if (rapportNow < 75) {
+          delta = 8;
+          mood = 'intrigued';
+          line = pickLine([
+            '"Keep that up and I might miss my jump window on purpose."',
+            '"You are either very brave or very good at this. Either way, continue."'
+          ]);
+          playSfx('pulse');
+        } else {
+          delta = 10;
+          mood = 'pulse';
+          line = pickLine([
+            '"Come here. The rest of the sector can wait."',
+            '"I have flown with wingmen I trusted less than you. Stay close."'
+          ]);
+          playSfx('pulse');
+        }
+      } else if (actionId === 'observe') {
+        const fact = nextFact(char.id, OBSERVE_FACTS);
+        delta = 1;
+        mood = 'steady';
+        line = observeLine(char, fact);
+        revealed = fact;
+        playSfx('click');
+      }
 
-      choicesBox.innerHTML = `
-        <div class="p-4 bg-[#06080a] border border-[#24323f] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="font-crt text-xs ${choice.delta > 0 ? 'text-[#38f274]' : 'text-[#ff3b3b]'}">
-            ${choice.delta > 0 ? '[+] RAPPORT TELEMETRY INCREASED' : '[-] SHIELD FRICTION DETECTED'}
-          </div>
-          <button onclick="advanceDateStage()" class="px-5 py-2.5 bg-[#ffb000] hover:bg-[#ffca45] text-black font-crt text-xs font-bold tracking-wider transition">
-            ${isLastStage ? '&gt;&gt; COMPLETE SHORE LEAVE DEBRIEF' : '&gt;&gt; CHART JUMP TO NEXT PORT'}
-          </button>
-        </div>
-      `;
+      setMood(mood);
+      updateRapportUI(delta);
+      if (revealed && markDiscovered(char.id, revealed)) {
+        showIntelToast(revealed);
+        updateDateHeader(char);
+      }
+      typewriteDialogue(line);
+      renderCargoHoldList();
+      renderDateActions();
+      updateTurnUI();
     }
 
-    function advanceDateStage() {
+    function endRendezvous() {
       playSfx('click');
-      if (currentStageIdx < 2) {
-        openNavMapForStage(currentStageIdx + 1);
-      } else {
-        showEndingScreen();
-      }
+      showEndingScreen();
     }
 
     /**
@@ -1361,24 +1660,24 @@
       list.innerHTML = '';
 
       COMMODITIES.forEach(item => {
-        const disabled = stageGifted || gameState.creds < item.cost;
+        const blocked = giftUsed || dateEnded || gameState.creds < item.cost || gameState.energy < GIFT_ENERGY_COST;
         const btn = document.createElement('button');
-        btn.disabled = disabled;
+        btn.disabled = blocked;
         btn.className = `w-full text-left px-3 py-2 border font-crt text-xs flex items-center justify-between transition ${
-          stageGifted
+          giftUsed
             ? 'bg-[#06080a] border-[#1a222b] text-slate-600 cursor-not-allowed'
-            : gameState.creds >= item.cost
-              ? 'bg-[#06080a] hover:bg-[#141c24] border-[#24323f] hover:border-[#ffb000] text-slate-200'
-              : 'bg-[#06080a] border-[#1a222b] text-slate-600 cursor-not-allowed'
+            : blocked
+              ? 'bg-[#06080a] border-[#1a222b] text-slate-600 cursor-not-allowed'
+              : 'bg-[#06080a] hover:bg-[#141c24] border-[#24323f] hover:border-[#ffb000] text-slate-200'
         }`;
 
         btn.innerHTML = `
           <div class="pr-2">
-            <div class="font-bold ${disabled ? 'text-slate-500' : 'text-white'}">${item.name}</div>
+            <div class="font-bold ${blocked ? 'text-slate-500' : 'text-white'}">${item.name}</div>
             <div class="text-[10px] text-slate-400 leading-tight">${item.desc}</div>
           </div>
-          <span class="px-2 py-0.5 bg-[#0e1318] border border-[#ffb000]/40 text-[#ffb000] font-bold shrink-0">
-            ${stageGifted ? 'LOCKED' : `${item.cost} CR`}
+          <span class="px-2 py-0.5 bg-[#0e1318] border border-[#ffb000]/40 text-[#ffb000] font-bold shrink-0 text-[10px] text-center">
+            ${giftUsed ? 'LOCKED' : `${item.cost} CR<br>10 EN`}
           </span>
         `;
 
@@ -1388,39 +1687,52 @@
     }
 
     function transferCommodityGift(item) {
-      if (stageGifted || gameState.creds < item.cost) return;
+      if (giftUsed || dateEnded) return;
+      if (gameState.creds < item.cost || gameState.energy < GIFT_ENERGY_COST) return;
+
+      const char = getActiveChar();
+      if (!char) return;
 
       gameState.creds -= item.cost;
-      stageGifted = true;
+      gameState.energy -= GIFT_ENERGY_COST;
+      gameState.turn += 1;
+      giftUsed = true;
       saveState();
-      renderCargoHoldList();
 
-      const char = CHARACTERS.find(c => c.id === activeCharId);
       let delta = 5;
       let mood = 'intrigued';
-      let reaction = `A canister of ${item.name}? That's a thoughtful gesture, captain. Appreciated.`;
+      let reaction = `"A canister of ${item.name}? Thoughtful, captain. I will find a use for it."`;
+      let revealed = null;
 
       if (char.loveCargo === item.id) {
         delta = 25;
         mood = 'pulse';
+        revealed = 'loved';
         playSfx('pulse');
-        reaction = `Hold on... is that genuine ${item.name} from your cargo hold?! How did you know that's my absolute favorite commodity in Gemini?`;
+        reaction = `"Hold on... genuine ${item.name}? How did you know that is my favourite thing in Gemini?"`;
       } else if (char.likeCargo === item.id) {
         delta = 12;
         mood = 'intrigued';
+        revealed = 'liked';
         playSfx('cargo');
-        reaction = `You transferred ${item.name} over to my ship? Good taste—this will definitely come in handy on the next run.`;
+        reaction = `"${item.name}. Good taste — this will not go to waste."`;
       } else if (char.hateCargo === item.id) {
         delta = -10;
         mood = 'hostile';
+        revealed = 'disliked';
         playSfx('negative');
-        reaction = `${item.name}? Seriously? I dump that stuff out the airlock before jumping. Keep it in your own hold.`;
+        reaction = `"${item.name}? I vent that out the airlock before jumping. Keep it in your own hold."`;
       } else {
         playSfx('cargo');
       }
 
       setMood(mood);
       updateRapportUI(delta);
+      if (revealed && markDiscovered(char.id, revealed)) showIntelToast(revealed);
+      updateEnergyUI();
+      updateTurnUI();
+      renderCargoHoldList();
+      renderDateActions();
       typewriteDialogue(reaction);
     }
 
@@ -1428,10 +1740,19 @@
      * Final Debrief / Outcome Calculation
      */
     function showEndingScreen() {
-      const char = CHARACTERS.find(c => c.id === activeCharId);
-      const finalScore = gameState.rapport[char.id] ?? char.baseRapport;
+      const char = getActiveChar();
+      if (!char) { switchView('roster'); return; }
+      const finalScore = currentRapport(char);
 
       const wasBonded = !!gameState.bonded[char.id];
+      if (finalScore >= 75) {
+        // A bond means you learned who they really are.
+        if (!gameState.discovery[char.id]) gameState.discovery[char.id] = {};
+        ['name', 'callsign', 'ship', 'faction', 'role'].forEach(f => { gameState.discovery[char.id][f] = true; });
+      }
+      const nm = isDiscovered(char.id, 'name') ? char.name : 'the pilot';
+      const nmCap = nm.charAt(0).toUpperCase() + nm.slice(1);
+      const shipPhrase = isDiscovered(char.id, 'ship') ? `their ${char.ship}` : 'their ship';
 
       let title = 'TRUSTED CO-PILOT';
       let badge = '[+] SHORE LEAVE COMPLETE (+250 CR)';
@@ -1449,19 +1770,19 @@
         title = 'TRUSTED SECTOR ALLY';
         badge = '[+] SOLID RAPPORT (+250 CR)';
         bonusCreds = 250;
-        summary = `You and ${char.name} parted ways on strong terms aboard your ${char.ship}. Jump to their favored port or transfer their favorite cargo next time to reach 75%+ and unlock their permanent Wingmate Bond.`;
+        summary = `You and ${nm} parted ways on strong terms aboard ${shipPhrase}. Jump to their favoured port or transfer their favourite cargo next time to reach 75%+ and unlock their permanent Wingmate Bond.`;
         playSfx('positive');
       } else if (finalScore >= 25) {
         title = 'AIRLOCKED // COLD VECTOR';
         badge = '[!] LOW RAPPORT (+100 CR CONSOLATION)';
         bonusCreds = 100;
-        summary = `Your comm frequencies never quite aligned with ${char.name}. Check their faction dossier for favored ports and preferred trade commodities before charting your next rendezvous.`;
+        summary = `Your comm frequencies never quite aligned with ${nm}. Check their dossier for discovered ports and preferences before charting your next rendezvous.`;
         playSfx('negative');
       } else {
         title = 'HOSTILE CONTACT // BLACKLISTED';
         badge = '[!] RENDEZVOUS TERMINATED (NO BONUS)';
         bonusCreds = 0;
-        summary = `${char.name} has written you off as hostile traffic. Bad rapport now carries between shore leaves — buy your way back with their favorite cargo, or stop hailing this frequency.`;
+        summary = `${nmCap} has written you off as hostile traffic. Bad rapport now carries between shore leaves — buy your way back with their favourite cargo, or stop hailing this frequency.`;
         playSfx('negative');
       }
 
@@ -1486,7 +1807,7 @@
       applyPortraitToElement(document.getElementById('ending-portrait'), char);
       document.getElementById('ending-badge-tag').textContent = badge;
       document.getElementById('ending-title').textContent = title;
-      document.getElementById('ending-char-title').textContent = `${char.name} // ${char.faction} (${char.ship})`;
+      document.getElementById('ending-char-title').textContent = `${knownName(char)} // ${factValue(char, 'faction')} (${factValue(char, 'ship')})`;
       document.getElementById('ending-final-score').textContent = `FINAL RAPPORT TELEMETRY: ${finalScore}% [${endingTier.label}] ${finalScore >= 75 ? '[WINGMATE STATUS ACHIEVED]' : '(75%+ REQUIRED FOR WINGMATE)'}`;
       document.getElementById('ending-description').textContent = summary;
 
@@ -1517,7 +1838,10 @@
         rapport: {},
         bonded: {},
         filter: 'ALL',
-        soundOn: gameState.soundOn
+        soundOn: gameState.soundOn,
+        energy: 100,
+        turn: 0,
+        discovery: {}
       };
       CHARACTERS.forEach(c => {
         gameState.rapport[c.id] = c.baseRapport;
