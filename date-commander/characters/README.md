@@ -12,18 +12,21 @@ date-commander/
 │   └── dating-target.schema.json   # DatingTarget schema (draft 2020-12)
 ├── characters/
 │   ├── activities.json             # activity/date id catalog
+│   ├── characters.js               # generated static roster (build_roster.py)
 │   └── <slug>/
 │       ├── character.json          # DatingTarget record
 │       └── portraits/
 │           └── neutral.png         # 256x256 cell split from date-commander.jpeg
 ├── tools/
+│   ├── build_roster.py             # regenerates characters/characters.js
 │   ├── extract_expressions.py      # slices a 4x3 expression sheet into moods
 │   └── split_portraits.py          # re-crops the 4x4 sheet into portraits/
 └── date-commander.jpeg             # unsplit 4x4 contact sheet (working source, untracked)
 ```
 
 Every file is valid against the schema, and every `id` matches its folder name.
-There is no hand-maintained index: the folders are the only roster source.
+The folders are the only source of truth; `characters.js` is a generated cache
+for hosts that cannot list folders.
 
 ## Roster
 
@@ -127,24 +130,29 @@ commodity id.
 
 ## Auto-discovered roster
 
-Character folders are discovered automatically — there is no manifest and no
-generated list. At boot the page fetches the `characters/` directory index,
-takes every subdirectory link, and loads `characters/<slug>/character.json`
-from it.
+There is no hand-maintained index. At boot the page merges two sources:
 
-- The host must expose directory indexes: `python3 -m http.server`, nginx
-  `autoindex on`, and most local dev servers do.
-- GitHub Pages and other hosts that return 404 for a directory cannot be used
-  as-is; there is no client-side way to enumerate folders without a listing.
+1. the live `characters/` directory index, when the host exposes one
+   (`python3 -m http.server`, nginx `autoindex on`, most local dev servers), and
+2. `characters/characters.js`, a generated roster for static hosts.
+
+Only single-segment directory links from a real listing are accepted, so a
+host that renders `README.md` at `characters/` (GitHub Pages does) cannot invent
+folders from unrelated links.
+
+- Regenerate the static roster after adding, removing or renaming a folder:
+  `python3 tools/build_roster.py`
+- `python3 tools/build_roster.py --check` fails when `characters.js` is stale.
 - Folders without a valid `character.json` are skipped with a console warning.
 
 To add a character: create `characters/<slug>/character.json` (schema-valid,
-with `id` equal to the folder name) plus `portraits/neutral.png`. It appears on
-the next reload; `legacy_id` controls roster order.
+with `id` equal to the folder name) plus `portraits/neutral.png`, then run
+`tools/build_roster.py`. It appears on the next reload; `legacy_id` controls
+roster order.
 
 ## Running the page
 
-`index.html` discovers `characters/<slug>/character.json` at boot, so serve the
+`index.html` loads `characters/<slug>/character.json` at boot, so serve the
 folder over HTTP rather than opening it as `file://`:
 
 ```bash
@@ -152,6 +160,11 @@ cd date-commander
 python3 -m http.server 8000
 # then open http://127.0.0.1:8000/index.html
 ```
+
+GitHub Pages serves `characters/` as the rendered `README.md`, not a directory
+listing; the page falls back to the generated `characters/characters.js` there.
+After changing the roster run `python3 tools/build_roster.py` and commit the
+result.
 
 If no character folders can be found the roster shows a "CHARACTER DATABASE
 OFFLINE" notice instead of failing silently. Folders whose `character.json`
