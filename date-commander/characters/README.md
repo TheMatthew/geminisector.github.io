@@ -11,18 +11,20 @@ date-commander/
 ├── schemas/
 │   └── dating-target.schema.json   # DatingTarget schema (draft 2020-12)
 ├── characters/
-│   ├── index.json                  # roster manifest (order, legacy id, grid cell)
+│   ├── characters.js               # generated folder roster (static hosts)
 │   ├── activities.json             # activity/date id catalog
 │   └── <slug>/
 │       ├── character.json          # DatingTarget record
 │       └── portraits/
 │           └── neutral.png         # 256x256 cell split from date-commander.jpeg
 ├── tools/
+│   ├── build_roster.py             # scans characters/*/ -> characters.js
 │   └── split_portraits.py          # re-crops the 4x4 sheet into portraits/
 └── date-commander.jpeg             # unsplit 4x4 contact sheet (working source, untracked)
 ```
 
 Every file is valid against the schema, and every `id` matches its folder name.
+There is no hand-maintained index: the folders are the only roster source.
 
 ## Roster
 
@@ -50,7 +52,8 @@ Every file is valid against the schema, and every `id` matches its folder name.
 The source sheet is a single 1024x1024 image holding a 4x4 grid of 256x256
 faces. Each face was split into its own character folder:
 
-- `grid.row` = 0-3 top to bottom, `grid.col` = 0-3 left to right.
+- `grid.row` = 0-3 top to bottom, `grid.col` = 0-3 left to right, recorded in
+  each `character.json`.
 - Only `neutral` art exists, so `portraits` maps just `"neutral"`; the game
   falls back to it for every mood.
 - To add a mood, drop `portraits/<mood>.png` in the character folder and add
@@ -88,10 +91,30 @@ Known data quirk carried over from the original roster: Kenji Takahashi's
 `preferences.gifts.disliked` contains `"pirate"`, which is a faction, not a
 commodity id.
 
+## Auto-discovered roster
+
+Character folders are discovered automatically — there is no manifest to edit.
+
+- On a dev server with directory indexes (for example `python3 -m http.server`)
+  the page lists `characters/` live, so a new folder appears on reload.
+- GitHub Pages and other static hosts cannot list directories. The page then
+  loads [`characters/characters.js`](characters.js), a generated list, and
+  fetches `characters/<slug>/character.json` itself. Regenerate it after adding,
+  removing or renaming a folder:
+
+```bash
+python3 tools/build_roster.py           # rewrite characters/characters.js
+python3 tools/build_roster.py --check   # fail if it is stale
+```
+
+To add a character: create `characters/<slug>/character.json` (schema-valid,
+with `id` equal to the folder name), add `portraits/neutral.png`, then run
+`tools/build_roster.py`. Its `legacy_id` controls roster order.
+
 ## Running the page
 
-`index.html` fetches `characters/index.json` and each `character.json` at boot,
-so serve the folder over HTTP rather than opening it as `file://`:
+`index.html` discovers `characters/<slug>/character.json` at boot, so serve the
+folder over HTTP rather than opening it as `file://`:
 
 ```bash
 cd date-commander
@@ -99,8 +122,10 @@ python3 -m http.server 8000
 # then open http://127.0.0.1:8000/index.html
 ```
 
-If character data cannot be fetched the roster shows a "CHARACTER DATABASE
-OFFLINE" notice instead of failing silently.
+If no character folders can be found the roster shows a "CHARACTER DATABASE
+OFFLINE" notice instead of failing silently. Folders whose `character.json`
+is missing or whose `id` does not match the folder are skipped with a console
+warning.
 
 ## Gameplay save state
 

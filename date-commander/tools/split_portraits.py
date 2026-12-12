@@ -4,8 +4,8 @@
 The sheet (date-commander.jpeg) is a working source file and is intentionally
 untracked; the split art under characters/<slug>/portraits/ is what ships.
 
-Grid convention: 4 columns x 4 rows, read left-to-right, top-to-bottom. Each
-character's cell is recorded in characters/index.json as {"row": R, "col": C}.
+Character folders are auto-discovered: every characters/<slug>/character.json
+provides its 4x4 `grid` cell and its `portraits.neutral` output path.
 
 Usage:
     python3 tools/split_portraits.py [--sheet path/to/sheet.png] [--size 256]
@@ -23,7 +23,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SHEET = ROOT / "date-commander.jpeg"
-MANIFEST = ROOT / "characters" / "index.json"
+CHARACTERS_DIR = ROOT / "characters"
 
 
 def main() -> int:
@@ -40,21 +40,35 @@ def main() -> int:
     if not args.sheet.exists():
         parser.error(f"sheet not found: {args.sheet}")
 
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    records = []
+    for path in sorted(CHARACTERS_DIR.glob("*/character.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        grid = data.get("grid") or {}
+        neutral = (data.get("portraits") or {}).get("neutral")
+        if grid.get("row") is None or grid.get("col") is None:
+            print(f"skip {path.parent.name}: no grid cell recorded")
+            continue
+        if not neutral or neutral.startswith(("http:", "https:", "/", "data:")):
+            print(f"skip {path.parent.name}: no relative portraits.neutral path")
+            continue
+        records.append((path.parent, data["id"], grid["row"], grid["col"], neutral))
+
+    if not records:
+        parser.error(f"no character folders found under {CHARACTERS_DIR}")
+
     sheet = Image.open(args.sheet).convert("RGB")
     cell_w, cell_h = sheet.width // 4, sheet.height // 4
 
-    for entry in manifest["characters"]:
-        row, col = entry["grid"]["row"], entry["grid"]["col"]
+    for folder, slug, row, col, neutral in records:
         cell = sheet.crop((col * cell_w, row * cell_h, (col + 1) * cell_w, (row + 1) * cell_h))
         if args.size:
             cell = cell.resize((args.size, args.size), Image.LANCZOS)
-        out = ROOT / entry["portrait"]
+        out = folder / neutral
         out.parent.mkdir(parents=True, exist_ok=True)
         cell.save(out)
-        print(f"{entry['id']:<18} grid[{row},{col}] -> {out.relative_to(ROOT)}")
+        print(f"{slug:<18} grid[{row},{col}] -> {out.relative_to(ROOT)}")
 
-    print(f"\nWrote {len(manifest['characters'])} portraits from {args.sheet.name} "
+    print(f"\nWrote {len(records)} portraits from {args.sheet.name} "
           f"({sheet.width}x{sheet.height}, {cell_w}x{cell_h} cells).")
     return 0
 
