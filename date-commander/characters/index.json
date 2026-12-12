@@ -1,0 +1,181 @@
+{
+  "characters": [
+    {
+      "id": "gavin_drake",
+      "legacy_id": 0,
+      "name": "Gavin Drake",
+      "grid": {
+        "row": 0,
+        "col": 0
+      },
+      "data": "characters/gavin_drake/character.json",
+      "portrait": "characters/gavin_drake/portraits/neutral.png"
+    },
+    {
+      "id": "talia_vance",
+      "legacy_id": 1,
+      "name": "Talia Vance",
+      "grid": {
+        "row": 0,
+        "col": 1
+      },
+      "data": "characters/talia_vance/character.json",
+      "portrait": "characters/talia_vance/portraits/neutral.png"
+    },
+    {
+      "id": "vance_sterling",
+      "legacy_id": 2,
+      "name": "Cmdr. Vance Sterling",
+      "grid": {
+        "row": 0,
+        "col": 2
+      },
+      "data": "characters/vance_sterling/character.json",
+      "portrait": "characters/vance_sterling/portraits/neutral.png"
+    },
+    {
+      "id": "mei_ling_zhou",
+      "legacy_id": 3,
+      "name": "Mei-Ling Zhou",
+      "grid": {
+        "row": 0,
+        "col": 3
+      },
+      "data": "characters/mei_ling_zhou/character.json",
+      "portrait": "characters/mei_ling_zhou/portraits/neutral.png"
+    },
+    {
+      "id": "marcus_cole",
+      "legacy_id": 4,
+      "name": "Marcus Cole",
+      "grid": {
+        "row": 1,
+        "col": 0
+      },
+      "data": "characters/marcus_cole/character.json",
+      "portrait": "characters/marcus_cole/portraits/neutral.png"
+    },
+    {
+      "id": "cassian_holt",
+      "legacy_id": 5,
+      "name": "Cassian Holt",
+      "grid": {
+        "row": 1,
+        "col": 1
+      },
+      "data": "characters/cassian_holt/character.json",
+      "portrait": "characters/cassian_holt/portraits/neutral.png"
+    },
+    {
+      "id": "astrid_lindholm",
+      "legacy_id": 6,
+      "name": "Astrid Lindholm",
+      "grid": {
+        "row": 1,
+        "col": 2
+      },
+      "data": "characters/astrid_lindholm/character.json",
+      "portrait": "characters/astrid_lindholm/portraits/neutral.png"
+    },
+    {
+      "id": "victor_kael",
+      "legacy_id": 7,
+      "name": "Victor Kael",
+      "grid": {
+        "row": 1,
+        "col": 3
+      },
+      "data": "characters/victor_kael/character.json",
+      "portrait": "characters/victor_kael/portraits/neutral.png"
+    },
+    {
+      "id": "kenji_takahashi",
+      "legacy_id": 8,
+      "name": "Kenji Takahashi",
+      "grid": {
+        "row": 2,
+        "col": 0
+      },
+      "data": "characters/kenji_takahashi/character.json",
+      "portrait": "characters/kenji_takahashi/portraits/neutral.png"
+    },
+    {
+      "id": "sofia_reyes",
+      "legacy_id": 9,
+      "name": "Sofia Reyes",
+      "grid": {
+        "row": 2,
+        "col": 1
+      },
+      "data": "characters/sofia_reyes/character.json",
+      "portrait": "characters/sofia_reyes/portraits/neutral.png"
+    },
+    {
+      "id": "magnus_krall",
+      "legacy_id": 10,
+      "name": "Magnus Krall",
+      "grid": {
+        "row": 2,
+        "col": 2
+      },
+      "data": "characters/magnus_krall/character.json",
+      "portrait": "characters/magnus_krall/portraits/neutral.png"
+    },
+    {
+      "id": "liam_oconnor",
+      "legacy_id": 11,
+      "name": "Liam O\u2019Connor",
+      "grid": {
+        "row": 2,
+        "col": 3
+      },
+      "data": "characters/liam_oconnor/character.json",
+      "portrait": "characters/liam_oconnor/portraits/neutral.png"
+    },
+    {
+      "id": "maya_navarro",
+      "legacy_id": 12,
+      "name": "Maya Navarro",
+      "grid": {
+        "row": 3,
+        "col": 0
+      },
+      "data": "characters/maya_navarro/character.json",
+      "portrait": "characters/maya_navarro/portraits/neutral.png"
+    },
+    {
+      "id": "brock_callahan",
+      "legacy_id": 13,
+      "name": "Brock Callahan",
+      "grid": {
+        "row": 3,
+        "col": 1
+      },
+      "data": "characters/brock_callahan/character.json",
+      "portrait": "characters/brock_callahan/portraits/neutral.png"
+    },
+    {
+      "id": "evelyn_voss",
+      "legacy_id": 14,
+      "name": "Evelyn Voss",
+      "grid": {
+        "row": 3,
+        "col": 2
+      },
+      "data": "characters/evelyn_voss/character.json",
+      "portrait": "characters/evelyn_voss/portraits/neutral.png"
+    },
+    {
+      "id": "dante_thorne",
+      "legacy_id": 15,
+      "name": "Dante Thorne",
+      "grid": {
+        "row": 3,
+        "col": 3
+      },
+      "data": "characters/dante_thorne/character.json",
+      "portrait": "characters/dante_thorne/portraits/neutral.png"
+    }
+  ],
+  "generated_from": "date-commander/date-commander.jpeg (4x4 sheet, rows = grid.row, cols = grid.col)"
+}

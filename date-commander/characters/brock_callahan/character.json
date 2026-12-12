@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "brock_callahan",
+  "name": "Brock Callahan",
+  "nickname": null,
+  "bio": "Built like an armored bulkhead with a close-cropped buzzcut and broad jaw, Brock mans heavy turrets on mining convoys—yet he loves simple hearty food, rescues stray station cats, and has a heart of pure gold.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png"
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "generic_food"
+      ],
+      "liked": [
+        "grain"
+      ],
+      "disliked": [
+        "furs"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "mining_convoy_run",
+        "refinery_tavern_night"
+      ],
+      "liked": [
+        "asteroid_salvage_dig",
+        "trade_lane_run"
+      ],
+      "disliked": [
+        "pleasure_planet_getaway"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 13,
+  "gender": "MAN",
+  "callsign": "GOLIATH-14",
+  "faction": "Mercenaries' Guild",
+  "ship": "Orion Heavy Gunship",
+  "role": "Heavy Turret Gunner & Ore Guard",
+  "appearance": "Short cropped light-brown buzzcut, heavy brow, broad jaw",
+  "fav_base": "mining",
+  "base_affection": 45,
+  "grid": {
+    "row": 3,
+    "col": 1
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "Uh... hey there. Most folks cross to the other side of the docking bay when they see my size. Did my Orion block your landing pad?",
+        "choices": [
+          {
+            "text": "Not at all—I came to meet the hero who saved that trapped mining crew.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Y-you heard about that? Aw, man, my ears are burning. Nobody ever comes over just to talk!"
+          },
+          {
+            "text": "I don't judge by armor plating. How's your shore leave going?",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Way better now! Pull up a chair—I actually baked fresh ration-tarts in my galley."
+          },
+          {
+            "text": "Just keep your heavy gunship clear of the main lane.",
+            "delta": -15,
+            "mood": "hostile",
+            "reply": "Yeah... got it. Always out of the way. Story of my life."
+          }
+        ]
+      },
+      {
+        "prompt": "People see the buzzcut and the square jaw and think I'm spoiling for a brawl. Truth is, I only learned to shoot heavy turrets so nobody around me ever gets hurt.",
+        "choices": [
+          {
+            "text": "Gentle strength is the rarest kind in the galaxy, Brock.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Gosh... if you keep saying things like that, I'm gonna cook for you every single day."
+          },
+          {
+            "text": "Anyone who knows you knows you're the heart of the convoy.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Thanks, partner. Having someone in my corner means everything."
+          },
+          {
+            "text": "A mercenary should look intimidating—it's good for business.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "Maybe in a firefight. Not when you just want someone to smile back."
+          }
+        ]
+      },
+      {
+        "prompt": "I'm not great with fancy core-world speeches. I just know that when you're around, I don't feel like a hired gun—I just feel like me. Can I stick with you?",
+        "choices": [
+          {
+            "text": "I wouldn't trade you for an entire armada, Brock.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Best day of my life! I'll keep you safe forever, I swear it."
+          },
+          {
+            "text": "You're one of a kind, Brock. Always welcome on my wing.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Right back at you, partner. Always."
+          },
+          {
+            "text": "Good work out there, gunner.",
+            "delta": -5,
+            "mood": "steady",
+            "reply": "Thanks, pilot. Have a good flight."
+          }
+        ]
+      }
+    ],
+    "ending_summary": "Behind the towering frame and armored silhouette, you discovered Brock Callahan's boundless kindness—gaining a gentle giant who treasures you above all."
+  }
+}

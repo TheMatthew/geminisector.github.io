@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "astrid_lindholm",
+  "name": "Astrid Lindholm",
+  "nickname": null,
+  "bio": "With sun-kissed freckles and a golden side braid, Astrid supplies frontier biodomes on Speke and Eden with rare seeds, fresh grain, and medical supplies. Warm, optimistic, and endlessly kind.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png"
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "grain"
+      ],
+      "liked": [
+        "luxury_food"
+      ],
+      "disliked": [
+        "tobacco"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "biodome_picnic",
+        "quiet_orbit_stargazing"
+      ],
+      "liked": [
+        "holo_theater_night",
+        "trade_lane_run"
+      ],
+      "disliked": [
+        "refinery_tavern_night"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 6,
+  "gender": "WOMAN",
+  "callsign": "EDEN-07",
+  "faction": "Independent Free Trader",
+  "ship": "Galaxy Light Cruiser",
+  "role": "Agricultural Botanist & Colony Supplier",
+  "appearance": "Blonde hair in side braid, light freckles, bright blue eyes",
+  "fav_base": "agricultural",
+  "base_affection": 50,
+  "grid": {
+    "row": 1,
+    "col": 2
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "Welcome aboard! Mind the hydroponic trays by the hatch—I'm transporting golden wheat cultivars to Speke. Did you stop by for fresh air or good company?",
+        "choices": [
+          {
+            "text": "Purely for the warmest smile in the Gemini Sector, Astrid.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Oh! My freckles are definitely turning bright red right now. You're wonderful!"
+          },
+          {
+            "text": "I love seeing real living plants instead of cold steel bulkheads.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Right? A little green life makes the whole galaxy feel like home!"
+          },
+          {
+            "text": "Hauling wheat doesn't pay nearly as well as weapons.",
+            "delta": -15,
+            "mood": "hostile",
+            "reply": "People can't eat laser cannons, captain. Life comes first."
+          }
+        ]
+      },
+      {
+        "prompt": "Out between jump points, it's easy to forget what real rain and open fields feel like. That's why I love docking at agricultural worlds whenever I can.",
+        "choices": [
+          {
+            "text": "Being with you feels just like stepping into warm sunlight.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "You have such a gentle heart... I'm so glad our flight paths crossed."
+          },
+          {
+            "text": "Your supply runs keep frontier colonies thriving.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Thank you! Knowing families have fresh harvests makes every jump worthwhile."
+          },
+          {
+            "text": "Frontier farms are too exposed to pirate raids.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "That's why brave pilots stand together instead of hiding."
+          }
+        ]
+      },
+      {
+        "prompt": "I've planted gardens on a dozen worlds, yet nothing has bloomed faster than the way I feel when you're near. Will you stay beside me?",
+        "choices": [
+          {
+            "text": "Always, Astrid. Let's build our own sanctuary among the stars.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Yes! A thousand times yes—come here!"
+          },
+          {
+            "text": "I'll protect every supply convoy you fly, always.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "With you beside me, I'll never fear the dark between stars."
+          },
+          {
+            "text": "Safe harvests out there, Astrid.",
+            "delta": -5,
+            "mood": "steady",
+            "reply": "Thank you, friend. Fly safe!"
+          }
+        ]
+      }
+    ],
+    "ending_summary": "Warmth, fresh horizons, and effortless affection bloomed between you and Astrid Lindholm—turning deep space into home."
+  }
+}

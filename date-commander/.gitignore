@@ -1,0 +1,3 @@
+# The unsplit 4x4 portrait contact sheet is a working source file only.
+# Shipped art lives in characters/<slug>/portraits/ (see tools/split_portraits.py).
+date-commander.jpeg

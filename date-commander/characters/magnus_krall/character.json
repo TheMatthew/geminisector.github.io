@@ -1,0 +1,133 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "magnus_krall",
+  "name": "Magnus Krall",
+  "nickname": null,
+  "bio": "With a silver-streaked beard and a jagged scar slicing through his left eyebrow from the Kilrathi skirmishes, Magnus is a gruff legend of the frontier who favors strong liquor, cured tobacco, and fierce loyalty.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png"
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "liquor"
+      ],
+      "liked": [
+        "tobacco"
+      ],
+      "disliked": [
+        "holographics"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "refinery_tavern_night",
+        "mining_convoy_run"
+      ],
+      "liked": [
+        "asteroid_salvage_dig",
+        "jump_point_race"
+      ],
+      "disliked": [
+        "holo_theater_night",
+        "biodome_picnic"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 10,
+  "gender": "MAN",
+  "callsign": "IRON-11",
+  "faction": "Mercenaries' Guild",
+  "ship": "Orion Heavy Assault",
+  "role": "Veteran Kilrathi-Border Mercenary",
+  "appearance": "Grey hair and full grey beard, scar over left eyebrow",
+  "fav_base": "mining",
+  "base_affection": 40,
+  "grid": {
+    "row": 2,
+    "col": 2
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "Most greenhorns take one look at my eyebrow scar and turn back toward Confed space. Either you're lost, or you've got iron in your spine. Which is it?",
+        "choices": [
+          {
+            "text": "Came to share a drink with the toughest merc in Gemini.",
+            "delta": 20,
+            "mood": "intrigued",
+            "reply": "Hah! Steady nerve and good manners. Pull up a crate—the Firekkan rye is strong."
+          },
+          {
+            "text": "That scar tells a story of survival—and I like a survivor.",
+            "delta": 15,
+            "mood": "pulse",
+            "reply": "Look at the fire in you! Careful, kid, this old wolf might start liking your company."
+          },
+          {
+            "text": "Old mercs like you should retire before you get spaced.",
+            "delta": -15,
+            "mood": "hostile",
+            "reply": "I'll outfly you with one thruster dead. Get out of my sight."
+          }
+        ]
+      },
+      {
+        "prompt": "Took this brow scar dragging a wounded wingman out of a burning Tarsus near Rygannon. Credits come and go, but you never leave your partner behind.",
+        "choices": [
+          {
+            "text": "Loyalty like yours is worth more than a fleet of warships.",
+            "delta": 20,
+            "mood": "intrigued",
+            "reply": "Aye. You've got the heart of a true wingman. That's rare out here."
+          },
+          {
+            "text": "And who watches out for the man taking all the hits?",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "...Nobody's asked me that in fifteen years. You're getting straight past my armor."
+          },
+          {
+            "text": "Sounds like a costly tactical mistake.",
+            "delta": -15,
+            "mood": "hostile",
+            "reply": "Save your spreadsheet math for the Guild clerks."
+          }
+        ]
+      },
+      {
+        "prompt": "I'm rough around the edges and built for heavy fire. Yet when you're around, I actually look forward to docking. Stay in my corner?",
+        "choices": [
+          {
+            "text": "Always, Magnus. Through quiet ports and heavy fire alike.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Then nothing in this sector can touch us. You have my oath."
+          },
+          {
+            "text": "I'm proud to fly on your wing, Magnus.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "And I'm proud to call you mine."
+          },
+          {
+            "text": "Good hunting out there, veteran.",
+            "delta": -5,
+            "mood": "steady",
+            "reply": "Stay sharp out in the black."
+          }
+        ]
+      }
+    ],
+    "ending_summary": "Behind the silver beard and battle-scarred brow beat a heart of solid iron. Magnus Krall swore his unbreakable loyalty to you."
+  }
+}

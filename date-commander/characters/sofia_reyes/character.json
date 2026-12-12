@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "sofia_reyes",
+  "name": "Sofia Reyes",
+  "nickname": null,
+  "bio": "With cascading dark curls and gold hoop earrings, Sofia runs high-stakes luxury trade between Jolson and New Constantinople. Radiant, witty, and magnetic, she adores fine furs and gourmet delicacies.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png"
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "furs"
+      ],
+      "liked": [
+        "luxury_food"
+      ],
+      "disliked": [
+        "generic_food"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "pleasure_planet_getaway",
+        "holo_theater_night"
+      ],
+      "liked": [
+        "ships_hold_tour",
+        "naval_gala"
+      ],
+      "disliked": [
+        "asteroid_salvage_dig"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 9,
+  "gender": "WOMAN",
+  "callsign": "JOLSON-10",
+  "faction": "Merchants' Guild",
+  "ship": "Galaxy Luxury Liner",
+  "role": "Pleasure-Port Broker & VIP Liaison",
+  "appearance": "Dark curly shoulder-length hair, gold hoop earrings, warm gaze",
+  "fav_base": "pleasure",
+  "base_affection": 50,
+  "grid": {
+    "row": 2,
+    "col": 1
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "Well, look who finally docked! Tell me you're here to rescue me from tedious trade tariffs—and please tell me you appreciate the finer things in Gemini.",
+        "choices": [
+          {
+            "text": "Only the finest—starting with the most captivating woman in port.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Bold, smooth, and effortless! You just jumped straight to the top of my manifest."
+          },
+          {
+            "text": "Your trade network keeps the luxury ports thriving, Sofia.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Flatterer! Prosperity is all about rhythm—and you certainly strike the right chord."
+          },
+          {
+            "text": "Luxury goods are a waste of valuable cargo tonnage.",
+            "delta": -15,
+            "mood": "hostile",
+            "reply": "How tragic to fly across the galaxy and never enjoy living."
+          }
+        ]
+      },
+      {
+        "prompt": "I broker deals worth millions of credits every week, yet nothing shines brighter than meeting someone who truly sees the woman behind the gold hoops.",
+        "choices": [
+          {
+            "text": "You make it impossible to look at anyone else in the room.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Keep looking at me like that and I'll cancel every contract on my slate."
+          },
+          {
+            "text": "Your charm and sharp business sense are unbeatable.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "And your perception is unmatched. We make quite a pair, don't we?"
+          },
+          {
+            "text": "Just don't let charm cloud your profit margins.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "My margins are just fine, thank you."
+          }
+        ]
+      },
+      {
+        "prompt": "No contracts, no Guild ledgers, no docking timers—just you and me under the starlight. What do you say, partner?",
+        "choices": [
+          {
+            "text": "Best deal in the universe, Sofia. I'm all yours.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Signed, sealed, and unforgettable, cariño."
+          },
+          {
+            "text": "Let's tour every pleasure port in the sector together.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "With you beside me, every port will feel like paradise."
+          },
+          {
+            "text": "Pleasant voyages, Sofia.",
+            "delta": -5,
+            "mood": "steady",
+            "reply": "Until next time, friend."
+          }
+        ]
+      }
+    ],
+    "ending_summary": "Effortless glamour, laughter, and genuine passion united you and Sofia Reyes across the glittering resort worlds of Gemini."
+  }
+}

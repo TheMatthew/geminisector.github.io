@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "maya_navarro",
+  "name": "Maya Navarro",
+  "nickname": null,
+  "bio": "With lush dark waves, gold hoop earrings, and warm dark eyes, Maya charts unstable jump points on the edge of the Gemini Sector. Soulful and grounded, she loves rare holographics, fresh grain, and quiet twilight skies.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png"
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "holographics"
+      ],
+      "liked": [
+        "grain"
+      ],
+      "disliked": [
+        "liquor"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "quiet_orbit_stargazing",
+        "biodome_picnic"
+      ],
+      "liked": [
+        "holo_theater_night",
+        "jump_point_race"
+      ],
+      "disliked": [
+        "pleasure_planet_getaway"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 12,
+  "gender": "WOMAN",
+  "callsign": "STAR-13",
+  "faction": "Independent Free Trader",
+  "ship": "Galaxy Explorer",
+  "role": "Jump-Point Cartographer & Scout",
+  "appearance": "Dark wavy hair, gold hoop earrings, warm dark eyes",
+  "fav_base": "agricultural",
+  "base_affection": 50,
+  "grid": {
+    "row": 3,
+    "col": 0
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "Step softly—I'm calibrating fresh jump-point telemetry from the outer rim. Come look at the nebula spectrum on this holo-display; isn't it breathtaking?",
+        "choices": [
+          {
+            "text": "The nebula is gorgeous, though the cartographer steals the spotlight.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Now you're making me blush in front of a billion-year-old star. Stay right beside me."
+          },
+          {
+            "text": "Charting uncharted jump points takes true explorer's courage.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Somebody has to map the path so others can travel safely!"
+          },
+          {
+            "text": "Just tell me if there are pirates on that jump route.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "Not everything in space is a gunfight, pilot. Take a breath and look."
+          }
+        ]
+      },
+      {
+        "prompt": "Most privateers jump from port to port so fast they never notice the beauty between systems. Thank you for slowing down with me tonight.",
+        "choices": [
+          {
+            "text": "Anywhere with you is worth slowing down for, Maya.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "You speak straight to the soul... I don't want this shore leave to end."
+          },
+          {
+            "text": "You bring wonder back to deep-space travel.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "And you make me feel truly understood. That's rarer than Brilliance."
+          },
+          {
+            "text": "Time is credits in the trade lanes, Maya.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "Credits can't buy a sunrise over a new world."
+          }
+        ]
+      },
+      {
+        "prompt": "I've mapped a hundred jump points, yet I've never felt more certain of my coordinates than I do right now. Are we on the same star-chart?",
+        "choices": [
+          {
+            "text": "Same chart, same coordinates, same destination—together.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Then let's explore the rest of our lives side by side."
+          },
+          {
+            "text": "You're my favorite discovery in the Gemini Sector.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "And you are mine, completely."
+          },
+          {
+            "text": "Safe mapping out there, Maya.",
+            "delta": -5,
+            "mood": "steady",
+            "reply": "Clear skies to you, my friend."
+          }
+        ]
+      }
+    ],
+    "ending_summary": "Through starlight and unhurried grace, you and Maya Navarro charted a constellation belonging exclusively to the two of you."
+  }
+}

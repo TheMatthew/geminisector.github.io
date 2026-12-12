@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "mei_ling_zhou",
+  "name": "Mei-Ling Zhou",
+  "nickname": null,
+  "bio": "Operating between Oxford University and New Constantinople, Mei-Ling commands a heavily shielded Galaxy merchantman. She trades rare Oxford holographics and treasures sharp minds over brute firepower.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png"
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "holographics"
+      ],
+      "liked": [
+        "furs"
+      ],
+      "disliked": [
+        "tobacco"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "holo_theater_night",
+        "naval_gala"
+      ],
+      "liked": [
+        "quiet_orbit_stargazing",
+        "trade_lane_run"
+      ],
+      "disliked": [
+        "asteroid_salvage_dig"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 3,
+  "gender": "WOMAN",
+  "callsign": "OXFORD-04",
+  "faction": "Merchants' Guild",
+  "ship": "Galaxy Armed Transport",
+  "role": "Senior Guild Factor & Archivist",
+  "appearance": "Dark hair tied back with loose front strand, sharp features",
+  "fav_base": "naval",
+  "base_affection": 40,
+  "grid": {
+    "row": 0,
+    "col": 3
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "My Galaxy's cargo manifest is balanced to the tenth of a credit. Unless you have rare Oxford data-cubes or an intriguing proposition, don't waste my docking fees.",
+        "choices": [
+          {
+            "text": "I brought trade route telemetry that cuts two jumps off the Oxford run.",
+            "delta": 20,
+            "mood": "intrigued",
+            "reply": "Let me verify those coordinates... Impressive! You have the mind of a master Guild factor."
+          },
+          {
+            "text": "Profit margins can wait—I wanted to meet the sharpest captain in port.",
+            "delta": 15,
+            "mood": "pulse",
+            "reply": "Flattery has zero market value... yet coming from you, I'll allow a brief exception."
+          },
+          {
+            "text": "Guild merchants overcharge honest privateers.",
+            "delta": -15,
+            "mood": "hostile",
+            "reply": "Without Guild trade grids, you'd be bartering scrap metal in asteroid caves."
+          }
+        ]
+      },
+      {
+        "prompt": "Everyone in the Gemini Sector chases quick pirate bounties, yet real civilization is built on knowledge, art, and safe trade lanes.",
+        "choices": [
+          {
+            "text": "Preserving culture among the stars is worth more than any bounty.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "...Few pilots ever look beyond their gun sights. Talking with you feels like discovering a hidden library."
+          },
+          {
+            "text": "A strong economy keeps every ship fueled and flying.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Precisely. You understand the true engine of the frontier."
+          },
+          {
+            "text": "Books don't stop Kilrathi plasma bolts.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "Neither does narrow-minded bravado."
+          }
+        ]
+      },
+      {
+        "prompt": "My algorithms show our partnership yields maximum mutual profit—and unexpected personal warmth. Shall we merge our flight plans?",
+        "choices": [
+          {
+            "text": "A lifetime merger, Mei-Ling. No buyout clauses.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Contract sealed. Welcome aboard my Galaxy—and my life."
+          },
+          {
+            "text": "Let's chart the richest trade routes in Gemini together.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "With you flying escort, no pirate will ever touch our cargo."
+          },
+          {
+            "text": "Safe trading out there, Factor Zhou.",
+            "delta": -5,
+            "mood": "steady",
+            "reply": "Profitable runs to you as well."
+          }
+        ]
+      }
+    ],
+    "ending_summary": "Through Oxford archives and profitable star-lanes, you and Mei-Ling Zhou forged a partnership richer than all the vaults of New Constantinople."
+  }
+}

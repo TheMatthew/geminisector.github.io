@@ -1,0 +1,133 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "victor_kael",
+  "name": "Victor Kael",
+  "nickname": null,
+  "bio": "Once a high-ranking orator in the Church of Man, Victor grew disillusioned with Retro piracy and now wanders the rim seeking quiet truth, rare star-charts, and someone who sees past his grim reputation.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png"
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "brilliance"
+      ],
+      "liked": [
+        "grain"
+      ],
+      "disliked": [
+        "holographics"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "quiet_orbit_stargazing",
+        "asteroid_salvage_dig"
+      ],
+      "liked": [
+        "mining_convoy_run",
+        "biodome_picnic"
+      ],
+      "disliked": [
+        "pleasure_planet_getaway",
+        "holo_theater_night"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 7,
+  "gender": "MAN",
+  "callsign": "RETRO-08",
+  "faction": "Retros (Church of Man)",
+  "ship": "Talon Light Fighter",
+  "role": "Disillusioned Ex-Deacon & Tech Skeptic",
+  "appearance": "Receding greying hair, intense focused gaze, sharp brow",
+  "fav_base": "mining",
+  "base_affection": 40,
+  "grid": {
+    "row": 1,
+    "col": 3
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "Save your plasma bolts—I left the Retros' fanatics behind three systems ago. Still, most pilots shoot first when they recognize my face. Why haven't you?",
+        "choices": [
+          {
+            "text": "I judge a pilot by their actions today, not their old faction tag.",
+            "delta": 20,
+            "mood": "intrigued",
+            "reply": "...Rare wisdom in a trigger-happy sector. Sit down—perhaps you're worth speaking with."
+          },
+          {
+            "text": "There's more depth behind that intense gaze than any fanatic has.",
+            "delta": 15,
+            "mood": "pulse",
+            "reply": "You look straight through armor plating, don't you? Careful what you uncover."
+          },
+          {
+            "text": "Once a Retro pirate, always a Retro pirate.",
+            "delta": -15,
+            "mood": "hostile",
+            "reply": "Then draw your sidearm or walk away. I have nothing to prove to you."
+          }
+        ]
+      },
+      {
+        "prompt": "I preached against machines because I feared humanity was losing its soul in cold metal. Now I realize it's the people inside the ships that matter.",
+        "choices": [
+          {
+            "text": "Starting over takes more courage than flying into a fleet.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Your words cut through years of regret... Thank you for seeing the man, not the past."
+          },
+          {
+            "text": "Technology is just a tool—our choices define us.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "A simple truth, yet it took me half a lifetime to learn it."
+          },
+          {
+            "text": "Tell that to the merchants your old squadrons raided.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "I carry that weight every waking hour. Leave me be."
+          }
+        ]
+      },
+      {
+        "prompt": "For the first time since leaving the Church, I have a course worth believing in—and it leads straight to you. Will you walk this new road with me?",
+        "choices": [
+          {
+            "text": "Your past is behind you, Victor. Our future starts right now.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Redemption found. I swear my life and my wing to you."
+          },
+          {
+            "text": "Let's build an honest life on the frontier together.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Agreed. Side by side, without looking back."
+          },
+          {
+            "text": "Keep flying straight, Victor.",
+            "delta": -5,
+            "mood": "steady",
+            "reply": "I intend to. Farewell for now."
+          }
+        ]
+      }
+    ],
+    "ending_summary": "You offered grace where others saw an enemy—turning Victor Kael from a haunted outcast into a fiercely devoted partner."
+  }
+}

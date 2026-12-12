@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "evelyn_voss",
+  "name": "Evelyn Voss",
+  "nickname": null,
+  "bio": "With an immaculate silver-white wavy bob and crystalline blue eyes, Guild Councilor Evelyn Voss controls lucrative trade charters across New Constantinople and Jolson. Refined, razor-witted, and captivated by bold equals.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png"
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "brilliance"
+      ],
+      "liked": [
+        "furs"
+      ],
+      "disliked": [
+        "generic_food"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "holo_theater_night",
+        "naval_gala"
+      ],
+      "liked": [
+        "pleasure_planet_getaway",
+        "quiet_orbit_stargazing"
+      ],
+      "disliked": [
+        "mining_convoy_run"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 14,
+  "gender": "WOMAN",
+  "callsign": "CROWN-15",
+  "faction": "Merchants' Guild",
+  "ship": "Galaxy Executive Cruiser",
+  "role": "Guild High Councilor & Trade Baroness",
+  "appearance": "Silver-white wavy bob hair, piercing blue eyes, poised features",
+  "fav_base": "pleasure",
+  "base_affection": 40,
+  "grid": {
+    "row": 3,
+    "col": 2
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "Shore leave is a scarce commodity, privateer. Few pilots possess the audacity to approach a High Councilor's table uninvited. Impress me.",
+        "choices": [
+          {
+            "text": "The highest profits—and best company—aren't found on approved itineraries.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Oh, very well played. Audacity paired with poise—my evening just became infinitely more interesting."
+          },
+          {
+            "text": "Your trade tariffs stabilized the entire New Constantinople exchange.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "You have an eye for elegance in economics. Sit—tell me how you'd expand our outer-rim routes."
+          },
+          {
+            "text": "Apologies, Councilor—I'll file a formal request with your clerk.",
+            "delta": -15,
+            "mood": "hostile",
+            "reply": "If you retreat at the first challenge, you'll never survive high commerce."
+          }
+        ]
+      },
+      {
+        "prompt": "When you hold a seat on the Guild Council, everyone tells you what you want to hear. I've missed the thrill of someone who treats me as a woman rather than a title.",
+        "choices": [
+          {
+            "text": "Right now, I only see Evelyn—and she's extraordinary.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Careful... speak to me like that and you'll ruin every other captain in Gemini for me."
+          },
+          {
+            "text": "Candor is the highest respect I can offer you.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "And that is precisely why I trust you above my entire board."
+          },
+          {
+            "text": "Titles exist to maintain Guild hierarchy.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "How painfully predictable. Leave the lectures to the bureaucrats."
+          }
+        ]
+      },
+      {
+        "prompt": "I choose my business partners with extreme care, and my heart with even greater precision. Step beside me—not behind me—as we claim the stars.",
+        "choices": [
+          {
+            "text": "Side by side, Evelyn. Always as equals.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Magnificent. Together, there isn't a sector in this galaxy we cannot own."
+          },
+          {
+            "text": "It's the privilege of a lifetime to stand with you.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "And mine to have found you. Here is to our shared horizon."
+          },
+          {
+            "text": "Profitable quarters, Councilor Voss.",
+            "delta": -5,
+            "mood": "steady",
+            "reply": "And to you, captain."
+          }
+        ]
+      }
+    ],
+    "ending_summary": "You met the regal brilliance of Councilor Evelyn Voss without flinching—earning a place not in her shadow, but right beside her throne among the stars."
+  }
+}

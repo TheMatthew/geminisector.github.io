@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "dante_thorne",
+  "name": "Dante Thorne",
+  "nickname": null,
+  "bio": "With thick dark waves, a neatly trimmed full beard, and striking blue eyes, Dante operates out of hidden asteroid bases like Pentonville and Rygannon. Quietly magnetic, deeply intense, and fiercely devoted once won.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png"
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "liquor"
+      ],
+      "liked": [
+        "furs"
+      ],
+      "disliked": [
+        "grain"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "smuggler_den_drink",
+        "quiet_orbit_stargazing"
+      ],
+      "liked": [
+        "jump_point_race",
+        "ships_hold_tour"
+      ],
+      "disliked": [
+        "naval_gala"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 15,
+  "gender": "MAN",
+  "callsign": "SHADOW-16",
+  "faction": "Firekkan / Border Pirates",
+  "ship": "Centurion Stealth Custom",
+  "role": "Covert Broker & Rim Corsair",
+  "appearance": "Dark wavy hair, full dark beard, intense blue eyes",
+  "fav_base": "pirate",
+  "base_affection": 45,
+  "grid": {
+    "row": 3,
+    "col": 3
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "Most pilots dock at Pentonville and keep their eyes on their boots. Either you're working for Confed Intelligence... or you were specifically looking for me.",
+        "choices": [
+          {
+            "text": "No Confed badge—I was definitely looking for you, Dante.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "...Direct and fearless. In my line of work, that's dangerous. On shore leave, it's irresistible."
+          },
+          {
+            "text": "Word on the rim is you're the only broker who keeps his word.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Reputation is the only currency that matters outside Confed space. Have a seat."
+          },
+          {
+            "text": "Just passing through this pirate dump for fuel.",
+            "delta": -15,
+            "mood": "hostile",
+            "reply": "Then top off your tanks and jump before someone claims your hull."
+          }
+        ]
+      },
+      {
+        "prompt": "When you spend years running covert jump lanes beyond Confed law, you start forgetting what peace feels like. Until someone looks at you and sees the real man.",
+        "choices": [
+          {
+            "text": "You never have to wear a mask with me, Dante.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "You have no idea what those words do to me... Stay close tonight."
+          },
+          {
+            "text": "Honor exists on the rim just as much as on the core worlds.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Coming from you, that means more than a chest of Brilliance."
+          },
+          {
+            "text": "Outlaws always pay the price eventually.",
+            "delta": -15,
+            "mood": "hostile",
+            "reply": "Save the sermon for the Retros, friend."
+          }
+        ]
+      },
+      {
+        "prompt": "I've flown through fire across every hidden jump point in Gemini without looking back. For the first time, I want a home port to return to. Will you be mine?",
+        "choices": [
+          {
+            "text": "Always, Dante. Come back to me after every jump.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Nothing in the universe could keep me away. You have my heart, completely."
+          },
+          {
+            "text": "No matter how far the rim takes you, I'll be on your wing.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Then I'm already home."
+          },
+          {
+            "text": "Watch the patrol sensors out there, Dante.",
+            "delta": -5,
+            "mood": "steady",
+            "reply": "Always do. Safe flying."
+          }
+        ]
+      }
+    ],
+    "ending_summary": "Out of the hidden jump lanes of the outer rim, Dante Thorne found his true home in your arms—bound by unbreakable trust and smoldering devotion."
+  }
+}

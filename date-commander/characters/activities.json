@@ -1,0 +1,76 @@
+{
+  "activities": [
+    {
+      "id": "refinery_tavern_night",
+      "name": "Refinery Tavern Night",
+      "description": "Smoky spacer bar perched above the smelting decks.",
+      "base_type": "refinery"
+    },
+    {
+      "id": "mining_convoy_run",
+      "name": "Mining Convoy Run",
+      "description": "Ride shotgun on an ore convoy threading an asteroid field.",
+      "base_type": "mining"
+    },
+    {
+      "id": "pleasure_planet_getaway",
+      "name": "Pleasure Planet Getaway",
+      "description": "Neon promenades, casino tables, and warm resort beaches.",
+      "base_type": "pleasure"
+    },
+    {
+      "id": "biodome_picnic",
+      "name": "Biodome Picnic",
+      "description": "Fresh air and golden wheat under a colony dome.",
+      "base_type": "agricultural"
+    },
+    {
+      "id": "smuggler_den_drink",
+      "name": "Smuggler's Den Drink",
+      "description": "Crimson-lit black-market cantina with no transponder checks.",
+      "base_type": "pirate"
+    },
+    {
+      "id": "naval_gala",
+      "name": "Naval Base Gala",
+      "description": "Dress-uniform reception in a Confed officer lounge.",
+      "base_type": "naval"
+    },
+    {
+      "id": "jump_point_race",
+      "name": "Jump Point Race",
+      "description": "Afterburner sprint to the nav buoy, bragging rights only.",
+      "base_type": "any"
+    },
+    {
+      "id": "trade_lane_run",
+      "name": "Trade Lane Run",
+      "description": "A quiet, honest convoy haul between core worlds.",
+      "base_type": "any"
+    },
+    {
+      "id": "holo_theater_night",
+      "name": "Holo-Theater Night",
+      "description": "Oxford classics projected in a private lounge.",
+      "base_type": "any"
+    },
+    {
+      "id": "asteroid_salvage_dig",
+      "name": "Asteroid Salvage Dig",
+      "description": "Strip a derelict hulk for usable parts.",
+      "base_type": "mining"
+    },
+    {
+      "id": "ships_hold_tour",
+      "name": "Custom Ship-Hold Tour",
+      "description": "A proud walkthrough of a painstakingly tuned hull.",
+      "base_type": "any"
+    },
+    {
+      "id": "quiet_orbit_stargazing",
+      "name": "Quiet Orbit Stargazing",
+      "description": "Drift above a planet with the comms switched off.",
+      "base_type": "any"
+    }
+  ]
+}

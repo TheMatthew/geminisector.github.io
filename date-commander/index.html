@@ -78,12 +78,12 @@
       transition: opacity 0.06s ease-in;
     }
 
-    /* 1:1 Character Portrait Slicer */
+    /* 1:1 Character Portrait Frame (image set by applyPortraitToElement) */
     .sprite-portrait {
       aspect-ratio: 1 / 1;
       background-color: #000000;
-      background-image: url('date-commander.jpeg');
-      background-size: 400% 400%;
+      background-size: cover;
+      background-position: center center;
       background-repeat: no-repeat;
       position: relative;
       overflow: hidden;
@@ -670,693 +670,11 @@
     ];
 
     /**
-     * Exact 16-Character Roster (Left-to-Right, Top-to-Bottom) matching date-commander.jpeg:
-     * Row 0: [0,0] Man, [0,1] Woman, [0,2] Man, [0,3] Woman
-     * Row 1: [1,0] Man, [1,1] Man, [1,2] Woman, [1,3] Man
-     * Row 2: [2,0] Man, [2,1] Woman, [2,2] Man, [2,3] Man
-     * Row 3: [3,0] Woman, [3,1] Man, [3,2] Woman, [3,3] Man
+     * 16-Pilot Roster — loaded at boot from characters/index.json, which points at
+     * date-commander/characters/<slug>/character.json (DatingTarget schema).
      */
-    const CHARACTERS = [
-      // ROW 0
-      {
-        id: 0, row: 0, col: 0, gender: 'MAN',
-        name: 'Gavin Drake',
-        callsign: 'ACE-01',
-        faction: "Mercenaries' Guild",
-        ship: 'Centurion Heavy Fighter',
-        role: 'Wing Leader & Escort Ace',
-        appearance: 'Auburn wavy hair, piercing blue eyes, square jaw',
-        bio: 'A charismatic Centurion pilot who runs high-risk convoy escorts through the Junction and Perry sectors. He lives by the Mercenary Code and appreciates fine core-world luxuries between dogfights.',
-        loveCargo: 'luxury_food',
-        likeCargo: 'liquor',
-        hateCargo: 'generic_food',
-        favBase: 'pleasure',
-        baseRapport: 45,
-        stages: [
-          {
-            prompt: "Just racked my Centurion's meson cannons after a tangle with Kilrathi Dralthi near Perry. Tell me you're buying the first round before the Guild board posts new contracts.",
-            choices: [
-              { text: "Only if you tell me how you survived three Dralthi with half shields.", delta: 20, mood: 'pulse', reply: "Hah! Now that's the kind of question a pilot likes to hear. Pull up a chair—let me buy you a drink instead." },
-              { text: "A top Mercenaries' Guild ace deserves a proper shore leave.", delta: 14, mood: 'intrigued', reply: "Music to my ears. Out in the black, good company is rarer than tungsten." },
-              { text: "Mercenaries only care about credits, not the mission.", delta: -12, mood: 'hostile', reply: "Watch your vector, friend. My word is worth more than Confed gold." }
-            ]
-          },
-          {
-            prompt: "I've flown every jump point from New Constantinople to Rygannon. Funny how the whole Gemini Sector feels smaller the moment you walk into the docking bay.",
-            choices: [
-              { text: "Maybe it's time we chart a two-ship flight plan permanently.", delta: 20, mood: 'pulse', reply: "Careful... keep talking like that and I'll clear my nav-computer for your coordinates alone." },
-              { text: "Having a wingman you trust changes everything out here.", delta: 14, mood: 'intrigued', reply: "Amen to that. Knowing you're on my six makes every ambush feel like a milk run." },
-              { text: "Don't get sentimental before our next bounty run.", delta: -10, mood: 'hostile', reply: "Fair enough. Keep it strictly business on the comms then." }
-            ]
-          },
-          {
-            prompt: "Docking clamps release in ten minutes. Before I fire up the Centurion's afterburners... am I flying solo out of this system, or with you?",
-            choices: [
-              { text: "Lock my transponder to yours, Gavin. Wherever you jump, I follow.", delta: 20, mood: 'pulse', reply: "Best contract I ever signed. Form up on my wing—let's own this sector." },
-              { text: "Let's meet back here after our next run for another round.", delta: 14, mood: 'intrigued', reply: "Count on it. Clear skies until we dock again." },
-              { text: "Safe travels, pilot. Watch your blind spot.", delta: -5, mood: 'steady', reply: "Always do. See you on the trade lanes." }
-            ]
-          }
-        ],
-        endingSummary: "From smoky Guild bars to high-speed jump runs, you and Gavin Drake became the most feared—and devoted—Centurion wing pair in the Gemini Sector."
-      },
-      {
-        id: 1, row: 0, col: 1, gender: 'WOMAN',
-        name: 'Talia Vance',
-        callsign: 'VIPER-02',
-        faction: "Mercenaries' Guild",
-        ship: 'Demon Light Interceptor',
-        role: 'Bounty Hunter & Tachyon Specialist',
-        appearance: 'Copper-red layered hair with bangs, emerald green eyes',
-        bio: 'With copper-red bangs and razor-sharp emerald eyes, Talia flies a stripped-down Demon interceptor tuned for ambush strikes. She respects grit, hate-watches Retro broadcasts, and secretly loves exotic furs.',
-        loveCargo: 'furs',
-        likeCargo: 'brilliance',
-        hateCargo: 'grain',
-        favBase: 'refinery',
-        baseRapport: 40,
-        stages: [
-          {
-            prompt: "You're standing right in front of my Demon's intake manifold. Unless you're hauling exotic pelts or a lead on a Retro pirate bounty, make it quick.",
-            choices: [
-              { text: "I tracked a Retro Talon pack hiding behind the New Detroit refinery.", delta: 20, mood: 'intrigued', reply: "Now you're speaking my frequency! Pull up a holo-map—let's split the bounty 50/50." },
-              { text: "I came to see the fastest Demon pilot in the Gemini Sector.", delta: 15, mood: 'pulse', reply: "Smooth talk doesn't boost tachyon output... though I won't tell you to leave." },
-              { text: "That light interceptor looks too fragile for heavy combat.", delta: -15, mood: 'hostile', reply: "You can't hit what you can't lock onto, rookie. Step away from my hull." }
-            ]
-          },
-          {
-            prompt: "Most pilots take one look at my copper hair and think I'm an easy mark—right up until my dual tachyon guns strip their shields in two seconds flat.",
-            choices: [
-              { text: "Anyone who underestimates you deserves the escape pod.", delta: 20, mood: 'pulse', reply: "Hah! I like your style. Maybe you're sharp enough to fly on my wing after all." },
-              { text: "Speed and precision always beat bulky armor plating.", delta: 14, mood: 'intrigued', reply: "Exactly. Finally someone who understands interceptor tactics." },
-              { text: "Still, a Galaxy freighter makes way safer credits.", delta: -10, mood: 'hostile', reply: "Go haul fertilizer then. I live for the hunt." }
-            ]
-          },
-          {
-            prompt: "I usually fly alone—fewer people to slow my turn rate. Yet having you around feels less like dead weight and more like an upgrade. What's your call?",
-            choices: [
-              { text: "Two interceptors, zero mercy, and every shore leave together.", delta: 20, mood: 'pulse', reply: "Target locked. Don't you dare fall behind when I hit the afterburners." },
-              { text: "Let's hunt the outer rim bounties side by side.", delta: 14, mood: 'intrigued', reply: "Deal. Keep your shields angled forward and follow my lead." },
-              { text: "Good hunting out there, Talia.", delta: -5, mood: 'steady', reply: "Same to you. Watch the jump points." }
-            ]
-          }
-        ],
-        endingSummary: "Fast, lethal, and fiercely loyal—Talia Vance cleared space beside her Demon's cockpit for the one partner sharp enough to match her velocity."
-      },
-      {
-        id: 2, row: 0, col: 2, gender: 'MAN',
-        name: 'Cmdr. Vance Sterling',
-        callsign: 'CONFED-03',
-        faction: 'Confed Militia',
-        ship: 'Broadsword Heavy Bomber',
-        role: 'Sector Patrol Commander',
-        appearance: 'Silver-grey swept hair, weathered features, steel-blue eyes',
-        bio: 'A decorated Confed veteran stationed out of Perry Naval Base. Silver-haired and steadfast, he patrols the border against Kilrathi raiders while yearning for refined music and genuine companionship.',
-        loveCargo: 'holographics',
-        likeCargo: 'luxury_food',
-        hateCargo: 'liquor',
-        favBase: 'naval',
-        baseRapport: 45,
-        stages: [
-          {
-            prompt: "At ease, privateer. My scanners show your transponder is clean—for now. What brings an independent captain to a Confed officer's table?",
-            choices: [
-              { text: "Wanted to thank the commander keeping the Perry lanes safe from Kilrathi.", delta: 20, mood: 'intrigued', reply: "A privateer with respect for order? Rare indeed. Have a seat—tell me what you've seen on the border." },
-              { text: "A distinguished officer shouldn't spend shore leave staring at patrol logs.", delta: 15, mood: 'pulse', reply: "At my rank, one rarely hears such direct charm. You've certainly earned my attention." },
-              { text: "Confed patrols always slow down honest cargo runs.", delta: -15, mood: 'hostile', reply: "Those inspections keep Retro terrorists from bombing your home port, captain." }
-            ]
-          },
-          {
-            prompt: "Thirty years in a Broadsword turret teaches you the price of peace. Sometimes I wonder if there's room left in my logbook for a personal life.",
-            choices: [
-              { text: "The best chapters start when you step off the duty roster.", delta: 20, mood: 'pulse', reply: "Wisely spoken. When I'm with you, the weight of command feels remarkably light." },
-              { text: "Your dedication protects every merchant in the Gemini Sector.", delta: 14, mood: 'intrigued', reply: "Thank you. Knowing capable pilots stand with us makes the vigil worthwhile." },
-              { text: "High command expects sacrifice, Commander.", delta: -10, mood: 'hostile', reply: "I know the regulations better than you, privateer." }
-            ]
-          },
-          {
-            prompt: "Even a seasoned Confed officer recognizes a true ally when he meets one. When my patrol tour ends, will you share a quiet orbit with me?",
-            choices: [
-              { text: "Say the coordinates, Vance. I'll be waiting at the airlock.", delta: 20, mood: 'pulse', reply: "Coordinates locked. For the first time in years, I'm counting the hours until shore leave." },
-              { text: "It's an honor to fly alongside you, Commander.", delta: 14, mood: 'intrigued', reply: "The honor is entirely mine. Safe flights until we meet again." },
-              { text: "Keep the space lanes clear, sir.", delta: -5, mood: 'steady', reply: "Always. Dismissed, captain." }
-            ]
-          }
-        ],
-        endingSummary: "Duty met devotion. Commander Vance Sterling found his true harbor beyond the Confed patrol lines—right beside you."
-      },
-      {
-        id: 3, row: 0, col: 3, gender: 'WOMAN',
-        name: 'Mei-Ling Zhou',
-        callsign: 'OXFORD-04',
-        faction: "Merchants' Guild",
-        ship: 'Galaxy Armed Transport',
-        role: 'Senior Guild Factor & Archivist',
-        appearance: 'Dark hair tied back with loose front strand, sharp features',
-        bio: 'Operating between Oxford University and New Constantinople, Mei-Ling commands a heavily shielded Galaxy merchantman. She trades rare Oxford holographics and treasures sharp minds over brute firepower.',
-        loveCargo: 'holographics',
-        likeCargo: 'furs',
-        hateCargo: 'tobacco',
-        favBase: 'naval',
-        baseRapport: 40,
-        stages: [
-          {
-            prompt: "My Galaxy's cargo manifest is balanced to the tenth of a credit. Unless you have rare Oxford data-cubes or an intriguing proposition, don't waste my docking fees.",
-            choices: [
-              { text: "I brought trade route telemetry that cuts two jumps off the Oxford run.", delta: 20, mood: 'intrigued', reply: "Let me verify those coordinates... Impressive! You have the mind of a master Guild factor." },
-              { text: "Profit margins can wait—I wanted to meet the sharpest captain in port.", delta: 15, mood: 'pulse', reply: "Flattery has zero market value... yet coming from you, I'll allow a brief exception." },
-              { text: "Guild merchants overcharge honest privateers.", delta: -15, mood: 'hostile', reply: "Without Guild trade grids, you'd be bartering scrap metal in asteroid caves." }
-            ]
-          },
-          {
-            prompt: "Everyone in the Gemini Sector chases quick pirate bounties, yet real civilization is built on knowledge, art, and safe trade lanes.",
-            choices: [
-              { text: "Preserving culture among the stars is worth more than any bounty.", delta: 20, mood: 'pulse', reply: "...Few pilots ever look beyond their gun sights. Talking with you feels like discovering a hidden library." },
-              { text: "A strong economy keeps every ship fueled and flying.", delta: 14, mood: 'intrigued', reply: "Precisely. You understand the true engine of the frontier." },
-              { text: "Books don't stop Kilrathi plasma bolts.", delta: -10, mood: 'hostile', reply: "Neither does narrow-minded bravado." }
-            ]
-          },
-          {
-            prompt: "My algorithms show our partnership yields maximum mutual profit—and unexpected personal warmth. Shall we merge our flight plans?",
-            choices: [
-              { text: "A lifetime merger, Mei-Ling. No buyout clauses.", delta: 20, mood: 'pulse', reply: "Contract sealed. Welcome aboard my Galaxy—and my life." },
-              { text: "Let's chart the richest trade routes in Gemini together.", delta: 14, mood: 'intrigued', reply: "With you flying escort, no pirate will ever touch our cargo." },
-              { text: "Safe trading out there, Factor Zhou.", delta: -5, mood: 'steady', reply: "Profitable runs to you as well." }
-            ]
-          }
-        ],
-        endingSummary: "Through Oxford archives and profitable star-lanes, you and Mei-Ling Zhou forged a partnership richer than all the vaults of New Constantinople."
-      },
-
-      // ROW 1
-      {
-        id: 4, row: 1, col: 0, gender: 'MAN',
-        name: 'Marcus Cole',
-        callsign: 'FOREMAN-05',
-        faction: "Merchants' Guild",
-        ship: 'Drayman Bulk Freighter',
-        role: 'Heavy Ore Convoy Captain',
-        appearance: 'Short dark hair, neat mustache, stern expression',
-        bio: 'Captain of a massive Drayman bulk transport hauling raw tungsten out of New Detroit and Basra. Stern-faced and traditional, Marcus values hard work, cured tobacco, and unbreakable loyalty.',
-        loveCargo: 'tobacco',
-        likeCargo: 'grain',
-        hateCargo: 'holographics',
-        favBase: 'refinery',
-        baseRapport: 45,
-        stages: [
-          {
-            prompt: "Four thousand tons of refined tungsten in my Drayman's hold, and Confed customs wants another inspection. Sit down before I lose my temper.",
-            choices: [
-              { text: "Hardest working captain in the sector deserves a break from customs.", delta: 20, mood: 'intrigued', reply: "Hah! Finally someone who respects bulk haulers. Pull up a stool, friend." },
-              { text: "That stern scowl doesn't fool me—you care deeply about your crew.", delta: 15, mood: 'pulse', reply: "Keep your voice down... a freighter captain has to look tough out here." },
-              { text: "A Drayman is just a slow target for border pirates.", delta: -15, mood: 'hostile', reply: "My turrets have sent plenty of cocky pirate Talons to the scrapheap." }
-            ]
-          },
-          {
-            prompt: "Folks on the core worlds forget that every ship hull in the fleet starts as raw ore hauled out of smoky refinery ports by guys like me.",
-            choices: [
-              { text: "You're the backbone of the entire Gemini Sector, Marcus.", delta: 20, mood: 'pulse', reply: "Means a lot hearing that from a pilot who actually flies the lanes. Thank you." },
-              { text: "Steady hands and patience keep the frontier supplied.", delta: 14, mood: 'intrigued', reply: "Damn right. Flashy guns don't feed colonies—reliable hauls do." },
-              { text: "Still, hauling ore sounds pretty dull.", delta: -10, mood: 'hostile', reply: "Dull keeps people alive. Go bother someone else." }
-            ]
-          },
-          {
-            prompt: "I'm a plain-spoken man. When I find someone worth anchoring to, I don't let go—not even in a gravity well. What do you say?",
-            choices: [
-              { text: "Drop anchor right here, Marcus. I'm with you for the long haul.", delta: 20, mood: 'pulse', reply: "Best cargo I ever secured. You have my word, forever." },
-              { text: "I'll gladly fly escort on every run you make.", delta: 14, mood: 'intrigued', reply: "With you watching the scanners, the lanes already feel brighter." },
-              { text: "Safe hauling out there, Captain Cole.", delta: -5, mood: 'steady', reply: "Appreciate it. Watch your six." }
-            ]
-          }
-        ],
-        endingSummary: "Steady as a Drayman hull and warm beneath his stern mustache, Marcus Cole anchored his heart to yours for every lightyear ahead."
-      },
-      {
-        id: 5, row: 1, col: 1, gender: 'MAN',
-        name: 'Cassian Holt',
-        callsign: 'ROGUE-06',
-        faction: 'Independent Free Trader',
-        ship: 'Tarsus Armed Scout',
-        role: 'Blockade Runner & Smuggler',
-        appearance: 'Wavy blonde hair, blue eyes, jagged cheek scar',
-        bio: 'With tousled golden hair and a jagged plasma scar across his left cheek from a Pentonville ambush, Cassian runs contraband Firekkan liquor past Confed blockades with a reckless grin.',
-        loveCargo: 'liquor',
-        likeCargo: 'tobacco',
-        hateCargo: 'generic_food',
-        favBase: 'pirate',
-        baseRapport: 45,
-        stages: [
-          {
-            prompt: "Staring at the cheek scar? Took that grazing a Confed destroyer's laser turret near Pentonville. Relax—my Tarsus still outran 'em with fifty crates of Firekkan brandy.",
-            choices: [
-              { text: "Actually, the scar makes you look pretty dashing, rogue.", delta: 20, mood: 'pulse', reply: "Whoa—hold on! Usually folks flinch or ask for a bounty warrant. You're my kind of trouble." },
-              { text: "Outrunning a Confed destroyer in a Tarsus takes serious skill.", delta: 14, mood: 'intrigued', reply: "It's all in the afterburner timing and a prayer to the jump drive!" },
-              { text: "Smuggling illegal liquor is a quick ticket to a Confed brig.", delta: -15, mood: 'hostile', reply: "Spare me the lecture, Boy Scout. Enjoy your synth-water." }
-            ]
-          },
-          {
-            prompt: "People see the smirk and think I only run contraband for the credits. Truth is, half my runs are medicine and food for blockaded mining outposts.",
-            choices: [
-              { text: "A smuggler with a conscience—now that's worth flying with.", delta: 20, mood: 'pulse', reply: "...Don't ruin my bad-boy reputation, okay? Though I'm glad you see the real me." },
-              { text: "Someone has to help the rim colonies when bureaucracy fails.", delta: 14, mood: 'intrigued', reply: "You get it. Rules don't feed starving miners on Achilles." },
-              { text: "Sounds like an excuse for breaking sector law.", delta: -10, mood: 'hostile', reply: "Believe whatever the Confed newsnets tell you." }
-            ]
-          },
-          {
-            prompt: "I've dodged pirate ambushes and Confed cruisers without blinking, yet asking you to be my permanent co-pilot actually has me nervous. Crazy, right?",
-            choices: [
-              { text: "Best gamble you'll ever take, Cassian. Count me in.", delta: 20, mood: 'pulse', reply: "Jackpot! Strap in, partner—the whole Gemini Sector is ours." },
-              { text: "Let's split the next cargo run and see where the stars lead.", delta: 14, mood: 'intrigued', reply: "Deal! I'll clear the co-pilot's seat right now." },
-              { text: "Keep your stealth drive warm out there.", delta: -5, mood: 'steady', reply: "Always do. See you in the shadows." }
-            ]
-          }
-        ],
-        endingSummary: "You saw past the reckless grin and cheek scar of Cassian Holt—turning a lone-wolf blockade runner into your devoted co-pilot for life."
-      },
-      {
-        id: 6, row: 1, col: 2, gender: 'WOMAN',
-        name: 'Astrid Lindholm',
-        callsign: 'EDEN-07',
-        faction: 'Independent Free Trader',
-        ship: 'Galaxy Light Cruiser',
-        role: 'Agricultural Botanist & Colony Supplier',
-        appearance: 'Blonde hair in side braid, light freckles, bright blue eyes',
-        bio: 'With sun-kissed freckles and a golden side braid, Astrid supplies frontier biodomes on Speke and Eden with rare seeds, fresh grain, and medical supplies. Warm, optimistic, and endlessly kind.',
-        loveCargo: 'grain',
-        likeCargo: 'luxury_food',
-        hateCargo: 'tobacco',
-        favBase: 'agricultural',
-        baseRapport: 50,
-        stages: [
-          {
-            prompt: "Welcome aboard! Mind the hydroponic trays by the hatch—I'm transporting golden wheat cultivars to Speke. Did you stop by for fresh air or good company?",
-            choices: [
-              { text: "Purely for the warmest smile in the Gemini Sector, Astrid.", delta: 20, mood: 'pulse', reply: "Oh! My freckles are definitely turning bright red right now. You're wonderful!" },
-              { text: "I love seeing real living plants instead of cold steel bulkheads.", delta: 14, mood: 'intrigued', reply: "Right? A little green life makes the whole galaxy feel like home!" },
-              { text: "Hauling wheat doesn't pay nearly as well as weapons.", delta: -15, mood: 'hostile', reply: "People can't eat laser cannons, captain. Life comes first." }
-            ]
-          },
-          {
-            prompt: "Out between jump points, it's easy to forget what real rain and open fields feel like. That's why I love docking at agricultural worlds whenever I can.",
-            choices: [
-              { text: "Being with you feels just like stepping into warm sunlight.", delta: 20, mood: 'pulse', reply: "You have such a gentle heart... I'm so glad our flight paths crossed." },
-              { text: "Your supply runs keep frontier colonies thriving.", delta: 14, mood: 'intrigued', reply: "Thank you! Knowing families have fresh harvests makes every jump worthwhile." },
-              { text: "Frontier farms are too exposed to pirate raids.", delta: -10, mood: 'hostile', reply: "That's why brave pilots stand together instead of hiding." }
-            ]
-          },
-          {
-            prompt: "I've planted gardens on a dozen worlds, yet nothing has bloomed faster than the way I feel when you're near. Will you stay beside me?",
-            choices: [
-              { text: "Always, Astrid. Let's build our own sanctuary among the stars.", delta: 20, mood: 'pulse', reply: "Yes! A thousand times yes—come here!" },
-              { text: "I'll protect every supply convoy you fly, always.", delta: 14, mood: 'intrigued', reply: "With you beside me, I'll never fear the dark between stars." },
-              { text: "Safe harvests out there, Astrid.", delta: -5, mood: 'steady', reply: "Thank you, friend. Fly safe!" }
-            ]
-          }
-        ],
-        endingSummary: "Warmth, fresh horizons, and effortless affection bloomed between you and Astrid Lindholm—turning deep space into home."
-      },
-      {
-        id: 7, row: 1, col: 3, gender: 'MAN',
-        name: 'Victor Kael',
-        callsign: 'RETRO-08',
-        faction: 'Retros (Church of Man)',
-        ship: 'Talon Light Fighter',
-        role: 'Disillusioned Ex-Deacon & Tech Skeptic',
-        appearance: 'Receding greying hair, intense focused gaze, sharp brow',
-        bio: 'Once a high-ranking orator in the Church of Man, Victor grew disillusioned with Retro piracy and now wanders the rim seeking quiet truth, rare star-charts, and someone who sees past his grim reputation.',
-        loveCargo: 'brilliance',
-        likeCargo: 'grain',
-        hateCargo: 'holographics',
-        favBase: 'mining',
-        baseRapport: 40,
-        stages: [
-          {
-            prompt: "Save your plasma bolts—I left the Retros' fanatics behind three systems ago. Still, most pilots shoot first when they recognize my face. Why haven't you?",
-            choices: [
-              { text: "I judge a pilot by their actions today, not their old faction tag.", delta: 20, mood: 'intrigued', reply: "...Rare wisdom in a trigger-happy sector. Sit down—perhaps you're worth speaking with." },
-              { text: "There's more depth behind that intense gaze than any fanatic has.", delta: 15, mood: 'pulse', reply: "You look straight through armor plating, don't you? Careful what you uncover." },
-              { text: "Once a Retro pirate, always a Retro pirate.", delta: -15, mood: 'hostile', reply: "Then draw your sidearm or walk away. I have nothing to prove to you." }
-            ]
-          },
-          {
-            prompt: "I preached against machines because I feared humanity was losing its soul in cold metal. Now I realize it's the people inside the ships that matter.",
-            choices: [
-              { text: "Starting over takes more courage than flying into a fleet.", delta: 20, mood: 'pulse', reply: "Your words cut through years of regret... Thank you for seeing the man, not the past." },
-              { text: "Technology is just a tool—our choices define us.", delta: 14, mood: 'intrigued', reply: "A simple truth, yet it took me half a lifetime to learn it." },
-              { text: "Tell that to the merchants your old squadrons raided.", delta: -10, mood: 'hostile', reply: "I carry that weight every waking hour. Leave me be." }
-            ]
-          },
-          {
-            prompt: "For the first time since leaving the Church, I have a course worth believing in—and it leads straight to you. Will you walk this new road with me?",
-            choices: [
-              { text: "Your past is behind you, Victor. Our future starts right now.", delta: 20, mood: 'pulse', reply: "Redemption found. I swear my life and my wing to you." },
-              { text: "Let's build an honest life on the frontier together.", delta: 14, mood: 'intrigued', reply: "Agreed. Side by side, without looking back." },
-              { text: "Keep flying straight, Victor.", delta: -5, mood: 'steady', reply: "I intend to. Farewell for now." }
-            ]
-          }
-        ],
-        endingSummary: "You offered grace where others saw an enemy—turning Victor Kael from a haunted outcast into a fiercely devoted partner."
-      },
-
-      // ROW 2
-      {
-        id: 8, row: 2, col: 0, gender: 'MAN',
-        name: 'Kenji Takahashi',
-        callsign: 'ORION-09',
-        faction: 'Confed Militia',
-        ship: 'Orion Heavy Gunship',
-        role: 'Tactical Escort & Shield Specialist',
-        appearance: 'Dark swept hair, calm composed expression, warm dark eyes',
-        bio: 'Poised and serene at the controls of an armored Orion gunship, Kenji escorts medical convoys through contested space. He appreciates luxury cuisine, classical holo-art, and tranquil conversation.',
-        loveCargo: 'luxury_food',
-        likeCargo: 'holographics',
-        hateCargo: 'pirate',
-        favBase: 'agricultural',
-        baseRapport: 50,
-        stages: [
-          {
-            prompt: "My Orion's shields are recharging after a quiet watch. Rarely do I meet a privateer who moves with such calm composure. Care to share a quiet moment?",
-            choices: [
-              { text: "Sitting beside you is the most peaceful spot in the whole sector.", delta: 20, mood: 'pulse', reply: "You honor me. Truthfully, my pulse was far calmer in the asteroid belt than it is right now." },
-              { text: "Your disciplined shield management saved that freighter convoy.", delta: 14, mood: 'intrigued', reply: "Thank you. Patience and balance always outlast reckless aggression." },
-              { text: "An Orion gunship is way too slow for real action.", delta: -15, mood: 'hostile', reply: "Speed without endurance is merely haste. Good day, pilot." }
-            ]
-          },
-          {
-            prompt: "In the chaos of deep space, stillness of mind is a pilot's greatest shield. Yet when you are near, I welcome the way you stir my spirit.",
-            choices: [
-              { text: "Let me be your sanctuary whenever you step off the bridge.", delta: 20, mood: 'pulse', reply: "A sanctuary among the stars... I could imagine no sweeter destination." },
-              { text: "You bring grace to a rough frontier, Kenji.", delta: 14, mood: 'intrigued', reply: "And you bring warmth that melts the chill of the void." },
-              { text: "Save the poetry for Oxford scholars.", delta: -10, mood: 'hostile', reply: "A warrior without poetry is merely a machine." }
-            ]
-          },
-          {
-            prompt: "Every jump point has a destination. Tonight, every heading brings me back to you. Will you share this next orbit with me?",
-            choices: [
-              { text: "Set the course, Kenji. Wherever you fly, I am yours.", delta: 20, mood: 'pulse', reply: "Course locked. Thank you for becoming my guiding star." },
-              { text: "To many peaceful horizons side by side.", delta: 14, mood: 'intrigued', reply: "And to the finest partner in the Gemini Sector." },
-              { text: "Fly safe out there, Kenji.", delta: -5, mood: 'steady', reply: "And you as well, my friend." }
-            ]
-          }
-        ],
-        endingSummary: "Serene strength and unspoken devotion united you and Kenji Takahashi—two steady souls navigating the Gemini Sector as one."
-      },
-      {
-        id: 9, row: 2, col: 1, gender: 'WOMAN',
-        name: 'Sofia Reyes',
-        callsign: 'JOLSON-10',
-        faction: "Merchants' Guild",
-        ship: 'Galaxy Luxury Liner',
-        role: 'Pleasure-Port Broker & VIP Liaison',
-        appearance: 'Dark curly shoulder-length hair, gold hoop earrings, warm gaze',
-        bio: 'With cascading dark curls and gold hoop earrings, Sofia runs high-stakes luxury trade between Jolson and New Constantinople. Radiant, witty, and magnetic, she adores fine furs and gourmet delicacies.',
-        loveCargo: 'furs',
-        likeCargo: 'luxury_food',
-        hateCargo: 'generic_food',
-        favBase: 'pleasure',
-        baseRapport: 50,
-        stages: [
-          {
-            prompt: "Well, look who finally docked! Tell me you're here to rescue me from tedious trade tariffs—and please tell me you appreciate the finer things in Gemini.",
-            choices: [
-              { text: "Only the finest—starting with the most captivating woman in port.", delta: 20, mood: 'pulse', reply: "Bold, smooth, and effortless! You just jumped straight to the top of my manifest." },
-              { text: "Your trade network keeps the luxury ports thriving, Sofia.", delta: 14, mood: 'intrigued', reply: "Flatterer! Prosperity is all about rhythm—and you certainly strike the right chord." },
-              { text: "Luxury goods are a waste of valuable cargo tonnage.", delta: -15, mood: 'hostile', reply: "How tragic to fly across the galaxy and never enjoy living." }
-            ]
-          },
-          {
-            prompt: "I broker deals worth millions of credits every week, yet nothing shines brighter than meeting someone who truly sees the woman behind the gold hoops.",
-            choices: [
-              { text: "You make it impossible to look at anyone else in the room.", delta: 20, mood: 'pulse', reply: "Keep looking at me like that and I'll cancel every contract on my slate." },
-              { text: "Your charm and sharp business sense are unbeatable.", delta: 14, mood: 'intrigued', reply: "And your perception is unmatched. We make quite a pair, don't we?" },
-              { text: "Just don't let charm cloud your profit margins.", delta: -10, mood: 'hostile', reply: "My margins are just fine, thank you." }
-            ]
-          },
-          {
-            prompt: "No contracts, no Guild ledgers, no docking timers—just you and me under the starlight. What do you say, partner?",
-            choices: [
-              { text: "Best deal in the universe, Sofia. I'm all yours.", delta: 20, mood: 'pulse', reply: "Signed, sealed, and unforgettable, cariño." },
-              { text: "Let's tour every pleasure port in the sector together.", delta: 14, mood: 'intrigued', reply: "With you beside me, every port will feel like paradise." },
-              { text: "Pleasant voyages, Sofia.", delta: -5, mood: 'steady', reply: "Until next time, friend." }
-            ]
-          }
-        ],
-        endingSummary: "Effortless glamour, laughter, and genuine passion united you and Sofia Reyes across the glittering resort worlds of Gemini."
-      },
-      {
-        id: 10, row: 2, col: 2, gender: 'MAN',
-        name: 'Magnus Krall',
-        callsign: 'IRON-11',
-        faction: "Mercenaries' Guild",
-        ship: 'Orion Heavy Assault',
-        role: 'Veteran Kilrathi-Border Mercenary',
-        appearance: 'Grey hair and full grey beard, scar over left eyebrow',
-        bio: 'With a silver-streaked beard and a jagged scar slicing through his left eyebrow from the Kilrathi skirmishes, Magnus is a gruff legend of the frontier who favors strong liquor, cured tobacco, and fierce loyalty.',
-        loveCargo: 'liquor',
-        likeCargo: 'tobacco',
-        hateCargo: 'holographics',
-        favBase: 'mining',
-        baseRapport: 40,
-        stages: [
-          {
-            prompt: "Most greenhorns take one look at my eyebrow scar and turn back toward Confed space. Either you're lost, or you've got iron in your spine. Which is it?",
-            choices: [
-              { text: "Came to share a drink with the toughest merc in Gemini.", delta: 20, mood: 'intrigued', reply: "Hah! Steady nerve and good manners. Pull up a crate—the Firekkan rye is strong." },
-              { text: "That scar tells a story of survival—and I like a survivor.", delta: 15, mood: 'pulse', reply: "Look at the fire in you! Careful, kid, this old wolf might start liking your company." },
-              { text: "Old mercs like you should retire before you get spaced.", delta: -15, mood: 'hostile', reply: "I'll outfly you with one thruster dead. Get out of my sight." }
-            ]
-          },
-          {
-            prompt: "Took this brow scar dragging a wounded wingman out of a burning Tarsus near Rygannon. Credits come and go, but you never leave your partner behind.",
-            choices: [
-              { text: "Loyalty like yours is worth more than a fleet of warships.", delta: 20, mood: 'intrigued', reply: "Aye. You've got the heart of a true wingman. That's rare out here." },
-              { text: "And who watches out for the man taking all the hits?", delta: 20, mood: 'pulse', reply: "...Nobody's asked me that in fifteen years. You're getting straight past my armor." },
-              { text: "Sounds like a costly tactical mistake.", delta: -15, mood: 'hostile', reply: "Save your spreadsheet math for the Guild clerks." }
-            ]
-          },
-          {
-            prompt: "I'm rough around the edges and built for heavy fire. Yet when you're around, I actually look forward to docking. Stay in my corner?",
-            choices: [
-              { text: "Always, Magnus. Through quiet ports and heavy fire alike.", delta: 20, mood: 'pulse', reply: "Then nothing in this sector can touch us. You have my oath." },
-              { text: "I'm proud to fly on your wing, Magnus.", delta: 14, mood: 'intrigued', reply: "And I'm proud to call you mine." },
-              { text: "Good hunting out there, veteran.", delta: -5, mood: 'steady', reply: "Stay sharp out in the black." }
-            ]
-          }
-        ],
-        endingSummary: "Behind the silver beard and battle-scarred brow beat a heart of solid iron. Magnus Krall swore his unbreakable loyalty to you."
-      },
-      {
-        id: 11, row: 2, col: 3, gender: 'MAN',
-        name: 'Liam O’Connor',
-        callsign: 'SPARK-12',
-        faction: 'Independent Free Trader',
-        ship: 'Tarsus Custom Tuned',
-        role: 'Jump-Drive Tuner & Salvage Prodigy',
-        appearance: 'Curly ginger/red hair, bright green eyes, light freckles',
-        bio: 'With curly ginger hair, bright green eyes, and freckles, Liam overclocks Tarsus jump drives in a cluttered docking bay. Enthusiastic, earnest, and slightly bashful, he treasures Brilliance isotopes and rare holographics.',
-        loveCargo: 'brilliance',
-        likeCargo: 'holographics',
-        hateCargo: 'tobacco',
-        favBase: 'refinery',
-        baseRapport: 55,
-        stages: [
-          {
-            prompt: "Whoa—watch the plasma torch! Sorry about the grease, I was just tuning my Tarsus's reactor manifolds! Did you need jump-drive repairs, or... did you come to see me?",
-            choices: [
-              { text: "Definitely came to see the smartest mechanic in the sector.", delta: 20, mood: 'pulse', reply: "M-me?! Okay, stay cool, Liam... Seriously, that just made my whole year!" },
-              { text: "Heard you squeezed twenty percent extra speed out of a stock Tarsus.", delta: 14, mood: 'intrigued', reply: "You heard about that?! Look, I bypassed the secondary coolant loop—check this out!" },
-              { text: "Your hangar bay is a complete hazard zone.", delta: -10, mood: 'hostile', reply: "Aw, man... it's organized chaos, I swear!" }
-            ]
-          },
-          {
-            prompt: "Growing up on a dusty mining rock, I dreamed of owning my own ship. Now I'm flying the stars—and talking to someone amazing without tripping over my boots!",
-            choices: [
-              { text: "You belong out here more than anyone, Liam. Never doubt it.", delta: 20, mood: 'pulse', reply: "When you smile at me like that, I feel like I could outrun a Kilrathi cruiser!" },
-              { text: "Your passion makes every jump feel like a grand adventure.", delta: 14, mood: 'intrigued', reply: "Space is incredible! Having someone cool to share it with makes it twice as bright." },
-              { text: "Just don't blow up your reactor with those mods.", delta: -10, mood: 'hostile', reply: "My math is solid, I promise!" }
-            ]
-          },
-          {
-            prompt: "I machined this tiny star-charm out of salvaged hull titanium during my break. It's a bit nerdy, I know, but... I wanted you to have it.",
-            choices: [
-              { text: "It's my favorite treasure in Gemini, Liam. Put it on me?", delta: 20, mood: 'pulse', reply: "Really?! Best shore leave in galactic history! I'm never forgetting tonight!" },
-              { text: "Your craftsmanship is awesome. Thank you, Liam.", delta: 14, mood: 'intrigued', reply: "Anytime! Whenever you look at it, know I've got your back." },
-              { text: "That's sweet, kid. Keep up the wrench work.", delta: -10, mood: 'hostile', reply: "K-kid? Oh... yeah, sure. See you around." }
-            ]
-          }
-        ],
-        endingSummary: "Bright, earnest, and endlessly inventive—Liam O'Connor gave you his whole heart and a custom-tuned starship ready for every horizon."
-      },
-
-      // ROW 3
-      {
-        id: 12, row: 3, col: 0, gender: 'WOMAN',
-        name: 'Maya Navarro',
-        callsign: 'STAR-13',
-        faction: 'Independent Free Trader',
-        ship: 'Galaxy Explorer',
-        role: 'Jump-Point Cartographer & Scout',
-        appearance: 'Dark wavy hair, gold hoop earrings, warm dark eyes',
-        bio: 'With lush dark waves, gold hoop earrings, and warm dark eyes, Maya charts unstable jump points on the edge of the Gemini Sector. Soulful and grounded, she loves rare holographics, fresh grain, and quiet twilight skies.',
-        loveCargo: 'holographics',
-        likeCargo: 'grain',
-        hateCargo: 'liquor',
-        favBase: 'agricultural',
-        baseRapport: 50,
-        stages: [
-          {
-            prompt: "Step softly—I'm calibrating fresh jump-point telemetry from the outer rim. Come look at the nebula spectrum on this holo-display; isn't it breathtaking?",
-            choices: [
-              { text: "The nebula is gorgeous, though the cartographer steals the spotlight.", delta: 20, mood: 'pulse', reply: "Now you're making me blush in front of a billion-year-old star. Stay right beside me." },
-              { text: "Charting uncharted jump points takes true explorer's courage.", delta: 14, mood: 'intrigued', reply: "Somebody has to map the path so others can travel safely!" },
-              { text: "Just tell me if there are pirates on that jump route.", delta: -10, mood: 'hostile', reply: "Not everything in space is a gunfight, pilot. Take a breath and look." }
-            ]
-          },
-          {
-            prompt: "Most privateers jump from port to port so fast they never notice the beauty between systems. Thank you for slowing down with me tonight.",
-            choices: [
-              { text: "Anywhere with you is worth slowing down for, Maya.", delta: 20, mood: 'pulse', reply: "You speak straight to the soul... I don't want this shore leave to end." },
-              { text: "You bring wonder back to deep-space travel.", delta: 14, mood: 'intrigued', reply: "And you make me feel truly understood. That's rarer than Brilliance." },
-              { text: "Time is credits in the trade lanes, Maya.", delta: -10, mood: 'hostile', reply: "Credits can't buy a sunrise over a new world." }
-            ]
-          },
-          {
-            prompt: "I've mapped a hundred jump points, yet I've never felt more certain of my coordinates than I do right now. Are we on the same star-chart?",
-            choices: [
-              { text: "Same chart, same coordinates, same destination—together.", delta: 20, mood: 'pulse', reply: "Then let's explore the rest of our lives side by side." },
-              { text: "You're my favorite discovery in the Gemini Sector.", delta: 14, mood: 'intrigued', reply: "And you are mine, completely." },
-              { text: "Safe mapping out there, Maya.", delta: -5, mood: 'steady', reply: "Clear skies to you, my friend." }
-            ]
-          }
-        ],
-        endingSummary: "Through starlight and unhurried grace, you and Maya Navarro charted a constellation belonging exclusively to the two of you."
-      },
-      {
-        id: 13, row: 3, col: 1, gender: 'MAN',
-        name: 'Brock Callahan',
-        callsign: 'GOLIATH-14',
-        faction: "Mercenaries' Guild",
-        ship: 'Orion Heavy Gunship',
-        role: 'Heavy Turret Gunner & Ore Guard',
-        appearance: 'Short cropped light-brown buzzcut, heavy brow, broad jaw',
-        bio: 'Built like an armored bulkhead with a close-cropped buzzcut and broad jaw, Brock mans heavy turrets on mining convoys—yet he loves simple hearty food, rescues stray station cats, and has a heart of pure gold.',
-        loveCargo: 'generic_food',
-        likeCargo: 'grain',
-        hateCargo: 'furs',
-        favBase: 'mining',
-        baseRapport: 45,
-        stages: [
-          {
-            prompt: "Uh... hey there. Most folks cross to the other side of the docking bay when they see my size. Did my Orion block your landing pad?",
-            choices: [
-              { text: "Not at all—I came to meet the hero who saved that trapped mining crew.", delta: 20, mood: 'pulse', reply: "Y-you heard about that? Aw, man, my ears are burning. Nobody ever comes over just to talk!" },
-              { text: "I don't judge by armor plating. How's your shore leave going?", delta: 14, mood: 'intrigued', reply: "Way better now! Pull up a chair—I actually baked fresh ration-tarts in my galley." },
-              { text: "Just keep your heavy gunship clear of the main lane.", delta: -15, mood: 'hostile', reply: "Yeah... got it. Always out of the way. Story of my life." }
-            ]
-          },
-          {
-            prompt: "People see the buzzcut and the square jaw and think I'm spoiling for a brawl. Truth is, I only learned to shoot heavy turrets so nobody around me ever gets hurt.",
-            choices: [
-              { text: "Gentle strength is the rarest kind in the galaxy, Brock.", delta: 20, mood: 'pulse', reply: "Gosh... if you keep saying things like that, I'm gonna cook for you every single day." },
-              { text: "Anyone who knows you knows you're the heart of the convoy.", delta: 14, mood: 'intrigued', reply: "Thanks, partner. Having someone in my corner means everything." },
-              { text: "A mercenary should look intimidating—it's good for business.", delta: -10, mood: 'hostile', reply: "Maybe in a firefight. Not when you just want someone to smile back." }
-            ]
-          },
-          {
-            prompt: "I'm not great with fancy core-world speeches. I just know that when you're around, I don't feel like a hired gun—I just feel like me. Can I stick with you?",
-            choices: [
-              { text: "I wouldn't trade you for an entire armada, Brock.", delta: 20, mood: 'pulse', reply: "Best day of my life! I'll keep you safe forever, I swear it." },
-              { text: "You're one of a kind, Brock. Always welcome on my wing.", delta: 14, mood: 'intrigued', reply: "Right back at you, partner. Always." },
-              { text: "Good work out there, gunner.", delta: -5, mood: 'steady', reply: "Thanks, pilot. Have a good flight." }
-            ]
-          }
-        ],
-        endingSummary: "Behind the towering frame and armored silhouette, you discovered Brock Callahan's boundless kindness—gaining a gentle giant who treasures you above all."
-      },
-      {
-        id: 14, row: 3, col: 2, gender: 'WOMAN',
-        name: 'Evelyn Voss',
-        callsign: 'CROWN-15',
-        faction: "Merchants' Guild",
-        ship: 'Galaxy Executive Cruiser',
-        role: 'Guild High Councilor & Trade Baroness',
-        appearance: 'Silver-white wavy bob hair, piercing blue eyes, poised features',
-        bio: 'With an immaculate silver-white wavy bob and crystalline blue eyes, Guild Councilor Evelyn Voss controls lucrative trade charters across New Constantinople and Jolson. Refined, razor-witted, and captivated by bold equals.',
-        loveCargo: 'brilliance',
-        likeCargo: 'furs',
-        hateCargo: 'generic_food',
-        favBase: 'pleasure',
-        baseRapport: 40,
-        stages: [
-          {
-            prompt: "Shore leave is a scarce commodity, privateer. Few pilots possess the audacity to approach a High Councilor's table uninvited. Impress me.",
-            choices: [
-              { text: "The highest profits—and best company—aren't found on approved itineraries.", delta: 20, mood: 'pulse', reply: "Oh, very well played. Audacity paired with poise—my evening just became infinitely more interesting." },
-              { text: "Your trade tariffs stabilized the entire New Constantinople exchange.", delta: 14, mood: 'intrigued', reply: "You have an eye for elegance in economics. Sit—tell me how you'd expand our outer-rim routes." },
-              { text: "Apologies, Councilor—I'll file a formal request with your clerk.", delta: -15, mood: 'hostile', reply: "If you retreat at the first challenge, you'll never survive high commerce." }
-            ]
-          },
-          {
-            prompt: "When you hold a seat on the Guild Council, everyone tells you what you want to hear. I've missed the thrill of someone who treats me as a woman rather than a title.",
-            choices: [
-              { text: "Right now, I only see Evelyn—and she's extraordinary.", delta: 20, mood: 'pulse', reply: "Careful... speak to me like that and you'll ruin every other captain in Gemini for me." },
-              { text: "Candor is the highest respect I can offer you.", delta: 14, mood: 'intrigued', reply: "And that is precisely why I trust you above my entire board." },
-              { text: "Titles exist to maintain Guild hierarchy.", delta: -10, mood: 'hostile', reply: "How painfully predictable. Leave the lectures to the bureaucrats." }
-            ]
-          },
-          {
-            prompt: "I choose my business partners with extreme care, and my heart with even greater precision. Step beside me—not behind me—as we claim the stars.",
-            choices: [
-              { text: "Side by side, Evelyn. Always as equals.", delta: 20, mood: 'pulse', reply: "Magnificent. Together, there isn't a sector in this galaxy we cannot own." },
-              { text: "It's the privilege of a lifetime to stand with you.", delta: 14, mood: 'intrigued', reply: "And mine to have found you. Here is to our shared horizon." },
-              { text: "Profitable quarters, Councilor Voss.", delta: -5, mood: 'steady', reply: "And to you, captain." }
-            ]
-          }
-        ],
-        endingSummary: "You met the regal brilliance of Councilor Evelyn Voss without flinching—earning a place not in her shadow, but right beside her throne among the stars."
-      },
-      {
-        id: 15, row: 3, col: 3, gender: 'MAN',
-        name: 'Dante Thorne',
-        callsign: 'SHADOW-16',
-        faction: 'Firekkan / Border Pirates',
-        ship: 'Centurion Stealth Custom',
-        role: 'Covert Broker & Rim Corsair',
-        appearance: 'Dark wavy hair, full dark beard, intense blue eyes',
-        bio: 'With thick dark waves, a neatly trimmed full beard, and striking blue eyes, Dante operates out of hidden asteroid bases like Pentonville and Rygannon. Quietly magnetic, deeply intense, and fiercely devoted once won.',
-        loveCargo: 'liquor',
-        likeCargo: 'furs',
-        hateCargo: 'grain',
-        favBase: 'pirate',
-        baseRapport: 45,
-        stages: [
-          {
-            prompt: "Most pilots dock at Pentonville and keep their eyes on their boots. Either you're working for Confed Intelligence... or you were specifically looking for me.",
-            choices: [
-              { text: "No Confed badge—I was definitely looking for you, Dante.", delta: 20, mood: 'pulse', reply: "...Direct and fearless. In my line of work, that's dangerous. On shore leave, it's irresistible." },
-              { text: "Word on the rim is you're the only broker who keeps his word.", delta: 14, mood: 'intrigued', reply: "Reputation is the only currency that matters outside Confed space. Have a seat." },
-              { text: "Just passing through this pirate dump for fuel.", delta: -15, mood: 'hostile', reply: "Then top off your tanks and jump before someone claims your hull." }
-            ]
-          },
-          {
-            prompt: "When you spend years running covert jump lanes beyond Confed law, you start forgetting what peace feels like. Until someone looks at you and sees the real man.",
-            choices: [
-              { text: "You never have to wear a mask with me, Dante.", delta: 20, mood: 'pulse', reply: "You have no idea what those words do to me... Stay close tonight." },
-              { text: "Honor exists on the rim just as much as on the core worlds.", delta: 14, mood: 'intrigued', reply: "Coming from you, that means more than a chest of Brilliance." },
-              { text: "Outlaws always pay the price eventually.", delta: -15, mood: 'hostile', reply: "Save the sermon for the Retros, friend." }
-            ]
-          },
-          {
-            prompt: "I've flown through fire across every hidden jump point in Gemini without looking back. For the first time, I want a home port to return to. Will you be mine?",
-            choices: [
-              { text: "Always, Dante. Come back to me after every jump.", delta: 20, mood: 'pulse', reply: "Nothing in the universe could keep me away. You have my heart, completely." },
-              { text: "No matter how far the rim takes you, I'll be on your wing.", delta: 14, mood: 'intrigued', reply: "Then I'm already home." },
-              { text: "Watch the patrol sensors out there, Dante.", delta: -5, mood: 'steady', reply: "Always do. Safe flying." }
-            ]
-          }
-        ],
-        endingSummary: "Out of the hidden jump lanes of the outer rim, Dante Thorne found his true home in your arms—bound by unbreakable trust and smoldering devotion."
-      }
-    ];
+    const CHARACTERS_MANIFEST = 'characters/index.json';
+    let CHARACTERS = [];
 
     /**
      * Persistent Game State
@@ -1380,7 +698,6 @@
     let stageGifted = false;
     let typewriterTimer = null;
     let fullDialogueStr = '';
-    let slicedPortraits = {};
 
     /**
      * Web Audio API Retro 1993 PC Sound Effects (Zero external dependencies)
@@ -1478,11 +795,27 @@
       } catch (e) {
         console.warn('Could not load saved state:', e);
       }
+      // Migrate saves written before characters moved to slug ids.
+      let migrated = false;
       CHARACTERS.forEach(c => {
+        const legacy = c.legacy_id;
+        if (legacy !== undefined && legacy !== null && legacy !== c.id) {
+          if (typeof gameState.rapport[legacy] === 'number') {
+            if (typeof gameState.rapport[c.id] !== 'number') gameState.rapport[c.id] = gameState.rapport[legacy];
+            delete gameState.rapport[legacy];
+            migrated = true;
+          }
+          if (gameState.bonded[legacy] !== undefined) {
+            if (gameState.bonded[c.id] === undefined) gameState.bonded[c.id] = gameState.bonded[legacy];
+            delete gameState.bonded[legacy];
+            migrated = true;
+          }
+        }
         if (typeof gameState.rapport[c.id] !== 'number') {
           gameState.rapport[c.id] = c.baseRapport;
         }
       });
+      if (migrated) saveState();
     }
 
     function saveState() {
@@ -1502,53 +835,85 @@
     }
 
     /**
-     * Exact 4x4 Sprite Sheet Slicing (HTML5 Canvas + CSS Fallback)
+     * Character loading (DatingTarget schema, one folder per character)
      */
-    function preloadCanvasSlices() {
-      const img = new Image();
-      img.src = 'date-commander.jpeg';
-      img.onload = () => {
-        try {
-          const tileW = Math.floor(img.naturalWidth / 4);
-          const tileH = Math.floor(img.naturalHeight / 4);
-          CHARACTERS.forEach(c => {
-            const canvas = document.createElement('canvas');
-            canvas.width = tileW;
-            canvas.height = tileH;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(
-              img,
-              c.col * tileW,
-              c.row * tileH,
-              tileW,
-              tileH,
-              0,
-              0,
-              tileW,
-              tileH
-            );
-            slicedPortraits[c.id] = canvas.toDataURL('image/jpeg', 0.94);
-          });
-          renderRoster();
-        } catch (err) {
-          // CSS percentage cropping handles rendering seamlessly
-        }
-      };
+    function portraitPath(charObj, mood) {
+      const portraits = charObj.portraits || {};
+      return portraits[mood] || portraits.neutral || '';
     }
 
-    function applyPortraitToElement(el, charObj) {
+    async function loadCharacters() {
+      const res = await fetch(CHARACTERS_MANIFEST, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${CHARACTERS_MANIFEST}`);
+      const manifest = await res.json();
+
+      const loaded = await Promise.all(manifest.characters.map(async entry => {
+        const r = await fetch(entry.data, { cache: 'no-cache' });
+        if (!r.ok) throw new Error(`HTTP ${r.status} for ${entry.data}`);
+        const data = await r.json();
+        const folder = entry.data.slice(0, entry.data.lastIndexOf('/'));
+
+        const portraits = {};
+        Object.entries(data.portraits || {}).forEach(([mood, p]) => {
+          portraits[mood] = /^(https?:|\/|data:)/.test(p) ? p : `${folder}/${p}`;
+        });
+
+        const gifts = (data.preferences && data.preferences.gifts) || {};
+        const dialogue = data.dialogue || {};
+        return {
+          id: data.id,
+          legacy_id: data.legacy_id ?? null,
+          row: entry.grid.row,
+          col: entry.grid.col,
+          gender: data.gender || 'MAN',
+          name: data.name,
+          nickname: data.nickname || null,
+          callsign: data.callsign || '',
+          faction: data.faction || '',
+          ship: data.ship || '',
+          role: data.role || '',
+          appearance: data.appearance || '',
+          bio: data.bio || '',
+          loveCargo: (gifts.loved || [])[0],
+          likeCargo: (gifts.liked || [])[0],
+          hateCargo: (gifts.disliked || [])[0],
+          favBase: entry.fav_base || data.fav_base,
+          baseRapport: data.base_affection ?? 40,
+          stages: dialogue.stages || [],
+          endingSummary: dialogue.ending_summary || '',
+          defaultMood: data.default_mood || 'neutral',
+          portraits,
+          preferences: data.preferences || {},
+          state: data.state || {}
+        };
+      }));
+
+      loaded.sort((a, b) => (a.legacy_id ?? 0) - (b.legacy_id ?? 0));
+      return loaded;
+    }
+
+    function showCharacterLoadError(err) {
+      console.error('Character data failed to load:', err);
+      const grid = document.getElementById('roster-grid');
+      if (!grid) return;
+      grid.innerHTML = `
+        <div class="col-span-full mfd-panel p-8 text-center space-y-2 border border-[#ff3b3b]/60">
+          <div class="font-crt text-[#ff3b3b] text-sm">[!] CHARACTER DATABASE OFFLINE</div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Could not read <code class="text-[#ffb000]">characters/index.json</code>.
+            Serve this page over HTTP (for example <code class="text-[#ffb000]">python3 -m http.server</code>) —
+            browsers block <code>file://</code> fetches.
+          </p>
+        </div>`;
+    }
+
+    function applyPortraitToElement(el, charObj, mood) {
       if (!el || !charObj) return;
-      if (slicedPortraits[charObj.id]) {
-        el.style.backgroundImage = `url('${slicedPortraits[charObj.id]}')`;
-        el.style.backgroundSize = 'cover';
-        el.style.backgroundPosition = 'center center';
-      } else {
-        const xPct = (charObj.col * 100) / 3;
-        const yPct = (charObj.row * 100) / 3;
-        el.style.backgroundImage = `url('date-commander.jpeg')`;
-        el.style.backgroundSize = '400% 400%';
-        el.style.backgroundPosition = `${xPct.toFixed(4)}% ${yPct.toFixed(4)}%`;
-      }
+      const src = portraitPath(charObj, mood || charObj.defaultMood || 'neutral');
+      if (!src) return;
+      el.style.backgroundImage = `url('${src}')`;
+      el.style.backgroundSize = 'cover';
+      el.style.backgroundPosition = 'center center';
     }
 
     /**
@@ -1822,6 +1187,12 @@
       const cfg = moodMap[mood] || moodMap.steady;
       label.textContent = cfg.text;
       label.className = `px-2 py-0.5 border ${cfg.cls}`;
+
+      // Repaint the rendezvous portrait with the mood-specific art when available.
+      if (activeCharId !== null) {
+        const char = CHARACTERS.find(c => c.id === activeCharId);
+        if (char) applyPortraitToElement(document.getElementById('date-portrait-sprite'), char, mood);
+      }
     }
 
     function updateRapportUI(delta = 0) {
@@ -1878,7 +1249,7 @@
       stageAnswered = false;
       stageGifted = false;
 
-      applyPortraitToElement(document.getElementById('date-portrait-sprite'), char);
+      applyPortraitToElement(document.getElementById('date-portrait-sprite'), char, currentMood);
 
       // Apply selected base background theme to dialogue panel
       const panel = document.getElementById('date-dialogue-panel');
@@ -2118,11 +1489,16 @@
     });
 
     // Boot Terminal
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        CHARACTERS = await loadCharacters();
+      } catch (err) {
+        showCharacterLoadError(err);
+        return;
+      }
       loadState();
       updateTopTelemetry();
       renderRoster();
-      preloadCanvasSlices();
     });
   </script>
   <script src="../header.js"></script>

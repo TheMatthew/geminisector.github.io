@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "cassian_holt",
+  "name": "Cassian Holt",
+  "nickname": null,
+  "bio": "With tousled golden hair and a jagged plasma scar across his left cheek from a Pentonville ambush, Cassian runs contraband Firekkan liquor past Confed blockades with a reckless grin.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png"
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "liquor"
+      ],
+      "liked": [
+        "tobacco"
+      ],
+      "disliked": [
+        "generic_food"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "smuggler_den_drink",
+        "pleasure_planet_getaway"
+      ],
+      "liked": [
+        "jump_point_race",
+        "quiet_orbit_stargazing"
+      ],
+      "disliked": [
+        "naval_gala"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 5,
+  "gender": "MAN",
+  "callsign": "ROGUE-06",
+  "faction": "Independent Free Trader",
+  "ship": "Tarsus Armed Scout",
+  "role": "Blockade Runner & Smuggler",
+  "appearance": "Wavy blonde hair, blue eyes, jagged cheek scar",
+  "fav_base": "pirate",
+  "base_affection": 45,
+  "grid": {
+    "row": 1,
+    "col": 1
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "Staring at the cheek scar? Took that grazing a Confed destroyer's laser turret near Pentonville. Relax—my Tarsus still outran 'em with fifty crates of Firekkan brandy.",
+        "choices": [
+          {
+            "text": "Actually, the scar makes you look pretty dashing, rogue.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Whoa—hold on! Usually folks flinch or ask for a bounty warrant. You're my kind of trouble."
+          },
+          {
+            "text": "Outrunning a Confed destroyer in a Tarsus takes serious skill.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "It's all in the afterburner timing and a prayer to the jump drive!"
+          },
+          {
+            "text": "Smuggling illegal liquor is a quick ticket to a Confed brig.",
+            "delta": -15,
+            "mood": "hostile",
+            "reply": "Spare me the lecture, Boy Scout. Enjoy your synth-water."
+          }
+        ]
+      },
+      {
+        "prompt": "People see the smirk and think I only run contraband for the credits. Truth is, half my runs are medicine and food for blockaded mining outposts.",
+        "choices": [
+          {
+            "text": "A smuggler with a conscience—now that's worth flying with.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "...Don't ruin my bad-boy reputation, okay? Though I'm glad you see the real me."
+          },
+          {
+            "text": "Someone has to help the rim colonies when bureaucracy fails.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "You get it. Rules don't feed starving miners on Achilles."
+          },
+          {
+            "text": "Sounds like an excuse for breaking sector law.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "Believe whatever the Confed newsnets tell you."
+          }
+        ]
+      },
+      {
+        "prompt": "I've dodged pirate ambushes and Confed cruisers without blinking, yet asking you to be my permanent co-pilot actually has me nervous. Crazy, right?",
+        "choices": [
+          {
+            "text": "Best gamble you'll ever take, Cassian. Count me in.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Jackpot! Strap in, partner—the whole Gemini Sector is ours."
+          },
+          {
+            "text": "Let's split the next cargo run and see where the stars lead.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Deal! I'll clear the co-pilot's seat right now."
+          },
+          {
+            "text": "Keep your stealth drive warm out there.",
+            "delta": -5,
+            "mood": "steady",
+            "reply": "Always do. See you in the shadows."
+          }
+        ]
+      }
+    ],
+    "ending_summary": "You saw past the reckless grin and cheek scar of Cassian Holt—turning a lone-wolf blockade runner into your devoted co-pilot for life."
+  }
+}

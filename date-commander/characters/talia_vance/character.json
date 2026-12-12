@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "talia_vance",
+  "name": "Talia Vance",
+  "nickname": null,
+  "bio": "With copper-red bangs and razor-sharp emerald eyes, Talia flies a stripped-down Demon interceptor tuned for ambush strikes. She respects grit, hate-watches Retro broadcasts, and secretly loves exotic furs.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png"
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "furs"
+      ],
+      "liked": [
+        "brilliance"
+      ],
+      "disliked": [
+        "grain"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "jump_point_race",
+        "refinery_tavern_night"
+      ],
+      "liked": [
+        "ships_hold_tour",
+        "smuggler_den_drink"
+      ],
+      "disliked": [
+        "biodome_picnic"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 1,
+  "gender": "WOMAN",
+  "callsign": "VIPER-02",
+  "faction": "Mercenaries' Guild",
+  "ship": "Demon Light Interceptor",
+  "role": "Bounty Hunter & Tachyon Specialist",
+  "appearance": "Copper-red layered hair with bangs, emerald green eyes",
+  "fav_base": "refinery",
+  "base_affection": 40,
+  "grid": {
+    "row": 0,
+    "col": 1
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "You're standing right in front of my Demon's intake manifold. Unless you're hauling exotic pelts or a lead on a Retro pirate bounty, make it quick.",
+        "choices": [
+          {
+            "text": "I tracked a Retro Talon pack hiding behind the New Detroit refinery.",
+            "delta": 20,
+            "mood": "intrigued",
+            "reply": "Now you're speaking my frequency! Pull up a holo-map—let's split the bounty 50/50."
+          },
+          {
+            "text": "I came to see the fastest Demon pilot in the Gemini Sector.",
+            "delta": 15,
+            "mood": "pulse",
+            "reply": "Smooth talk doesn't boost tachyon output... though I won't tell you to leave."
+          },
+          {
+            "text": "That light interceptor looks too fragile for heavy combat.",
+            "delta": -15,
+            "mood": "hostile",
+            "reply": "You can't hit what you can't lock onto, rookie. Step away from my hull."
+          }
+        ]
+      },
+      {
+        "prompt": "Most pilots take one look at my copper hair and think I'm an easy mark—right up until my dual tachyon guns strip their shields in two seconds flat.",
+        "choices": [
+          {
+            "text": "Anyone who underestimates you deserves the escape pod.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Hah! I like your style. Maybe you're sharp enough to fly on my wing after all."
+          },
+          {
+            "text": "Speed and precision always beat bulky armor plating.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Exactly. Finally someone who understands interceptor tactics."
+          },
+          {
+            "text": "Still, a Galaxy freighter makes way safer credits.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "Go haul fertilizer then. I live for the hunt."
+          }
+        ]
+      },
+      {
+        "prompt": "I usually fly alone—fewer people to slow my turn rate. Yet having you around feels less like dead weight and more like an upgrade. What's your call?",
+        "choices": [
+          {
+            "text": "Two interceptors, zero mercy, and every shore leave together.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Target locked. Don't you dare fall behind when I hit the afterburners."
+          },
+          {
+            "text": "Let's hunt the outer rim bounties side by side.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Deal. Keep your shields angled forward and follow my lead."
+          },
+          {
+            "text": "Good hunting out there, Talia.",
+            "delta": -5,
+            "mood": "steady",
+            "reply": "Same to you. Watch the jump points."
+          }
+        ]
+      }
+    ],
+    "ending_summary": "Fast, lethal, and fiercely loyal—Talia Vance cleared space beside her Demon's cockpit for the one partner sharp enough to match her velocity."
+  }
+}

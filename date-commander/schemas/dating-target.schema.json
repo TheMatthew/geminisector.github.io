@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DatingTarget",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "default_mood",
+    "portraits",
+    "preferences",
+    "state"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique slug used in scripts, save files, and asset paths (e.g., 'claire_vance')."
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name shown in dialogue boxes."
+    },
+    "nickname": {
+      "type": ["string", "null"],
+      "description": "Optional pet name or title unlocked at higher affection."
+    },
+    "bio": {
+      "type": "string",
+      "description": "Short profile summary for a character codex or relationship log."
+    },
+    "default_mood": {
+      "type": "string",
+      "default": "neutral"
+    },
+    "portraits": {
+      "type": "object",
+      "description": "Maps mood keys to image paths or sprite IDs. Always include 'neutral' as a fallback.",
+      "required": ["neutral"],
+      "additionalProperties": {
+        "type": "string"
+      },
+      "examples": [
+        {
+          "neutral": "res://sprites/claire/neutral.png",
+          "happy": "res://sprites/claire/happy.png",
+          "blushing": "res://sprites/claire/blushing.png",
+          "sad": "res://sprites/claire/sad.png",
+          "annoyed": "res://sprites/claire/annoyed.png",
+          "surprised": "res://sprites/claire/surprised.png"
+        }
+      ]
+    },
+    "preferences": {
+      "type": "object",
+      "required": ["gifts", "activities"],
+      "properties": {
+        "gifts": {
+          "type": "object",
+          "properties": {
+            "loved": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Item IDs that trigger a big affection boost and special reaction."
+            },
+            "liked": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Item IDs that trigger a standard positive boost."
+            },
+            "disliked": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Item IDs that lower affection or trigger an annoyed/sad line."
+            }
+          },
+          "additionalProperties": false
+        },
+        "activities": {
+          "type": "object",
+          "properties": {
+            "loved": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Activity/date IDs that strongly boost affection and unlock bonus events."
+            },
+            "liked": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Activity/date IDs that fit the character's tastes."
+            },
+            "disliked": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Activity/date IDs the character finds dull or unpleasant."
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "description": "Mutable per-save progress for this character.",
+      "required": ["affection", "current_mood", "met"],
+      "properties": {
+        "met": { "type": "boolean", "default": false },
+        "affection": { "type": "integer", "default": 0 },
+        "trust": { "type": "integer", "default": 0 },
+        "current_mood": { "type": "string", "default": "neutral" },
+        "unlocked_events": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "flags": {
+          "type": "object",
+          "additionalProperties": { "type": ["boolean", "integer", "string"] }
+        }
+      }
+    }
+  }
+}

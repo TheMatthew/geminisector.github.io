@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "marcus_cole",
+  "name": "Marcus Cole",
+  "nickname": null,
+  "bio": "Captain of a massive Drayman bulk transport hauling raw tungsten out of New Detroit and Basra. Stern-faced and traditional, Marcus values hard work, cured tobacco, and unbreakable loyalty.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png"
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "tobacco"
+      ],
+      "liked": [
+        "grain"
+      ],
+      "disliked": [
+        "holographics"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "refinery_tavern_night",
+        "mining_convoy_run"
+      ],
+      "liked": [
+        "trade_lane_run",
+        "asteroid_salvage_dig"
+      ],
+      "disliked": [
+        "holo_theater_night"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 4,
+  "gender": "MAN",
+  "callsign": "FOREMAN-05",
+  "faction": "Merchants' Guild",
+  "ship": "Drayman Bulk Freighter",
+  "role": "Heavy Ore Convoy Captain",
+  "appearance": "Short dark hair, neat mustache, stern expression",
+  "fav_base": "refinery",
+  "base_affection": 45,
+  "grid": {
+    "row": 1,
+    "col": 0
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "Four thousand tons of refined tungsten in my Drayman's hold, and Confed customs wants another inspection. Sit down before I lose my temper.",
+        "choices": [
+          {
+            "text": "Hardest working captain in the sector deserves a break from customs.",
+            "delta": 20,
+            "mood": "intrigued",
+            "reply": "Hah! Finally someone who respects bulk haulers. Pull up a stool, friend."
+          },
+          {
+            "text": "That stern scowl doesn't fool me—you care deeply about your crew.",
+            "delta": 15,
+            "mood": "pulse",
+            "reply": "Keep your voice down... a freighter captain has to look tough out here."
+          },
+          {
+            "text": "A Drayman is just a slow target for border pirates.",
+            "delta": -15,
+            "mood": "hostile",
+            "reply": "My turrets have sent plenty of cocky pirate Talons to the scrapheap."
+          }
+        ]
+      },
+      {
+        "prompt": "Folks on the core worlds forget that every ship hull in the fleet starts as raw ore hauled out of smoky refinery ports by guys like me.",
+        "choices": [
+          {
+            "text": "You're the backbone of the entire Gemini Sector, Marcus.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Means a lot hearing that from a pilot who actually flies the lanes. Thank you."
+          },
+          {
+            "text": "Steady hands and patience keep the frontier supplied.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Damn right. Flashy guns don't feed colonies—reliable hauls do."
+          },
+          {
+            "text": "Still, hauling ore sounds pretty dull.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "Dull keeps people alive. Go bother someone else."
+          }
+        ]
+      },
+      {
+        "prompt": "I'm a plain-spoken man. When I find someone worth anchoring to, I don't let go—not even in a gravity well. What do you say?",
+        "choices": [
+          {
+            "text": "Drop anchor right here, Marcus. I'm with you for the long haul.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Best cargo I ever secured. You have my word, forever."
+          },
+          {
+            "text": "I'll gladly fly escort on every run you make.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "With you watching the scanners, the lanes already feel brighter."
+          },
+          {
+            "text": "Safe hauling out there, Captain Cole.",
+            "delta": -5,
+            "mood": "steady",
+            "reply": "Appreciate it. Watch your six."
+          }
+        ]
+      }
+    ],
+    "ending_summary": "Steady as a Drayman hull and warm beneath his stern mustache, Marcus Cole anchored his heart to yours for every lightyear ahead."
+  }
+}

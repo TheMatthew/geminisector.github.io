@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "gavin_drake",
+  "name": "Gavin Drake",
+  "nickname": null,
+  "bio": "A charismatic Centurion pilot who runs high-risk convoy escorts through the Junction and Perry sectors. He lives by the Mercenary Code and appreciates fine core-world luxuries between dogfights.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png"
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "luxury_food"
+      ],
+      "liked": [
+        "liquor"
+      ],
+      "disliked": [
+        "generic_food"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "pleasure_planet_getaway",
+        "refinery_tavern_night"
+      ],
+      "liked": [
+        "jump_point_race",
+        "trade_lane_run"
+      ],
+      "disliked": [
+        "biodome_picnic"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 0,
+  "gender": "MAN",
+  "callsign": "ACE-01",
+  "faction": "Mercenaries' Guild",
+  "ship": "Centurion Heavy Fighter",
+  "role": "Wing Leader & Escort Ace",
+  "appearance": "Auburn wavy hair, piercing blue eyes, square jaw",
+  "fav_base": "pleasure",
+  "base_affection": 45,
+  "grid": {
+    "row": 0,
+    "col": 0
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "Just racked my Centurion's meson cannons after a tangle with Kilrathi Dralthi near Perry. Tell me you're buying the first round before the Guild board posts new contracts.",
+        "choices": [
+          {
+            "text": "Only if you tell me how you survived three Dralthi with half shields.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Hah! Now that's the kind of question a pilot likes to hear. Pull up a chair—let me buy you a drink instead."
+          },
+          {
+            "text": "A top Mercenaries' Guild ace deserves a proper shore leave.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Music to my ears. Out in the black, good company is rarer than tungsten."
+          },
+          {
+            "text": "Mercenaries only care about credits, not the mission.",
+            "delta": -12,
+            "mood": "hostile",
+            "reply": "Watch your vector, friend. My word is worth more than Confed gold."
+          }
+        ]
+      },
+      {
+        "prompt": "I've flown every jump point from New Constantinople to Rygannon. Funny how the whole Gemini Sector feels smaller the moment you walk into the docking bay.",
+        "choices": [
+          {
+            "text": "Maybe it's time we chart a two-ship flight plan permanently.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Careful... keep talking like that and I'll clear my nav-computer for your coordinates alone."
+          },
+          {
+            "text": "Having a wingman you trust changes everything out here.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Amen to that. Knowing you're on my six makes every ambush feel like a milk run."
+          },
+          {
+            "text": "Don't get sentimental before our next bounty run.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "Fair enough. Keep it strictly business on the comms then."
+          }
+        ]
+      },
+      {
+        "prompt": "Docking clamps release in ten minutes. Before I fire up the Centurion's afterburners... am I flying solo out of this system, or with you?",
+        "choices": [
+          {
+            "text": "Lock my transponder to yours, Gavin. Wherever you jump, I follow.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Best contract I ever signed. Form up on my wing—let's own this sector."
+          },
+          {
+            "text": "Let's meet back here after our next run for another round.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Count on it. Clear skies until we dock again."
+          },
+          {
+            "text": "Safe travels, pilot. Watch your blind spot.",
+            "delta": -5,
+            "mood": "steady",
+            "reply": "Always do. See you on the trade lanes."
+          }
+        ]
+      }
+    ],
+    "ending_summary": "From smoky Guild bars to high-speed jump runs, you and Gavin Drake became the most feared—and devoted—Centurion wing pair in the Gemini Sector."
+  }
+}

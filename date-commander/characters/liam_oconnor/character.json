@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "liam_oconnor",
+  "name": "Liam O’Connor",
+  "nickname": null,
+  "bio": "With curly ginger hair, bright green eyes, and freckles, Liam overclocks Tarsus jump drives in a cluttered docking bay. Enthusiastic, earnest, and slightly bashful, he treasures Brilliance isotopes and rare holographics.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png"
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "brilliance"
+      ],
+      "liked": [
+        "holographics"
+      ],
+      "disliked": [
+        "tobacco"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "ships_hold_tour",
+        "asteroid_salvage_dig"
+      ],
+      "liked": [
+        "jump_point_race",
+        "refinery_tavern_night"
+      ],
+      "disliked": [
+        "naval_gala"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 11,
+  "gender": "MAN",
+  "callsign": "SPARK-12",
+  "faction": "Independent Free Trader",
+  "ship": "Tarsus Custom Tuned",
+  "role": "Jump-Drive Tuner & Salvage Prodigy",
+  "appearance": "Curly ginger/red hair, bright green eyes, light freckles",
+  "fav_base": "refinery",
+  "base_affection": 55,
+  "grid": {
+    "row": 2,
+    "col": 3
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "Whoa—watch the plasma torch! Sorry about the grease, I was just tuning my Tarsus's reactor manifolds! Did you need jump-drive repairs, or... did you come to see me?",
+        "choices": [
+          {
+            "text": "Definitely came to see the smartest mechanic in the sector.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "M-me?! Okay, stay cool, Liam... Seriously, that just made my whole year!"
+          },
+          {
+            "text": "Heard you squeezed twenty percent extra speed out of a stock Tarsus.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "You heard about that?! Look, I bypassed the secondary coolant loop—check this out!"
+          },
+          {
+            "text": "Your hangar bay is a complete hazard zone.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "Aw, man... it's organized chaos, I swear!"
+          }
+        ]
+      },
+      {
+        "prompt": "Growing up on a dusty mining rock, I dreamed of owning my own ship. Now I'm flying the stars—and talking to someone amazing without tripping over my boots!",
+        "choices": [
+          {
+            "text": "You belong out here more than anyone, Liam. Never doubt it.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "When you smile at me like that, I feel like I could outrun a Kilrathi cruiser!"
+          },
+          {
+            "text": "Your passion makes every jump feel like a grand adventure.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Space is incredible! Having someone cool to share it with makes it twice as bright."
+          },
+          {
+            "text": "Just don't blow up your reactor with those mods.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "My math is solid, I promise!"
+          }
+        ]
+      },
+      {
+        "prompt": "I machined this tiny star-charm out of salvaged hull titanium during my break. It's a bit nerdy, I know, but... I wanted you to have it.",
+        "choices": [
+          {
+            "text": "It's my favorite treasure in Gemini, Liam. Put it on me?",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Really?! Best shore leave in galactic history! I'm never forgetting tonight!"
+          },
+          {
+            "text": "Your craftsmanship is awesome. Thank you, Liam.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Anytime! Whenever you look at it, know I've got your back."
+          },
+          {
+            "text": "That's sweet, kid. Keep up the wrench work.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "K-kid? Oh... yeah, sure. See you around."
+          }
+        ]
+      }
+    ],
+    "ending_summary": "Bright, earnest, and endlessly inventive—Liam O'Connor gave you his whole heart and a custom-tuned starship ready for every horizon."
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "kenji_takahashi",
+  "name": "Kenji Takahashi",
+  "nickname": null,
+  "bio": "Poised and serene at the controls of an armored Orion gunship, Kenji escorts medical convoys through contested space. He appreciates luxury cuisine, classical holo-art, and tranquil conversation.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png"
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "luxury_food"
+      ],
+      "liked": [
+        "holographics"
+      ],
+      "disliked": [
+        "pirate"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "biodome_picnic",
+        "holo_theater_night"
+      ],
+      "liked": [
+        "naval_gala",
+        "trade_lane_run"
+      ],
+      "disliked": [
+        "smuggler_den_drink"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 8,
+  "gender": "MAN",
+  "callsign": "ORION-09",
+  "faction": "Confed Militia",
+  "ship": "Orion Heavy Gunship",
+  "role": "Tactical Escort & Shield Specialist",
+  "appearance": "Dark swept hair, calm composed expression, warm dark eyes",
+  "fav_base": "agricultural",
+  "base_affection": 50,
+  "grid": {
+    "row": 2,
+    "col": 0
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "My Orion's shields are recharging after a quiet watch. Rarely do I meet a privateer who moves with such calm composure. Care to share a quiet moment?",
+        "choices": [
+          {
+            "text": "Sitting beside you is the most peaceful spot in the whole sector.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "You honor me. Truthfully, my pulse was far calmer in the asteroid belt than it is right now."
+          },
+          {
+            "text": "Your disciplined shield management saved that freighter convoy.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Thank you. Patience and balance always outlast reckless aggression."
+          },
+          {
+            "text": "An Orion gunship is way too slow for real action.",
+            "delta": -15,
+            "mood": "hostile",
+            "reply": "Speed without endurance is merely haste. Good day, pilot."
+          }
+        ]
+      },
+      {
+        "prompt": "In the chaos of deep space, stillness of mind is a pilot's greatest shield. Yet when you are near, I welcome the way you stir my spirit.",
+        "choices": [
+          {
+            "text": "Let me be your sanctuary whenever you step off the bridge.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "A sanctuary among the stars... I could imagine no sweeter destination."
+          },
+          {
+            "text": "You bring grace to a rough frontier, Kenji.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "And you bring warmth that melts the chill of the void."
+          },
+          {
+            "text": "Save the poetry for Oxford scholars.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "A warrior without poetry is merely a machine."
+          }
+        ]
+      },
+      {
+        "prompt": "Every jump point has a destination. Tonight, every heading brings me back to you. Will you share this next orbit with me?",
+        "choices": [
+          {
+            "text": "Set the course, Kenji. Wherever you fly, I am yours.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Course locked. Thank you for becoming my guiding star."
+          },
+          {
+            "text": "To many peaceful horizons side by side.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "And to the finest partner in the Gemini Sector."
+          },
+          {
+            "text": "Fly safe out there, Kenji.",
+            "delta": -5,
+            "mood": "steady",
+            "reply": "And you as well, my friend."
+          }
+        ]
+      }
+    ],
+    "ending_summary": "Serene strength and unspoken devotion united you and Kenji Takahashi—two steady souls navigating the Gemini Sector as one."
+  }
+}

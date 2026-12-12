@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "vance_sterling",
+  "name": "Cmdr. Vance Sterling",
+  "nickname": null,
+  "bio": "A decorated Confed veteran stationed out of Perry Naval Base. Silver-haired and steadfast, he patrols the border against Kilrathi raiders while yearning for refined music and genuine companionship.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png"
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "holographics"
+      ],
+      "liked": [
+        "luxury_food"
+      ],
+      "disliked": [
+        "liquor"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "naval_gala",
+        "holo_theater_night"
+      ],
+      "liked": [
+        "quiet_orbit_stargazing",
+        "trade_lane_run"
+      ],
+      "disliked": [
+        "smuggler_den_drink"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 2,
+  "gender": "MAN",
+  "callsign": "CONFED-03",
+  "faction": "Confed Militia",
+  "ship": "Broadsword Heavy Bomber",
+  "role": "Sector Patrol Commander",
+  "appearance": "Silver-grey swept hair, weathered features, steel-blue eyes",
+  "fav_base": "naval",
+  "base_affection": 45,
+  "grid": {
+    "row": 0,
+    "col": 2
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "At ease, privateer. My scanners show your transponder is clean—for now. What brings an independent captain to a Confed officer's table?",
+        "choices": [
+          {
+            "text": "Wanted to thank the commander keeping the Perry lanes safe from Kilrathi.",
+            "delta": 20,
+            "mood": "intrigued",
+            "reply": "A privateer with respect for order? Rare indeed. Have a seat—tell me what you've seen on the border."
+          },
+          {
+            "text": "A distinguished officer shouldn't spend shore leave staring at patrol logs.",
+            "delta": 15,
+            "mood": "pulse",
+            "reply": "At my rank, one rarely hears such direct charm. You've certainly earned my attention."
+          },
+          {
+            "text": "Confed patrols always slow down honest cargo runs.",
+            "delta": -15,
+            "mood": "hostile",
+            "reply": "Those inspections keep Retro terrorists from bombing your home port, captain."
+          }
+        ]
+      },
+      {
+        "prompt": "Thirty years in a Broadsword turret teaches you the price of peace. Sometimes I wonder if there's room left in my logbook for a personal life.",
+        "choices": [
+          {
+            "text": "The best chapters start when you step off the duty roster.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Wisely spoken. When I'm with you, the weight of command feels remarkably light."
+          },
+          {
+            "text": "Your dedication protects every merchant in the Gemini Sector.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Thank you. Knowing capable pilots stand with us makes the vigil worthwhile."
+          },
+          {
+            "text": "High command expects sacrifice, Commander.",
+            "delta": -10,
+            "mood": "hostile",
+            "reply": "I know the regulations better than you, privateer."
+          }
+        ]
+      },
+      {
+        "prompt": "Even a seasoned Confed officer recognizes a true ally when he meets one. When my patrol tour ends, will you share a quiet orbit with me?",
+        "choices": [
+          {
+            "text": "Say the coordinates, Vance. I'll be waiting at the airlock.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Coordinates locked. For the first time in years, I'm counting the hours until shore leave."
+          },
+          {
+            "text": "It's an honor to fly alongside you, Commander.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "The honor is entirely mine. Safe flights until we meet again."
+          },
+          {
+            "text": "Keep the space lanes clear, sir.",
+            "delta": -5,
+            "mood": "steady",
+            "reply": "Always. Dismissed, captain."
+          }
+        ]
+      }
+    ],
+    "ending_summary": "Duty met devotion. Commander Vance Sterling found his true harbor beyond the Confed patrol lines—right beside you."
+  }
+}
