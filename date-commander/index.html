@@ -693,6 +693,7 @@
      * The folder listing is the roster; there is no manifest or generated list.
      */
     const CHARACTERS_DIR = 'characters';
+    const NON_CHARACTER_DIRS = new Set(['venv', 'portraits', 'node_modules', '__pycache__']);
     let CHARACTERS = [];
 
     /**
@@ -870,7 +871,7 @@
 
     function parseFolderLinks(html) {
       const folders = new Set();
-      const linkPattern = /href="[^"]*?([A-Za-z0-9_-]+)\//g;
+      const linkPattern = /href="(?:[^"]*\/)?([A-Za-z0-9_-]+)\//g;
       let match;
       while ((match = linkPattern.exec(html))) {
         folders.add(match[1]);
@@ -887,8 +888,9 @@
       if (!listing.ok) {
         throw new Error(`HTTP ${listing.status} for ${CHARACTERS_DIR}/ (no directory listing)`);
       }
-      const folders = parseFolderLinks(await listing.text());
-      if (!folders.length) throw new Error(`No folders listed under ${CHARACTERS_DIR}/`);
+      const folders = parseFolderLinks(await listing.text())
+        .filter(folder => !NON_CHARACTER_DIRS.has(folder));
+      if (!folders.length) throw new Error(`No character folders listed under ${CHARACTERS_DIR}/`);
       return folders;
     }
 

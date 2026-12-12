@@ -17,6 +17,7 @@ date-commander/
 │       └── portraits/
 │           └── neutral.png         # 256x256 cell split from date-commander.jpeg
 ├── tools/
+│   ├── extract_expressions.py      # slices a 4x3 expression sheet into moods
 │   └── split_portraits.py          # re-crops the 4x4 sheet into portraits/
 └── date-commander.jpeg             # unsplit 4x4 contact sheet (working source, untracked)
 ```
@@ -52,10 +53,10 @@ faces. Each face was split into its own character folder:
 
 - `grid.row` = 0-3 top to bottom, `grid.col` = 0-3 left to right, recorded in
   each `character.json`.
-- Only `neutral` art exists, so every mood key is a placeholder pointing at
-  `portraits/neutral.png`: `steady`, `intrigued`, `pulse` and `hostile` in
-  addition to the required `neutral`.
-- To add real art, drop `portraits/<mood>.png` in the character folder and
+- Astrid Lindholm, Brock Callahan, Dante Thorne, Evelyn Voss and Mei-Ling Zhou
+  have extracted mood art (see below). The other folders still map every mood
+  to `portraits/neutral.png`.
+- To add art by hand, drop `portraits/<mood>.png` in the character folder and
   point that key at the new file, for example
   `"pulse": "portraits/pulse.png"`. Any key still pointing at neutral keeps
   using the placeholder.
@@ -65,6 +66,29 @@ Regenerate the split files from the sheet with:
 ```bash
 python3 tools/split_portraits.py
 ```
+
+## Expression sheets
+
+`tools/extract_expressions.py` slices a 4x3 expression sheet (the layout
+produced by `characters/generate_chars.py`) into the eleven mood portraits and
+points `character.json` at them:
+
+```bash
+python3 tools/extract_expressions.py characters/evelyn_voss
+python3 tools/extract_expressions.py characters/evelyn_voss --preview /tmp/evelyn_sheet.png
+```
+
+- Auto-detects the sheet inside the character folder (`--sheet` overrides it).
+- Finds each panel from its flat background colour, so label bars below the
+  panel (Astrid-style) and label plates inside it (Mei-Ling-style) are both
+  excluded.
+- Writes `portraits/<mood>.png` for `neutral`, `happy`, `blushing`, `sad`,
+  `annoyed`, `surprised`, `steady`, `intrigued`, `pulse`, `hostile` and `win`.
+- Rewrites the `portraits` map in `character.json` unless `--no-update-json`
+  is passed.
+- `--keep-neutral` preserves the existing roster portrait while adding the
+  other moods; `--output`, `--size` and `--dry-run` are also available.
+- Requires Pillow and numpy (`pip install pillow numpy`).
 
 ## Extension fields
 

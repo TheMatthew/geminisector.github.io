@@ -10,7 +10,13 @@
     "steady": "portraits/neutral.png",
     "intrigued": "portraits/neutral.png",
     "pulse": "portraits/neutral.png",
-    "hostile": "portraits/neutral.png"
+    "hostile": "portraits/neutral.png",
+    "happy": "portraits/neutral.png",
+    "blushing": "portraits/neutral.png",
+    "sad": "portraits/neutral.png",
+    "annoyed": "portraits/neutral.png",
+    "surprised": "portraits/neutral.png",
+    "win": "portraits/neutral.png"
   },
   "preferences": {
     "gifts": {
