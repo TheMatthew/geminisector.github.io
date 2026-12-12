@@ -146,6 +146,22 @@ def detect_panels(image: Image.Image) -> tuple[list[dict], int, int]:
     return boxes, median_w, median_h
 
 
+def label_edge_top(crop: Image.Image) -> int | None:
+    """Return the top row of a full-width label bar near the bottom, if any.
+
+    Sheets that draw the mood label inside the panel (Cassian, Mei-Ling) leave a
+    dark bar with a strong horizontal top edge. Portrait rows do not produce a
+    continuous edge across most of the width, so a majority-column test is a
+    reliable tell.
+    """
+    arr = np.asarray(crop.convert("RGB"), dtype=np.int16)
+    diff = np.abs(np.diff(arr, axis=0)).mean(axis=2)
+    fraction = (diff > 25).mean(axis=1)
+    height = arr.shape[0]
+    hits = [row + 1 for row, value in enumerate(fraction) if value > 0.5 and row + 1 > height * 0.6]
+    return min(hits) if hits else None
+
+
 def crop_boxes(image: Image.Image, boxes: list[dict], median_w: int, median_h: int) -> list[tuple[str, Image.Image]]:
     width, height = image.size
     side = int(min(median_w, median_h) * 0.97)
@@ -161,14 +177,35 @@ def crop_boxes(image: Image.Image, boxes: list[dict], median_w: int, median_h: i
         row = [box for i, box in enumerate(boxes) if i // 4 == index]
         row_tops[index] = int(statistics.median(box["y0"] for box in row))
 
-    crops: list[tuple[str, Image.Image]] = []
-    for index, box in enumerate(boxes):
-        centre_x = col_centres[index % 4]
-        top = row_tops[index // 4]
-        left = max(0, min(centre_x - side // 2, width - side))
-        upper = max(0, min(top, height - side))
-        crops.append((box["mood"], image.crop((left, upper, left + side, upper + side))))
-    return crops
+    def placements(current_side: int) -> list[tuple[str, int, int]]:
+        out = []
+        for index, box in enumerate(boxes):
+            centre_x = col_centres[index % 4]
+            top = row_tops[index // 4]
+            left = max(0, min(centre_x - current_side // 2, width - current_side))
+            upper = max(0, min(top, height - current_side))
+            out.append((box["mood"], left, upper))
+        return out
+
+    laid_out = placements(side)
+
+    # If the sheet draws its labels inside the panels, shrink every crop above
+    # the label bar so the strip is not baked into the portraits.
+    label_tops = []
+    for _, left, upper in laid_out:
+        top = label_edge_top(image.crop((left, upper, left + side, upper + side)))
+        if top:
+            label_tops.append(top)
+    if len(label_tops) >= max(3, len(boxes) // 2):
+        trimmed = int(statistics.median(label_tops)) - 4
+        if 64 < trimmed < side:
+            side = trimmed
+            laid_out = placements(side)
+
+    return [
+        (mood, image.crop((left, upper, left + side, upper + side)))
+        for mood, left, upper in laid_out
+    ]
 
 
 def save_portraits(crops: list[tuple[str, Image.Image]], output_dir: Path, size: int, keep_neutral: bool) -> list[str]:
