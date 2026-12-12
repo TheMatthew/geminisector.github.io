@@ -354,7 +354,7 @@
                 <h2 id="comicTitle">The Secret Password</h2>
             </div>
             <div class="comic-bar-right">
-                <span id="comicCounter">1 / 9</span>
+                <span id="comicCounter">1 / 10</span>
                 <a class="comic-full" id="comicFull" href="../images/comic/tnt_001.webp" target="_blank" rel="noopener">Full size ↗</a>
             </div>
         </div>
@@ -399,7 +399,8 @@
         { title: 'The Deadly Stalker' },
         { title: 'Flight of the Blood-Fang' },
         { title: 'An Epic Duel of Honor' },
-        { title: 'The Feline Menace & The Frontier Kid' }
+        { title: 'The Feline Menace & The Frontier Kid' },
+        { title: 'The Scrolling of Doom', src: 'tnt_010.png' }
     ];
 
     var BASE = '../images/comic/';
@@ -423,7 +424,8 @@
     }
 
     function pageSrc(n) {
-        return BASE + 'tnt_' + pad(n) + '.webp';
+        var ep = episode(n);
+        return BASE + (ep.src || 'tnt_' + pad(n) + '.webp');
     }
 
     function thumbSrc(n) {
