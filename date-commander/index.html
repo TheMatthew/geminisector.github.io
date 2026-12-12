@@ -929,6 +929,22 @@
     }
 
     /**
+     * Rapport tiers. Pilots are allowed to dislike you: low rapport persists
+     * between rendezvous and drops all the way to HOSTILE.
+     */
+    const RAPPORT_TIERS = [
+      { min: 75, key: 'wingmate', label: 'WINGMATE', text: 'text-[#38f274]' },
+      { min: 50, key: 'ally',     label: 'ALLY',     text: 'text-[#38d9f5]' },
+      { min: 25, key: 'cold',     label: 'COLD',     text: 'text-[#ffb000]' },
+      { min: 0,  key: 'hostile',  label: 'HOSTILE',  text: 'text-[#ff3b3b]' }
+    ];
+
+    function rapportTier(value) {
+      const v = Math.max(0, Math.min(100, Number(value) || 0));
+      return RAPPORT_TIERS.find(t => v >= t.min) || RAPPORT_TIERS[RAPPORT_TIERS.length - 1];
+    }
+
+    /**
      * Roster Rendering & Filtering
      */
     function setFilter(filterType) {
@@ -969,7 +985,13 @@
 
       filtered.forEach(char => {
         const rapport = gameState.rapport[char.id] ?? char.baseRapport;
+        const tier = rapportTier(rapport);
         const isBonded = !!gameState.bonded[char.id];
+        const statusChip = isBonded
+          ? `<span class="px-1.5 py-0.5 bg-[#38f274] text-black font-crt text-[10px] font-bold">&lt;3 WINGMATE</span>`
+          : tier.key === 'hostile'
+            ? `<span class="px-1.5 py-0.5 bg-[#ff3b3b]/15 border border-[#ff3b3b]/60 text-[#ff3b3b] font-crt text-[10px] font-bold">[!] HOSTILE</span>`
+            : '';
         const genderBadge = char.gender === 'WOMAN'
           ? 'text-[#ffb000] border-[#ffb000]/40 bg-[#ffb000]/10'
           : 'text-[#38d9f5] border-[#38d9f5]/40 bg-[#38d9f5]/10';
@@ -989,7 +1011,7 @@
               </span>
 
               <div class="absolute top-2 right-2 flex items-center gap-1">
-                ${isBonded ? `<span class="px-1.5 py-0.5 bg-[#38f274] text-black font-crt text-[10px] font-bold">&lt;3 WINGMATE</span>` : ''}
+                ${statusChip}
                 <span class="px-1.5 py-0.5 border font-crt text-[10px] font-bold ${genderBadge}">
                   ${char.gender === 'WOMAN' ? 'F' : 'M'}
                 </span>
@@ -1012,8 +1034,8 @@
 
           <div class="mt-3 pt-2.5 border-t border-[#24323f]">
             <div class="flex justify-between items-center text-[11px] font-crt mb-1">
-              <span class="text-slate-400">RAPPORT</span>
-              <span class="${isBonded ? 'text-[#38f274] font-bold' : 'text-[#ffb000]'}">${rapport}%</span>
+              <span class="text-slate-400">RAPPORT <span class="${tier.text}">${tier.label}</span></span>
+              <span class="${tier.text} font-bold">${rapport}%</span>
             </div>
             <div class="w-full h-1.5 bg-[#06080a] overflow-hidden">
               <div class="h-full bg-gradient-to-r from-[#ff3b3b] via-[#ffb000] to-[#38f274]" style="width: ${rapport}%"></div>
@@ -1049,7 +1071,10 @@
       document.getElementById('modal-cargo-prefs').textContent = `Loves: ${getCommodityName(char.loveCargo)} (+25) | Likes: ${getCommodityName(char.likeCargo)} (+12)`;
       document.getElementById('modal-cargo-hate').textContent = `Despises: ${getCommodityName(char.hateCargo)} (-10)`;
       document.getElementById('modal-fav-base').textContent = favBase.name.toUpperCase();
-      document.getElementById('modal-rapport').textContent = `${rapport}%`;
+      const rapportTierInfo = rapportTier(rapport);
+      const modalRapport = document.getElementById('modal-rapport');
+      modalRapport.textContent = `${rapport}% // ${rapportTierInfo.label}`;
+      modalRapport.className = `font-bold ${rapportTierInfo.text}`;
 
       const modal = document.getElementById('dossier-modal');
       modal.classList.remove('hidden');
@@ -1065,12 +1090,11 @@
 
     function openNavMapFromModal() {
       if (modalCharId === null) return;
+      if (!CHARACTERS.some(c => c.id === modalCharId)) return;
       activeCharId = modalCharId;
       currentStageIdx = 0;
-      const char = CHARACTERS.find(c => c.id === activeCharId);
-      if ((gameState.rapport[activeCharId] ?? 0) < char.baseRapport) {
-        gameState.rapport[activeCharId] = char.baseRapport;
-      }
+      // Rapport is never refunded here. A pilot who dislikes you still dislikes
+      // you at the next rendezvous; only a full nav-computer wipe resets it.
       closeDossierModal();
       openNavMapForStage(0);
     }
@@ -1161,12 +1185,9 @@
      * Visual Novel Rendezvous Engine
      */
     function replayCurrentCharacter() {
-      if (activeCharId !== null) {
-        const char = CHARACTERS.find(c => c.id === activeCharId);
-        gameState.rapport[activeCharId] = char.baseRapport;
-        saveState();
-        openNavMapForStage(0);
-      }
+      if (activeCharId === null) return;
+      // Re-fly the three stages from your current standing, no rapport refund.
+      openNavMapForStage(0);
     }
 
     function setMood(mood) {
@@ -1202,7 +1223,10 @@
       gameState.rapport[char.id] = val;
       saveState();
 
-      document.getElementById('date-affection-text').textContent = `${val}%`;
+      const tier = rapportTier(val);
+      const meter = document.getElementById('date-affection-text');
+      meter.textContent = `${val}% // ${tier.label}`;
+      meter.className = `font-bold ${tier.text}`;
       document.getElementById('date-affection-bar').style.width = `${val}%`;
 
       if (delta !== 0) {
@@ -1407,6 +1431,8 @@
       const char = CHARACTERS.find(c => c.id === activeCharId);
       const finalScore = gameState.rapport[char.id] ?? char.baseRapport;
 
+      const wasBonded = !!gameState.bonded[char.id];
+
       let title = 'TRUSTED CO-PILOT';
       let badge = '[+] SHORE LEAVE COMPLETE (+250 CR)';
       let bonusCreds = 250;
@@ -1425,22 +1451,43 @@
         bonusCreds = 250;
         summary = `You and ${char.name} parted ways on strong terms aboard your ${char.ship}. Jump to their favored port or transfer their favorite cargo next time to reach 75%+ and unlock their permanent Wingmate Bond.`;
         playSfx('positive');
-      } else {
+      } else if (finalScore >= 25) {
         title = 'AIRLOCKED // COLD VECTOR';
         badge = '[!] LOW RAPPORT (+100 CR CONSOLATION)';
         bonusCreds = 100;
         summary = `Your comm frequencies never quite aligned with ${char.name}. Check their faction dossier for favored ports and preferred trade commodities before charting your next rendezvous.`;
         playSfx('negative');
+      } else {
+        title = 'HOSTILE CONTACT // BLACKLISTED';
+        badge = '[!] RENDEZVOUS TERMINATED (NO BONUS)';
+        bonusCreds = 0;
+        summary = `${char.name} has written you off as hostile traffic. Bad rapport now carries between shore leaves — buy your way back with their favorite cargo, or stop hailing this frequency.`;
+        playSfx('negative');
+      }
+
+      // A bond cannot survive outright hostility.
+      if (wasBonded && finalScore < 50) {
+        delete gameState.bonded[char.id];
+        summary += ' Your Wingmate Bond has been revoked.';
       }
 
       gameState.creds += bonusCreds;
       saveState();
 
+      const endingTier = rapportTier(finalScore);
+      const endingBorder = finalScore >= 75 ? 'border-[#38f274]' : finalScore < 25 ? 'border-[#ff3b3b]' : 'border-[#ffb000]';
+      ['border-[#38f274]', 'border-[#ffb000]', 'border-[#ff3b3b]'].forEach(c => {
+        document.getElementById('ending-panel').classList.remove(c);
+        document.getElementById('ending-portrait').classList.remove(c);
+      });
+      document.getElementById('ending-panel').classList.add(endingBorder);
+      document.getElementById('ending-portrait').classList.add(endingBorder);
+
       applyPortraitToElement(document.getElementById('ending-portrait'), char);
       document.getElementById('ending-badge-tag').textContent = badge;
       document.getElementById('ending-title').textContent = title;
       document.getElementById('ending-char-title').textContent = `${char.name} // ${char.faction} (${char.ship})`;
-      document.getElementById('ending-final-score').textContent = `FINAL RAPPORT TELEMETRY: ${finalScore}% ${finalScore >= 75 ? '[WINGMATE STATUS ACHIEVED]' : '(75%+ REQUIRED FOR WINGMATE)'}`;
+      document.getElementById('ending-final-score').textContent = `FINAL RAPPORT TELEMETRY: ${finalScore}% [${endingTier.label}] ${finalScore >= 75 ? '[WINGMATE STATUS ACHIEVED]' : '(75%+ REQUIRED FOR WINGMATE)'}`;
       document.getElementById('ending-description').textContent = summary;
 
       switchView('ending');
