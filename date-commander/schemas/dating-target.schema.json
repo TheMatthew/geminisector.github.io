@@ -49,6 +49,28 @@
         }
       ]
     },
+    "credits": {
+      "type": "object",
+      "description": "Optional attribution for the character's assets, keyed by contribution type (e.g. 'portraits').",
+      "properties": {
+        "portraits": {
+          "type": "string",
+          "description": "Artist or generator credit for the portrait images."
+        },
+        "writing": {
+          "type": "string",
+          "description": "Credit for the character's written dialogue and biography."
+        },
+        "voice": {
+          "type": "string",
+          "description": "Credit for any voice work, if present."
+        }
+      },
+      "additionalProperties": { "type": "string" },
+      "examples": [
+        { "portraits": "DMJC" }
+      ]
+    },
     "preferences": {
       "type": "object",
       "required": ["gifts", "activities"],

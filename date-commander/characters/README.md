@@ -66,6 +66,8 @@ Regenerate the split files from the sheet with:
 python3 tools/split_portraits.py
 ```
 
+Portrait art is credited per record as `"credits": { "portraits": "DMJC" }`.
+
 ## Expression sheets
 
 `tools/extract_expressions.py` slices a 4x3 expression sheet (the layout
@@ -146,6 +148,10 @@ If no character folders can be found the roster shows a "CHARACTER DATABASE
 OFFLINE" notice instead of failing silently. Folders whose `character.json`
 is missing or whose `id` does not match the folder are skipped with a console
 warning.
+
+## Credits
+
+- Portrait art: **DMJC**
 
 ## Gameplay save state
 

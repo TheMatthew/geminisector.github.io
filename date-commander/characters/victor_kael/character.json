@@ -18,6 +18,9 @@
     "surprised": "portraits/neutral.png",
     "win": "portraits/neutral.png"
   },
+  "credits": {
+    "portraits": "DMJC"
+  },
   "preferences": {
     "gifts": {
       "loved": [
