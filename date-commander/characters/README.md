@@ -111,7 +111,8 @@ The schema leaves the root object open (`additionalProperties` is not
 | field | meaning |
 | --- | --- |
 | `legacy_id` | original numeric id, used to migrate older save games |
-| `callsign`, `faction`, `ship`, `role`, `gender`, `appearance` | dossier text |
+| `callsign`, `faction`, `ship`, `role`, `appearance` | dossier text |
+| `gender` | `MAN`, `WOMAN`, `NON_BINARY`, or `NOT_APPLICABLE` (for species such as certain aliens); drives the roster badges and gender filters |
 | `fav_base` | favoured port archetype (`refinery`, `mining`, `pleasure`, `agricultural`, `pirate`, `naval`) |
 | `base_affection` | starting rapport |
 | `grid` | source cell in the 4x4 sheet |

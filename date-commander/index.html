@@ -294,13 +294,19 @@
         <!-- Faction / Gender Filter Controls -->
         <div class="flex flex-wrap items-center gap-2 font-crt text-xs">
           <button onclick="setFilter('ALL')" id="filter-ALL" class="filter-btn px-3 py-2 border border-[#ffb000] bg-[#ffb000]/15 text-[#ffb000] font-bold transition">
-            ALL [16]
+            ALL [<span id="filter-count-ALL">0</span>]
           </button>
           <button onclick="setFilter('MAN')" id="filter-MAN" class="filter-btn px-3 py-2 border border-[#24323f] bg-[#0e1318] text-slate-400 hover:border-slate-500 transition">
-            MEN [10]
+            MEN [<span id="filter-count-MAN">0</span>]
           </button>
           <button onclick="setFilter('WOMAN')" id="filter-WOMAN" class="filter-btn px-3 py-2 border border-[#24323f] bg-[#0e1318] text-slate-400 hover:border-slate-500 transition">
-            WOMEN [6]
+            WOMEN [<span id="filter-count-WOMAN">0</span>]
+          </button>
+          <button onclick="setFilter('NON_BINARY')" id="filter-NON_BINARY" class="filter-btn px-3 py-2 border border-[#24323f] bg-[#0e1318] text-slate-400 hover:border-slate-500 transition">
+            NON-BINARY [<span id="filter-count-NON_BINARY">0</span>]
+          </button>
+          <button onclick="setFilter('NOT_APPLICABLE')" id="filter-NOT_APPLICABLE" title="Not applicable — for certain aliens" class="filter-btn px-3 py-2 border border-[#24323f] bg-[#0e1318] text-slate-400 hover:border-slate-500 transition">
+            N/A [<span id="filter-count-NOT_APPLICABLE">0</span>]
           </button>
           <button onclick="setFilter('BONDED')" id="filter-BONDED" class="filter-btn px-3 py-2 border border-[#24323f] bg-[#0e1318] text-[#38f274] hover:border-[#38f274]/60 transition">
             BONDED [&lt;3]
@@ -700,6 +706,44 @@
     const CHARACTERS_DIR = 'characters';
     const NON_CHARACTER_DIRS = new Set(['venv', 'portraits', 'node_modules', '__pycache__', 'tools']);
     let CHARACTERS = [];
+
+    /**
+     * Roster gender labels and filter values. NON_BINARY is the inclusive
+     * non-binary option; NOT_APPLICABLE covers species such as certain aliens
+     * whose gender cannot be expressed with human categories.
+     */
+    const GENDER_META = {
+      MAN: {
+        label: 'MAN',
+        badge: 'M',
+        badgeClass: 'text-[#38d9f5] border-[#38d9f5]/40 bg-[#38d9f5]/10'
+      },
+      WOMAN: {
+        label: 'WOMAN',
+        badge: 'F',
+        badgeClass: 'text-[#ffb000] border-[#ffb000]/40 bg-[#ffb000]/10'
+      },
+      NON_BINARY: {
+        label: 'NON-BINARY',
+        badge: 'NB',
+        badgeClass: 'text-[#d58bff] border-[#d58bff]/40 bg-[#d58bff]/10'
+      },
+      NOT_APPLICABLE: {
+        label: 'N/A',
+        badge: 'N/A',
+        badgeClass: 'text-slate-300 border-slate-500/40 bg-slate-500/10'
+      }
+    };
+    const GENDER_FILTERS = new Set(Object.keys(GENDER_META));
+
+    function genderMeta(gender) {
+      const key = typeof gender === 'string' ? gender.toUpperCase() : '';
+      return GENDER_META[key] || {
+        label: key || 'UNKNOWN',
+        badge: key ? key.charAt(0) : '?',
+        badgeClass: 'text-slate-300 border-slate-500/40 bg-slate-500/10'
+      };
+    }
 
     /**
      * Persistent Game State
@@ -1127,13 +1171,27 @@
       renderRoster();
     }
 
+    function updateFilterCounts() {
+      const counts = {
+        ALL: CHARACTERS.length,
+        MAN: CHARACTERS.filter(c => c.gender === 'MAN').length,
+        WOMAN: CHARACTERS.filter(c => c.gender === 'WOMAN').length,
+        NON_BINARY: CHARACTERS.filter(c => c.gender === 'NON_BINARY').length,
+        NOT_APPLICABLE: CHARACTERS.filter(c => c.gender === 'NOT_APPLICABLE').length
+      };
+      Object.entries(counts).forEach(([key, count]) => {
+        const el = document.getElementById(`filter-count-${key}`);
+        if (el) el.textContent = count;
+      });
+    }
+
     function renderRoster() {
       const grid = document.getElementById('roster-grid');
       grid.innerHTML = '';
+      updateFilterCounts();
 
       const filtered = CHARACTERS.filter(c => {
-        if (gameState.filter === 'MAN') return c.gender === 'MAN';
-        if (gameState.filter === 'WOMAN') return c.gender === 'WOMAN';
+        if (GENDER_FILTERS.has(gameState.filter)) return c.gender === gameState.filter;
         if (gameState.filter === 'BONDED') return !!gameState.bonded[c.id];
         return true;
       });
@@ -1157,9 +1215,7 @@
           : tier.key === 'hostile'
             ? `<span class="px-1.5 py-0.5 bg-[#ff3b3b]/15 border border-[#ff3b3b]/60 text-[#ff3b3b] font-crt text-[10px] font-bold">[!] HOSTILE</span>`
             : '';
-        const genderBadge = char.gender === 'WOMAN'
-          ? 'text-[#ffb000] border-[#ffb000]/40 bg-[#ffb000]/10'
-          : 'text-[#38d9f5] border-[#38d9f5]/40 bg-[#38d9f5]/10';
+        const gender = genderMeta(char.gender);
         const intel = discoveredCount(char.id);
         const port = factValue(char, 'fav_base');
         const dossierState = intel === 0 ? 'NO DOSSIER DATA' : intel === ALL_FACTS.length ? 'FULL DOSSIER' : 'PARTIAL DOSSIER';
@@ -1179,8 +1235,8 @@
 
               <div class="absolute top-2 right-2 flex items-center gap-1">
                 ${statusChip}
-                <span class="px-1.5 py-0.5 border font-crt text-[10px] font-bold ${genderBadge}">
-                  ${char.gender === 'WOMAN' ? 'F' : 'M'}
+                <span class="px-1.5 py-0.5 border font-crt text-[10px] font-bold ${gender.badgeClass}" title="${gender.label}">
+                  ${gender.badge}
                 </span>
               </div>
             </div>
@@ -1232,7 +1288,7 @@
       applyPortraitToElement(document.getElementById('modal-portrait'), char);
 
       document.getElementById('modal-grid-pos').textContent = `NODE [${char.row},${char.col}] // ${factValue(char, 'callsign')}`;
-      document.getElementById('modal-gender-tag').textContent = `PILOT // ${char.gender}`;
+      document.getElementById('modal-gender-tag').textContent = `PILOT // ${genderMeta(char.gender).label}`;
       document.getElementById('modal-faction').textContent = factValue(char, 'faction').toUpperCase();
       document.getElementById('modal-ship').textContent = factValue(char, 'ship').toUpperCase();
       document.getElementById('modal-name').textContent = knownName(char);
@@ -1456,7 +1512,7 @@
     function updateDateHeader(char) {
       const c = char || getActiveChar();
       if (!c) return;
-      document.getElementById('date-char-callsign').textContent = `${factValue(c, 'callsign')} // ${c.gender}`;
+      document.getElementById('date-char-callsign').textContent = `${factValue(c, 'callsign')} // ${genderMeta(c.gender).label}`;
       document.getElementById('date-char-name').textContent = knownName(c);
       document.getElementById('date-char-role').textContent = `${factValue(c, 'faction').toUpperCase()} // ${factValue(c, 'ship').toUpperCase()}`;
     }

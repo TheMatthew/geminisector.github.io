@@ -133,7 +133,8 @@ The game also relies on these extension fields:
 | field | notes |
 | --- | --- |
 | `legacy_id` | numeric roster sort key and old-save migration key |
-| `gender`, `callsign`, `faction`, `ship`, `role`, `appearance` | dossier text |
+| `callsign`, `faction`, `ship`, `role`, `appearance` | dossier text |
+| `gender` | `MAN`, `WOMAN`, `NON_BINARY`, or `NOT_APPLICABLE` (for species such as certain aliens) |
 | `fav_base` | `refinery`, `mining`, `pleasure`, `agricultural`, `pirate`, or `naval` |
 | `base_affection` | starting rapport |
 | `grid` | source cell, `{ "row": 0-3, "col": 0-3 }` |

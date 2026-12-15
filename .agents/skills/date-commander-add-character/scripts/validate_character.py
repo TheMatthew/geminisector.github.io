@@ -21,6 +21,7 @@ MOODS = [
     "neutral", "happy", "blushing", "sad", "annoyed", "surprised",
     "steady", "intrigued", "pulse", "hostile", "win",
 ]
+GENDERS = ["MAN", "WOMAN", "NON_BINARY", "NOT_APPLICABLE"]
 SLUG_RE = re.compile(r"^[a-z0-9_]+$")
 SCRIPT = Path(__file__).resolve()
 REPO_ROOT = SCRIPT.parents[4]
@@ -85,6 +86,8 @@ def main(argv: list[str]) -> int:
         warnings.append(f"folder slug {slug!r} is not lowercase letters/digits/underscore")
     if not isinstance(data.get("name"), str) or not data["name"].strip():
         errors.append("name must be a non-empty string")
+    if data.get("gender") not in GENDERS:
+        warnings.append(f"gender {data.get('gender')!r} is not one of {GENDERS}")
     if data.get("default_mood") not in MOODS:
         errors.append(f"default_mood {data.get('default_mood')!r} is not one of {MOODS}")
 

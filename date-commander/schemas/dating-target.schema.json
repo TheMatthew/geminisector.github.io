@@ -23,6 +23,11 @@
       "type": ["string", "null"],
       "description": "Optional pet name or title unlocked at higher affection."
     },
+    "gender": {
+      "type": "string",
+      "enum": ["MAN", "WOMAN", "NON_BINARY", "NOT_APPLICABLE"],
+      "description": "Dossier gender. Use NOT_APPLICABLE for species such as certain aliens whose gender cannot be expressed with human categories."
+    },
     "bio": {
       "type": "string",
       "description": "Short profile summary for a character codex or relationship log."
