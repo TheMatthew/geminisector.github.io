@@ -19,4 +19,5 @@ window.DATE_COMMANDER_CHARACTER_ROSTER = [
   "brock_callahan",
   "evelyn_voss",
   "dante_thorne",
+  "vera_vega",
 ];

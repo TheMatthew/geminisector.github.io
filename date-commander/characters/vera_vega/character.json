@@ -1,9 +1,9 @@
 {
   "$schema": "../../schemas/dating-target.schema.json",
-  "id": "vera",
+  "id": "vera_vega",
   "name": "Vera Vega",
-  "nickname": "kingmakeress",
-  "bio": "A trans woman and hard-bitten privateer hailing from the Enigma sector, Vera has made a career out of taking dangerous contracts, flying by her own rules, and leaving overconfident pilots eating their words. She is a formidable warrior with a wickedly snarky sense of humour, a taste for the finer things, and a particular fondness for Gemini's pleasure planets. She insists that surviving the frontier is no excuse for living like a monk. Nonetheless, every morning she says a quiet namaste to gravity for holding the universe together.",
+  "nickname": "Vex",
+  "bio": "A trans woman and hard-bitten privateer, Vera has made a career out of taking dangerous contracts, flying by her own rules, and leaving overconfident pilots eating their words. She is a formidable warrior with a wickedly snarky sense of humour, a taste for the finer things, and a particular fondness for Gemini's pleasure planets. She insists that surviving the frontier is no excuse for living like a monk.",
   "default_mood": "neutral",
   "portraits": {
     "neutral": "portraits/neutral.png",
@@ -36,9 +36,7 @@
   "preferences": {
     "gifts": {
       "loved": [
-        "furs",
-	"gems",
-	"wood"
+        "furs"
       ],
       "liked": [
         "luxury_food"
@@ -50,12 +48,11 @@
     "activities": {
       "loved": [
         "pleasure_planet_getaway",
-        "holo_theater_night",
-	"new_constantinople_shopping"
+        "holo_theater_night"
       ],
       "liked": [
         "ships_hold_tour",
-        "perry_naval_gala"
+        "naval_gala"
       ],
       "disliked": [
         "asteroid_salvage_dig"
@@ -70,15 +67,15 @@
     "unlocked_events": [],
     "flags": {}
   },
-  "legacy_id": 10,
-  "gender": "MtF",
-  "callsign": "KINGMAKERESS",
+  "legacy_id": 16,
+  "gender": "WOMAN",
+  "callsign": "VEX",
   "faction": "Independent Privateer",
-  "ship": "Modified Centurion-class fighter",
+  "ship": "Modified Crossbow-class fighter",
   "role": "Privateer Ace & Contract Fighter",
   "appearance": "A confident, athletic woman with a fighter pilot's bearing, a sharp grin, and a wardrobe that alternates between practical flight gear and unapologetically glamorous port attire.",
   "fav_base": "pleasure",
-  "base_affection": 40,
+  "base_affection": 50,
   "grid": {
     "row": 2,
     "col": 2

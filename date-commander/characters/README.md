@@ -1,6 +1,6 @@
 # Date Commander — Character Roster
 
-Sixteen dating targets for the Gemini Sector romance sim, one folder each.
+Seventeen dating targets for the Gemini Sector romance sim, one folder each.
 Data follows the **DatingTarget** JSON Schema at
 [`../schemas/dating-target.schema.json`](../schemas/dating-target.schema.json).
 
@@ -48,6 +48,7 @@ for hosts that cannot list folders.
 | 14 | `brock_callahan` | Brock Callahan | [3,1] |
 | 15 | `evelyn_voss` | Evelyn Voss | [3,2] |
 | 16 | `dante_thorne` | Dante Thorne | [3,3] |
+| 17 | `vera_vega` | Vera Vega | [2,2] |
 
 ## Portrait art
 
@@ -56,7 +57,7 @@ faces. Each face was split into its own character folder:
 
 - `grid.row` = 0-3 top to bottom, `grid.col` = 0-3 left to right, recorded in
   each `character.json`.
-- Thirteen folders currently have extracted mood art. Talia Vance, Vance
+- Fourteen folders currently have extracted mood art. Talia Vance, Vance
   Sterling and Victor Kael still map every mood to `portraits/neutral.png`.
 - To add art by hand, drop `portraits/<mood>.png` in the character folder and
   point that key at the new file, for example
