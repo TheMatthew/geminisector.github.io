@@ -17,11 +17,11 @@ import re
 import sys
 from pathlib import Path
 
-MOODS = [
+MOODS: list[str] = [
     "neutral", "happy", "blushing", "sad", "annoyed", "surprised",
     "steady", "intrigued", "pulse", "hostile", "win",
 ]
-GENDERS = ["MAN", "WOMAN", "NON_BINARY", "NOT_APPLICABLE"]
+GENDERS: list[str] = ["MAN", "WOMAN", "TRANS", "NON_BINARY", "NOT_APPLICABLE"]
 SLUG_RE = re.compile(r"^[a-z0-9_]+$")
 SCRIPT = Path(__file__).resolve()
 REPO_ROOT = SCRIPT.parents[4]
