@@ -25,7 +25,7 @@
     },
     "gender": {
       "type": "string",
-      "enum": ["MAN", "WOMAN", "NON_BINARY", "NOT_APPLICABLE"],
+      "enum": ["MAN", "WOMAN", "MtF", "FtM", "NON_BINARY", "NOT_APPLICABLE"],
       "description": "Dossier gender. Use NOT_APPLICABLE for species such as certain aliens whose gender cannot be expressed with human categories."
     },
     "bio": {
