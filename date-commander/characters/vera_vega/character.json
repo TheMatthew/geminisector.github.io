@@ -1,0 +1,160 @@
+{
+  "$schema": "../../schemas/dating-target.schema.json",
+  "id": "vera",
+  "name": "Vera Vega",
+  "nickname": "kingmakeress",
+  "bio": "A trans woman and hard-bitten privateer hailing from the Enigma sector, Vera has made a career out of taking dangerous contracts, flying by her own rules, and leaving overconfident pilots eating their words. She is a formidable warrior with a wickedly snarky sense of humour, a taste for the finer things, and a particular fondness for Gemini's pleasure planets. She insists that surviving the frontier is no excuse for living like a monk. Nonetheless, every morning she says a quiet namaste to gravity for holding the universe together.",
+  "default_mood": "neutral",
+  "portraits": {
+    "neutral": "portraits/neutral.png",
+    "steady": "portraits/steady.png",
+    "intrigued": "portraits/intrigued.png",
+    "pulse": "portraits/pulse.png",
+    "hostile": "portraits/hostile.png",
+    "happy": "portraits/happy.png",
+    "blushing": "portraits/blushing.png",
+    "sad": "portraits/sad.png",
+    "annoyed": "portraits/annoyed.png",
+    "surprised": "portraits/surprised.png",
+    "win": "portraits/win.png"
+  },
+  "credits": {
+    "portraits": {
+      "neutral": "TBD",
+      "steady": "TBD",
+      "intrigued": "TBD",
+      "pulse": "TBD",
+      "hostile": "TBD",
+      "happy": "TBD",
+      "blushing": "TBD",
+      "sad": "TBD",
+      "annoyed": "TBD",
+      "surprised": "TBD",
+      "win": "TBD"
+    }
+  },
+  "preferences": {
+    "gifts": {
+      "loved": [
+        "furs",
+	"gems",
+	"wood"
+      ],
+      "liked": [
+        "luxury_food"
+      ],
+      "disliked": [
+        "generic_food"
+      ]
+    },
+    "activities": {
+      "loved": [
+        "pleasure_planet_getaway",
+        "holo_theater_night",
+	"new_constantinople_shopping"
+      ],
+      "liked": [
+        "ships_hold_tour",
+        "perry_naval_gala"
+      ],
+      "disliked": [
+        "asteroid_salvage_dig"
+      ]
+    }
+  },
+  "state": {
+    "met": false,
+    "affection": 0,
+    "trust": 0,
+    "current_mood": "neutral",
+    "unlocked_events": [],
+    "flags": {}
+  },
+  "legacy_id": 10,
+  "gender": "MtF",
+  "callsign": "KINGMAKERESS",
+  "faction": "Independent Privateer",
+  "ship": "Modified Centurion-class fighter",
+  "role": "Privateer Ace & Contract Fighter",
+  "appearance": "A confident, athletic woman with a fighter pilot's bearing, a sharp grin, and a wardrobe that alternates between practical flight gear and unapologetically glamorous port attire.",
+  "fav_base": "pleasure",
+  "base_affection": 40,
+  "grid": {
+    "row": 2,
+    "col": 2
+  },
+  "dialogue": {
+    "stages": [
+      {
+        "prompt": "Well, look what the patrol dragged in. You here to hire the best pilot in this sector, buy me a drink, or make a spectacular fool of yourself? I'm flexible.",
+        "choices": [
+          {
+            "text": "I was hoping to meet the woman who makes the other pilots nervous.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Careful. Compliments like that might convince me you're worth keeping around. Might."
+          },
+          {
+            "text": "I hear you're good at getting people out of trouble.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Getting into trouble is easy. Getting paid to get out of it? That's a profession."
+          },
+          {
+            "text": "Privateers are just pirates with paperwork.",
+            "delta": -15,
+            "mood": "hostile",
+            "reply": "And military pilots are just expensive targets with impressive stationery. Shall we keep trading insults?"
+          }
+        ]
+      },
+      {
+        "prompt": "A contract's a contract, but I don't fly with just anyone. I need someone who can keep their head when the guns start flashing—and who knows when the shooting's over.",
+        "choices": [
+          {
+            "text": "I trust a pilot who knows when not to pull the trigger.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Oh, that's dangerously attractive. Competence and restraint. Are you trying to ruin my reputation?"
+          },
+          {
+            "text": "Your record speaks for itself. I'd be glad to have you on my wing.",
+            "delta": 14,
+            "mood": "intrigued",
+            "reply": "Flattery from someone who can actually read a combat report. How refreshing."
+          },
+          {
+            "text": "I can handle the fighting. Just stay out of my way.",
+            "delta": -10,
+            "mood": "annoyed",
+            "reply": "Sweetheart, I was staying out of your way before you arrived. Try not to make me regret changing that."
+          }
+        ]
+      },
+      {
+        "prompt": "I've got a ship that needs refuelling, a fat contract in the ledger, and absolutely no intention of spending shore leave in some miserable barracks. There's a pleasure planet calling my name. Care to come along?",
+        "choices": [
+          {
+            "text": "With you? I'd follow that invitation to the edge of Gemini.",
+            "delta": 20,
+            "mood": "pulse",
+            "reply": "Now that's an answer. Book us somewhere with excellent food, a private beach, and absolutely no military briefings."
+          },
+          {
+            "text": "A little luxury sounds like a well-earned change of pace.",
+            "delta": 14,
+            "mood": "happy",
+            "reply": "Look at you, learning. I'll have you enjoying yourself yet."
+          },
+          {
+            "text": "I'd rather spend the time maintaining my fighter.",
+            "delta": -5,
+            "mood": "steady",
+            "reply": "Tragic. I'll send a postcard from somewhere with actual sunlight."
+          }
+        ]
+      }
+    ],
+    "ending_summary": "Between close calls, sharp banter, and indulgent escapes to Gemini's pleasure worlds, you earned a place in Vera's wing—and perhaps something beyond the next contract."
+  }
+}
