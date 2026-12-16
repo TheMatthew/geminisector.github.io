@@ -2,8 +2,8 @@
   "$schema": "../../schemas/dating-target.schema.json",
   "id": "vera_vega",
   "name": "Vera Vega",
-  "nickname": "Vex",
-  "bio": "A trans woman and hard-bitten privateer, Vera has made a career out of taking dangerous contracts, flying by her own rules, and leaving overconfident pilots eating their words. She is a formidable warrior with a wickedly snarky sense of humour, a taste for the finer things, and a particular fondness for Gemini's pleasure planets. She insists that surviving the frontier is no excuse for living like a monk.",
+  "nickname": "kingmakeress",
+  "bio": "A trans woman and hard-bitten privateer hailing from the Enigma sector, Vera has made a career out of taking dangerous contracts, flying by her own rules, and leaving overconfident pilots eating their words. She is a formidable warrior with a wickedly snarky sense of humour, a taste for the finer things, and a particular fondness for Gemini's pleasure planets. She insists that surviving the frontier is no excuse for living like a monk. Nonetheless, every morning she says a quiet namaste to gravity for holding the universe together.",
   "default_mood": "neutral",
   "portraits": {
     "neutral": "portraits/neutral.png",
@@ -68,14 +68,14 @@
     "flags": {}
   },
   "legacy_id": 16,
-  "gender": "WOMAN",
-  "callsign": "VEX",
+  "gender": "MtF",
+  "callsign": "KINGMAKERESS",
   "faction": "Independent Privateer",
-  "ship": "Modified Crossbow-class fighter",
+  "ship": "Modified Centurion-class fighter",
   "role": "Privateer Ace & Contract Fighter",
   "appearance": "A confident, athletic woman with a fighter pilot's bearing, a sharp grin, and a wardrobe that alternates between practical flight gear and unapologetically glamorous port attire.",
   "fav_base": "pleasure",
-  "base_affection": 50,
+  "base_affection": 40,
   "grid": null,
   "dialogue": {
     "stages": [
