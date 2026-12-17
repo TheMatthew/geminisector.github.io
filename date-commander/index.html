@@ -253,7 +253,7 @@
         <div class="px-2.5 py-1.5 bg-[#0e1318] border border-[#38f274]/40 flex items-center gap-1.5" title="Unlocked Wingmates">
           <span class="text-[#38f274] font-bold">&lt;3</span>
           <span class="text-slate-400 hidden sm:inline">WINGMATES:</span>
-          <span id="hud-bonded-count" class="text-[#38f274] font-bold">0/16</span>
+          <span id="hud-bonded-count" class="text-[#38f274] font-bold">0/17</span>
         </div>
 
         <button id="btn-audio-toggle" onclick="toggleAudio()" class="px-2.5 py-1.5 bg-[#0e1318] border border-[#24323f] hover:border-[#38d9f5] text-[#38d9f5] transition flex items-center gap-1.5" title="Toggle Retro Synth Audio">
@@ -906,7 +906,7 @@
     function updateTopTelemetry() {
       document.getElementById('hud-creds').textContent = gameState.creds;
       const bondedCount = Object.values(gameState.bonded).filter(Boolean).length;
-      document.getElementById('hud-bonded-count').textContent = `${bondedCount}/16`;
+      document.getElementById('hud-bonded-count').textContent = `${bondedCount}/${CHARACTERS.length}`;
       document.getElementById('audio-label').textContent = gameState.soundOn ? '[COM: ON]' : '[COM: OFF]';
     }
 
@@ -916,6 +916,11 @@
     function portraitPath(charObj, mood) {
       const portraits = charObj.portraits || {};
       return portraits[mood] || portraits.neutral || '';
+    }
+
+    function gridLabel(charObj) {
+      if (!charObj || charObj.row === null || charObj.row === undefined || charObj.col === null || charObj.col === undefined) return '—';
+      return `${charObj.row},${charObj.col}`;
     }
 
     function parseFolderLinks(html) {
@@ -984,8 +989,8 @@
       return {
         id: data.id,
         legacy_id: data.legacy_id ?? null,
-        row: grid.row ?? 0,
-        col: grid.col ?? 0,
+        row: grid.row ?? null,
+        col: grid.col ?? null,
         gender: data.gender || 'MAN',
         name: data.name,
         nickname: data.nickname || null,
@@ -1230,7 +1235,7 @@
               <div id="roster-portrait-${char.id}" class="sprite-portrait w-full border border-[#24323f]"></div>
               
               <span class="absolute top-2 left-2 px-1.5 py-0.5 bg-black/85 border border-[#24323f] font-crt text-[10px] text-slate-300">
-                [${char.row},${char.col}]
+                [${gridLabel(char)}]
               </span>
 
               <div class="absolute top-2 right-2 flex items-center gap-1">
@@ -1287,7 +1292,7 @@
       const rapport = gameState.rapport[char.id] ?? char.baseRapport;
       applyPortraitToElement(document.getElementById('modal-portrait'), char);
 
-      document.getElementById('modal-grid-pos').textContent = `NODE [${char.row},${char.col}] // ${factValue(char, 'callsign')}`;
+      document.getElementById('modal-grid-pos').textContent = `NODE [${gridLabel(char)}] // ${factValue(char, 'callsign')}`;
       document.getElementById('modal-gender-tag').textContent = `PILOT // ${genderMeta(char.gender).label}`;
       document.getElementById('modal-faction').textContent = factValue(char, 'faction').toUpperCase();
       document.getElementById('modal-ship').textContent = factValue(char, 'ship').toUpperCase();
@@ -1622,7 +1627,7 @@
 
       updateDateHeader(char);
       document.getElementById('date-base-sector').textContent = base.examples.split('//')[0].trim().toUpperCase();
-      document.getElementById('date-grid-coord').textContent = `NODE [${char.row},${char.col}]`;
+      document.getElementById('date-grid-coord').textContent = `NODE [${gridLabel(char)}]`;
       document.getElementById('date-location-badge').textContent = `PORT: ${base.name.toUpperCase()}`;
 
       const favKnown = isDiscovered(char.id, 'fav_base');

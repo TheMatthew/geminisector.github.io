@@ -48,7 +48,7 @@ for hosts that cannot list folders.
 | 14 | `brock_callahan` | Brock Callahan | [3,1] |
 | 15 | `evelyn_voss` | Evelyn Voss | [3,2] |
 | 16 | `dante_thorne` | Dante Thorne | [3,3] |
-| 17 | `vera_vega` | Vera Vega | [2,2] |
+| 17 | `vera_vega` | Vera Vega | — (own expression sheet) |
 
 ## Portrait art
 
@@ -56,7 +56,9 @@ The source sheet is a single 1024x1024 image holding a 4x4 grid of 256x256
 faces. Each face was split into its own character folder:
 
 - `grid.row` = 0-3 top to bottom, `grid.col` = 0-3 left to right, recorded in
-  each `character.json`.
+  each `character.json` whose art comes from the contact sheet. Vera Vega has
+  no cell there (`grid: null`); her art comes from her own 4x3 expression sheet
+  (`vera.webp`).
 - Fourteen folders currently have extracted mood art. Talia Vance, Vance
   Sterling and Victor Kael still map every mood to `portraits/neutral.png`.
 - To add art by hand, drop `portraits/<mood>.png` in the character folder and

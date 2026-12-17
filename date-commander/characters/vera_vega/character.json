@@ -20,17 +20,17 @@
   },
   "credits": {
     "portraits": {
-      "neutral": "TBD",
-      "steady": "TBD",
-      "intrigued": "TBD",
-      "pulse": "TBD",
-      "hostile": "TBD",
-      "happy": "TBD",
-      "blushing": "TBD",
-      "sad": "TBD",
-      "annoyed": "TBD",
-      "surprised": "TBD",
-      "win": "TBD"
+      "neutral": "DMJC",
+      "steady": "DMJC",
+      "intrigued": "DMJC",
+      "pulse": "DMJC",
+      "hostile": "DMJC",
+      "happy": "DMJC",
+      "blushing": "DMJC",
+      "sad": "DMJC",
+      "annoyed": "DMJC",
+      "surprised": "DMJC",
+      "win": "DMJC"
     }
   },
   "preferences": {
@@ -76,10 +76,7 @@
   "appearance": "A confident, athletic woman with a fighter pilot's bearing, a sharp grin, and a wardrobe that alternates between practical flight gear and unapologetically glamorous port attire.",
   "fav_base": "pleasure",
   "base_affection": 50,
-  "grid": {
-    "row": 2,
-    "col": 2
-  },
+  "grid": null,
   "dialogue": {
     "stages": [
       {
