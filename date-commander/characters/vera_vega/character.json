@@ -75,7 +75,7 @@
   "role": "Privateer Ace & Contract Fighter",
   "appearance": "A confident, athletic woman with a fighter pilot's bearing, a sharp grin, and a wardrobe that alternates between practical flight gear and unapologetically glamorous port attire.",
   "fav_base": "pleasure",
-  "base_affection": 40,
+  "base_affection": 50,
   "grid": null,
   "dialogue": {
     "stages": [
