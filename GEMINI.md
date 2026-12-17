@@ -59,6 +59,7 @@ When asked to update or add commands:
   python3 scripts/add_comic.py --title "Episode Title" --image images/comic/tnt_012.png
   ```
 - The "Add comic issue" GitHub Actions workflow (`.github/workflows/add-comic.yml`) runs the same script via `workflow_dispatch`. Commit the source image to `images/comic/` first, then dispatch with the title (and optionally the image path/number). It commits the generated thumbnail, canonical WebP and page update.
+- For multiple issues, use one branch per issue, branching from an up-to-date `main` and merging before starting the next one. Issue numbers come from position in `EPISODES`, so branches started from the same old `main` will all try to add the same next issue.
 
 ### Working with the Mission Generator
 - If modifying mission logic, ensure consistency between `generator.js` (web) and `gemini-mission-mcp-server.js` (MCP).
