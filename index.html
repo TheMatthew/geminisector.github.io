@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+  Gemini Sector Hub — landing page.
+  Cards below link to the site's tools; the shared header/footer come from
+  header.js and footer.js. Seelig's Scrap Run is in game.js.
+  To add a card, copy one <a class="card"> block in <main>.
+-->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -18,6 +24,7 @@
             <p style="text-align:center; margin-top:10px; color:var(--text-secondary, #b0b0b0); font-size:0.95em;">The combat bot can work in multiple discords — want to have it join yours? <a href="https://discord.gg/YG7JhAN" style="color:#7289da;">Contact us on Discord</a></p>
         </header>
 
+        <!-- Primary navigation cards -->
         <main class="card-grid">
             <a href="http://geminisector.wikidot.com" class="card" onmouseover="changeImage('img1', 'images/game_site_over.png')" onmouseout="changeImage('img1', 'images/game_site.png')">
                 <img id="img1" src="images/game_site.png" alt="Game Site">
@@ -105,6 +112,7 @@
             </a>
         </main>
         
+        <!-- Upcoming events calendar -->
         <div class="calendar-section">
             <h2>Upcoming Events</h2>
             <div class="calendar-container">
@@ -112,6 +120,7 @@
             </div>
         </div>
 
+        <!-- Seelig's Scrap Run (game.js) -->
         <section class="game-section" aria-labelledby="gameTitle">
             <div class="game-shell">
                 <div class="game-hud">

@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+  Thrak & Timmy — Sunday comics archive.
+  Each issue is one EPISODES entry in the script at the bottom. Art is
+  ../images/comic/tnt_NNN.webp with thumbnails in thumbs/. Use
+  scripts/add_comic.py (or the add-comic workflow) to add an issue.
+-->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -390,6 +396,8 @@
 (function () {
     'use strict';
 
+    // Order defines issue numbers. `src` is only needed when the art file
+    // does not follow the default tnt_NNN.webp pattern (issue 10 is a PNG).
     var EPISODES = [
         { title: 'The Secret Password' },
         { title: 'The Tiny Terror' },

@@ -3,6 +3,7 @@
 (function() {
     'use strict';
     
+    // Folder name -> page title. Add an entry when a new section gets a page.
     const pageMapping = {
         'character': 'Character Generator',
         'mission': 'Mission Generator',
@@ -55,7 +56,7 @@
             <h1>${h1Text.toUpperCase()}</h1>
         `;
 
-        // Add description if it's minerals page (to match original look)
+        // Optional page taglines. Add a new block here when a section needs one.
         if (folderName === 'minerals') {
             header.innerHTML += `<p>Market-grade mineral registry. Prices fluctuate ±30% from base value.<br>
             All readings pulled from deep-field spectrograph scans.</p>`;

@@ -1,3 +1,9 @@
+/*
+ * Mission Generator — builds the mission JSON from the form in index.html.
+ * Faction/ship lists and environment choices are fetched from factions.json
+ * and environments.json at startup. Add a form field here (and in index.html)
+ * when the mission schema gains one.
+ */
 let navPointCount = -1;
 let encounterCount = [];
 let rewardCount = 0;

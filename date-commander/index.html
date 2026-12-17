@@ -1,4 +1,14 @@
 <!DOCTYPE html>
+<!--
+  Date Commander (Gemini Sector Rendezvous) — single-page romance sim.
+  Flow: roster -> nav map -> rendezvous -> debrief. State lives in the inline
+  script below and is saved to localStorage.
+
+  To change content:
+    • Pilots: characters/<slug>/character.json (see characters/README.md)
+    • Gifts, ports, tiers and dialogue: the constants in the inline script
+  Shared header/footer come from ../header.js and ../footer.js.
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -634,9 +644,8 @@
   <!-- Auto-generated folder roster for static hosts (refreshed by tools/build_roster.py) -->
   <script src="characters/characters.js"></script>
   <script>
-    /**
-     * 8 Authentic Wing Commander: Privateer Trade Commodities
-     */
+    // Gift catalogue. `id` values must match preferences.gifts in character.json.
+    // Cards cost 10 energy in addition to the listed credit price.
     const COMMODITIES = [
       { id: 'grain', name: 'Grain', cost: 150, desc: 'Bulk agricultural harvest from Speke & Eden' },
       { id: 'generic_food', name: 'Generic Food', cost: 200, desc: 'Standard nutrient blocks & processed rations' },
@@ -768,7 +777,8 @@
     }
 
     /**
-     * Persistent Game State
+     * Persistent save. rapport, bonded and discovery are keyed by character
+     * slug (schema in characters/README.md); loadState() migrates legacy ids.
      */
     const STORAGE_KEY = 'gemini_sector_privateer_save_v1';
     let gameState = {
@@ -782,7 +792,7 @@
       discovery: {}
     };
 
-    // Active Rendezvous Session State
+    // Active rendezvous session state — reset by startNewMission(), not saved.
     let activeCharId = null;
     let modalCharId = null;
     let selectedBaseId = 'refinery';
@@ -1649,6 +1659,8 @@
       document.getElementById('date-grid-coord').textContent = `NODE [${gridLabel(char)}]`;
       document.getElementById('date-location-badge').textContent = `PORT: ${base.name.toUpperCase()}`;
 
+      // A known favoured port gives +12 on arrival; an undiscovered one gives
+      // nothing and is not highlighted.
       const favKnown = isDiscovered(char.id, 'fav_base');
       const isFav = favKnown && char.favBase === base.id;
       const baseNote = isFav
@@ -1710,6 +1722,11 @@
       });
     }
 
+    /**
+     * Apply one action. Energy is charged first; rapport then changes by tier:
+     * CHAT +3 (+1 while hostile), AFFECTION -6/+4/+8/+10, OBSERVE +1.
+     * Newly revealed facts are recorded in gameState.discovery.
+     */
     function performDateAction(actionId) {
       const char = getActiveChar();
       const action = DATE_ACTIONS.find(a => a.id === actionId);
@@ -1829,6 +1846,10 @@
       });
     }
 
+    /**
+     * One gift per rendezvous. Rapport: loved +25, liked +12, disliked -10,
+     * anything else +5. The cargo price comes from COMMODITIES.
+     */
     function transferCommodityGift(item) {
       if (giftUsed || dateEnded) return;
       if (gameState.creds < item.cost || gameState.energy < GIFT_ENERGY_COST) return;
@@ -1880,7 +1901,9 @@
     }
 
     /**
-     * Final Debrief / Outcome Calculation
+     * Final debrief. Thresholds mirror RAPPORT_TIERS: 75+ Wingmate, 50+ Ally,
+     * 25+ Cold, below that Hostile. Crossing 75+ confirms the pilot's core
+     * facts and pays a bond bonus; an existing bond is revoked below 50.
      */
     function showEndingScreen() {
       const char = getActiveChar();

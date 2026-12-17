@@ -1,3 +1,8 @@
+/*
+ * Character Generator — form logic and JSON output for character/index.html.
+ * Attribute and skill point budgets are the totals below; occupation skills
+ * and minor-skill suggestions are keyed by the option values in the form.
+ */
 document.addEventListener('DOMContentLoaded', () => {
     const attributes = ['academic', 'athletic', 'creative', 'social', 'reactive', 'technical'];
     const totalSum = 32;
