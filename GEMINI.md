@@ -52,6 +52,14 @@ When asked to update or add commands:
    ```
 3. Verify the changes by checking `man/commands.json`.
 
+### Adding a Comic Issue
+- Issue art lives in `/images/comic` as `tnt_NNN.webp`; thumbnails live in `/images/comic/thumbs/tnt_NNN.webp`; episode titles are hard-coded in the `EPISODES` array in `/comic/index.html`.
+- Use the script to add or repair an issue (it generates the WebP/thumbnail and updates the page and counter):
+  ```bash
+  python3 scripts/add_comic.py --title "Episode Title" --image images/comic/tnt_012.png
+  ```
+- The "Add comic issue" GitHub Actions workflow (`.github/workflows/add-comic.yml`) runs the same script via `workflow_dispatch`. Commit the source image to `images/comic/` first, then dispatch with the title (and optionally the image path/number). It commits the generated thumbnail, canonical WebP and page update.
+
 ### Working with the Mission Generator
 - If modifying mission logic, ensure consistency between `generator.js` (web) and `gemini-mission-mcp-server.js` (MCP).
 - New ship types or factions should be added to `factions.json`.

@@ -1,0 +1,64 @@
+name: Add comic issue
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "Episode title (e.g. The Treaty of Pudding)"
+        required: true
+        type: string
+      image:
+        description: "Optional path to the image in the repo (e.g. images/comic/tnt_012.png). Leave blank to use images/comic/tnt_NNN.* already in the repo."
+        required: false
+        type: string
+      number:
+        description: "Optional issue number. Defaults to the next issue after the last one listed."
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: add-comic
+  cancel-in-progress: false
+
+jobs:
+  add-comic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: python3 -m pip install --upgrade pip pillow
+
+      - name: Add the comic issue
+        env:
+          COMIC_TITLE: ${{ inputs.title }}
+          COMIC_IMAGE: ${{ inputs.image }}
+          COMIC_NUMBER: ${{ inputs.number }}
+        run: |
+          args=(--title "$COMIC_TITLE")
+          if [ -n "$COMIC_IMAGE" ]; then args+=(--image "$COMIC_IMAGE"); fi
+          if [ -n "$COMIC_NUMBER" ]; then args+=(--number "$COMIC_NUMBER"); fi
+          python3 scripts/add_comic.py "${args[@]}"
+
+      - name: Commit generated image, thumbnail and page update
+        env:
+          COMIC_TITLE: ${{ inputs.title }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add comic/index.html images/comic
+          git commit -m "Add comic issue: $COMIC_TITLE"
+          git push
