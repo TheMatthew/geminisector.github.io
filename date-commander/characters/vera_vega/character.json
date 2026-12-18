@@ -20,17 +20,17 @@
   },
   "credits": {
     "portraits": {
-      "neutral": "Lair",
-      "steady": "Lair",
-      "intrigued": "Lair",
-      "pulse": "Lair",
-      "hostile": "Lair",
-      "happy": "Lair",
-      "blushing": "Lair",
-      "sad": "Lair",
-      "annoyed": "Lair",
-      "surprised": "Lair",
-      "win": "Lair"
+      "neutral": "Serpentor",
+      "steady": "Serpentor",
+      "intrigued": "Serpentor",
+      "pulse": "Serpentor",
+      "hostile": "Serpentor",
+      "happy": "Serpentor",
+      "blushing": "Serpentor",
+      "sad": "Serpentor",
+      "annoyed": "Serpentor",
+      "surprised": "Serpentor",
+      "win": "Serpentor"
     }
   },
   "preferences": {
@@ -76,7 +76,10 @@
   "appearance": "A confident, athletic woman with a fighter pilot's bearing, a sharp grin, and a wardrobe that alternates between practical flight gear and unapologetically glamorous port attire.",
   "fav_base": "pleasure",
   "base_affection": 40,
-  "grid": [4,0],
+  "grid": {
+    "row": 4,
+    "col": 0
+  },
   "dialogue": {
     "stages": [
       {
